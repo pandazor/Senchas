@@ -1,2 +1,35 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
+
+## Essayer Sillage 0.12
+
+Senchas contient la version autonome de **Sillage**. L’atelier fonctionne dans un navigateur sur Linux et Windows. LM Studio est facultatif. Les exemples de Galaxtrein sont inclus et le jeu n’a pas besoin d’être installé.
+
+### Ouvrir un exemplaire portable
+
+Extraire l’archive puis ouvrir `Sillage/Sillage.html`. Dans **Manuscrit**, choisir **Dûr · version longue** pour créer un projet de démonstration indépendant. Dans **Lecteur virtuel**, comparer les impressions des deux premiers chapitres. Dans **Bible du roman → Fils**, suivre le huit de Nélo sur les trois tomes.
+
+Les projets sont enregistrés dans le navigateur. Pour changer de dossier, de navigateur ou d’ordinateur, **exporter le projet JSON** depuis l’ancienne fenêtre, puis choisir **Importer une copie** dans le nouveau dossier. Ce fichier contient aussi les notes privées. Pour partager seulement la prose, passer par **Lire et exporter**.
+
+### Construire depuis les sources
+
+Depuis la racine du dépôt avec Node.js et npm, dans les versions utilisées pour les essais (Node.js 24 et npm 11) ou une version compatible, exécuter les commandes suivantes.
+
+```sh
+npm ci
+npm run build
+```
+
+Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
+
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/atelier/Sillage-0.12.zip`.
+
+### Vérifier l’atelier
+
+- `npm run lint` analyse le code et `npm test` lance les tests unitaires.
+- Après compilation, `npm run test:browser` vérifie la bible, le lecteur, la réécriture et la reprise en mode C. Utiliser un Chromium local via la variable `CHROMIUM` ou installer le navigateur de test avec `npx playwright install chromium`.
+- Le [guide de l’atelier](docs/sillage.md) décrit les autres parcours, les réglages de LM Studio et la reprise des projets existants.
+
+Le [catalogue](examples/galaxtrein/intrigues.json) et le [dictionnaire de conditions](examples/galaxtrein/conditions.json) sont des copies d’exemple issues de Galaxtrein au commit `ef07180`. Aucune synchronisation avec le jeu n’est requise.
+
+[Licence du dépôt](LICENSE)

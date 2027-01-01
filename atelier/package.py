@@ -1,0 +1,23 @@
+"""Assemble le fichier autonome déjà compilé. Aucun accès aux projets locaux."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+here = Path(__file__).resolve().parent
+output = here.parent / "build" / "atelier"
+archive = output / "Sillage-0.12.zip"
+html = (output / "Sillage.html").read_bytes()
+notices = []
+for name in ("react", "react-dom", "scheduler", "lucide-react", "zod"):
+    license_path = here.parent / "node_modules" / name / "LICENSE"
+    notices.append(name + "\n" + license_path.read_text(encoding="utf-8"))
+
+with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
+    bundle.writestr("Sillage/Sillage.html", html)
+    bundle.write(here / "LISEZ-MOI.txt", "Sillage/LISEZ-MOI.txt")
+    bundle.write(here.parent / "LICENSE", "Sillage/LICENSE")
+    bundle.writestr("Sillage/Licences-tierces.txt", "\n\n".join(notices))
+
+with ZipFile(archive) as check:
+    if check.testzip() is not None or check.read("Sillage/Sillage.html") != html:
+        raise RuntimeError("Archive invalide")
+print(archive)

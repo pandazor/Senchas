@@ -1,0 +1,453 @@
+.nvRoot {
+  background: #101521;
+}
+.nvBar {
+  padding: 18px 24px;
+  background: var(--blue);
+  border-bottom: 1px solid var(--rule);
+}
+.nvBar > div.fill {
+  min-width: min(100%, 210px);
+}
+.nvBar h2 {
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nvBar select,
+.nvToolbar select {
+  width: auto;
+  max-width: 100%;
+}
+.nvTree {
+  gap: 12px;
+  padding: 20px 11px 12px;
+}
+.nvTree progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  accent-color: var(--teal);
+  margin-top: 9px;
+}
+.nvSwitch {
+  display: flex;
+  gap: 3px;
+}
+.nvSwitch button {
+  flex: 1;
+  padding: 6px 3px;
+  font-size: 0.81rem;
+}
+.nvSwitch button[aria-pressed="true"] {
+  background: #352e27;
+  border-color: #735e40;
+}
+.nvTree .nvList {
+  flex: 1;
+  min-height: 110px;
+  overflow: auto;
+  padding-bottom: 8px;
+}
+.nvNode {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+  border-radius: 7px;
+}
+.nvNode button {
+  border: 0;
+  background: transparent;
+  justify-content: start;
+  padding: 5px;
+  min-height: 32px;
+  font-size: 0.85rem;
+  color: var(--dim);
+  line-height: 1.42;
+  text-align: left;
+}
+.nvNode button:last-child {
+  display: block;
+  flex: 1;
+}
+.nvNode button:first-child:not(:last-child) {
+  padding: 3px;
+}
+.nvNode button svg {
+  width: 14px;
+}
+.nvNode strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.nvNode.current {
+  background: #332d2a;
+  box-shadow: inset 2px 0 var(--gold);
+}
+.nvNode .nvGold,
+.nvNode.current button {
+  color: var(--gold);
+}
+.nvDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--dim);
+  margin: 0 10px 1px 5px;
+}
+.nvDot.dot1 {
+  background: var(--faint);
+}
+.nvDot.dot2 {
+  background: #b3b0f2;
+  border-color: #b3b0f2;
+}
+.nvDot.dot3 {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.nvDot.dot4 {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.nvDemo {
+  font-size: 0.875rem;
+}
+.nvBody {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 24vw, 420px);
+}
+.nvBody.nvWide,
+.nvBody:not(:has(.nvSide)) {
+  grid-template-columns: 1fr;
+}
+.nvFocus {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+.nvCenter {
+  display: flex;
+  flex-direction: column;
+  max-width: 940px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 20px clamp(15px, 2.2vw, 45px);
+  overflow: auto;
+  gap: 12px;
+}
+.nvCenter > * {
+  flex-shrink: 0;
+}
+.nvTitle input {
+  font-size: 1.03rem;
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 5px;
+}
+.nvTitle input:hover {
+  border-color: var(--rule);
+}
+.nvTitle button,
+.nvToolbar button,
+.nvInfo button {
+  padding: 5px 9px;
+  min-height: 30px;
+}
+.nvToolbar,
+.nvInfo {
+  gap: 6px;
+}
+.nvToolbar select {
+  font-size: 0.84rem;
+  padding: 5px;
+}
+.nvInfo button {
+  font-size: 0.8rem;
+  background: transparent;
+  color: var(--dim);
+}
+.nvCenter .nvProse {
+  font:
+    1.17rem/1.82 Georgia,
+    serif;
+  width: 100%;
+  color: #eae7e0;
+  background: #171d29;
+  resize: none;
+  flex: 1 0 230px;
+  min-height: 230px;
+  padding: clamp(20px, 3vw, 60px);
+  box-shadow: 0 4px 16px #0001;
+  letter-spacing: 0.007em;
+  tab-size: 2;
+}
+.nvCenter:has(.nvLine) .nvProse {
+  flex-basis: 310px;
+}
+.nvProse:focus-visible {
+  outline: 1px solid #987b50;
+  outline-offset: 0;
+}
+.nvActions {
+  padding-block: 5px;
+}
+.nvSide {
+  background: var(--blue);
+  border-left: 1px solid var(--rule);
+  padding: 24px 16px;
+  overflow: auto;
+  font-size: 0.91rem;
+}
+.nvSide details {
+  border: 1px solid var(--rule);
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--panel);
+}
+.nvSide .nvPile {
+  margin-block: 8px;
+}
+.nvSide summary {
+  font-weight: 550;
+}
+.nvSide input,
+.nvSide select,
+.nvSide textarea {
+  padding: 7px;
+}
+.nvPair,
+.nvCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nvPile {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+fieldset.nvPile,
+.nvReader fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.nvPile p,
+.nvLine p,
+.nvPrompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.nvPrompt {
+  max-height: 255px;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+.nvLine {
+  padding: 14px;
+  border: 1px solid var(--rule);
+  background: #1b2232;
+  border-radius: 8px;
+}
+.nvLine textarea {
+  min-height: 165px;
+}
+.nvWarning {
+  color: #edb07a;
+}
+.nvBlank p {
+  max-width: 510px;
+  color: var(--dim);
+}
+.nvSample {
+  padding: 18px 24px;
+  gap: 17px;
+  margin-top: 12px;
+  background: linear-gradient(110deg, #222f39, #1c2330);
+  color: var(--gold);
+  text-align: left;
+}
+.nvSample strong {
+  font:
+    1.22rem Georgia,
+    serif;
+}
+.nvSample small {
+  display: block;
+  margin-top: 5px;
+  color: var(--dim);
+}
+dialog:has(.nvReader, .nvCompare) {
+  width: min(920px, 96vw);
+}
+.nvPaper {
+  font:
+    1.12rem/1.7 Georgia,
+    serif;
+  color: #262324;
+  background: #f8f6f1;
+  padding: 10%;
+  border-radius: 8px;
+}
+.nvPaper p,
+.nvPaper h1,
+.nvPaper h2,
+.nvPaper h3,
+.nvPaper h4 {
+  font-family: Georgia, serif;
+  color: inherit;
+}
+.nvPaper :is(h1, h2, h3, h4) {
+  margin-block: 1.6em 1em;
+  text-align: center;
+  break-after: avoid;
+}
+.nvPaper p {
+  margin-block: 0.65em;
+  orphans: 3;
+  widows: 3;
+}
+.nvPrint {
+  display: none;
+}
+@media (min-width: 1611px) and (max-width: 1840px) {
+  header {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: 9px 14px 6px;
+    gap: 6px;
+  }
+  header .actions {
+    margin-left: auto;
+  }
+  nav {
+    order: 5;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 1180px) {
+  nav button {
+    padding-inline: 6px;
+    gap: 4px;
+    font-size: 0.85rem;
+  }
+  .nvBar {
+    padding: 10px 15px;
+  }
+  .nvBar button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 1020px) {
+  nav button svg {
+    display: none;
+  }
+  .nvBody {
+    display: block;
+    overflow: auto;
+  }
+  .nvRoot .nvSide {
+    overflow: visible;
+  }
+  .nvCenter .nvProse {
+    flex-basis: 45dvh;
+  }
+  .nvFocus .nvProse {
+    flex-basis: 70dvh;
+  }
+}
+@media (max-width: 780px) {
+  .nvBar button,
+  .nvBar select {
+    font-size: 0.8rem;
+    min-height: 30px;
+    padding: 5px 8px;
+  }
+  .nvBar > div.fill {
+    min-width: 100%;
+  }
+  .nvBar h2 {
+    font-size: 1.12rem;
+  }
+  .nvTree {
+    flex: 1;
+  }
+  .nvRoot .nvBar {
+    gap: 5px;
+  }
+  .nvBar .eyebrow {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nvCompare {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  nav button,
+  nav button:last-child {
+    margin: 0;
+    line-height: 1.1;
+    padding: 4px;
+    font-size: 0.76rem;
+    min-height: 25px;
+    grid-column: auto;
+    white-space: normal;
+  }
+}
+@media print {
+  body:has(.nvPrint) #app {
+    display: none !important;
+  }
+  body:has(.nvPrint),
+  html:has(.nvPrint) {
+    display: block;
+    background: white;
+    overflow: visible;
+    height: auto;
+    color-scheme: light;
+  }
+  .nvPrint {
+    display: block;
+    background: white;
+    color: black;
+    padding: 0;
+    font:
+      12pt/1.5 Georgia,
+      serif;
+  }
+  .nvPrint h2 {
+    break-before: page;
+  }
+  .nvPrint h1 {
+    break-after: auto;
+  }
+}
+@media print {
+  .nvPrint > h1:first-child {
+    margin: 0;
+    padding-top: 35%;
+    font-size: 30pt;
+    line-height: 1.2;
+  }
+  .nvPrint h2 {
+    padding-top: 12mm;
+    margin-top: 0;
+  }
+  .nvPrint h4 {
+    margin-top: 7mm;
+    margin-bottom: 5mm;
+  }
+}

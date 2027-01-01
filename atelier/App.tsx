@@ -1,0 +1,666 @@
+import { extendedDemo } from "./durLong";
+import { memoirsDemo } from "./memoirs";
+import { shadowsDemo } from "./shadows";
+import { heirsDemo } from "./heirs";
+import { WorldPanel } from "./WorldPanel";
+import { Server } from "./Connection";
+import { initialConnection } from "./inference";
+import { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Feather,
+  BookOpenText,
+  Undo2,
+  Redo2,
+  FolderOpen,
+  Clapperboard,
+  Users,
+  Network,
+  BookOpen,
+  MessagesSquare,
+  Download,
+  ChevronDown,
+  CheckCheck,
+  FilePlus2,
+  Upload,
+  PanelLeft,
+  LibraryBig,
+  Orbit,
+  Drama,
+} from "lucide-react";
+import { type Book, type Meeting, type Edit, blank, bookSchema } from "./model";
+import { sample } from "./example";
+import {
+  originalProject,
+  save,
+  list,
+  newDoc,
+  lastDoc,
+  download,
+  type Document,
+} from "./storage";
+import { Scenes } from "./Scenes";
+import { Cards } from "./Cards";
+import { Lore } from "./Lore";
+import { Modal, Text } from "./ui";
+import "./style.css";
+import "./conversation.css";
+import "./extension.css";
+import "./round.css";
+import "./story.css";
+import { Studio, receiptDemo } from "./Studio";
+import { Meetings } from "./Meetings";
+
+import { NovelSource } from "./novelSource";
+import { ManuscriptTab } from "./Manuscript";
+import { novelDemo } from "./durNovel";
+import "./novel.css";
+const longDemo = window.location.hash === "#roman-long-de-dur";
+const openNovel = longDemo || window.location.hash === "#roman-de-dur";
+const openHeirs = window.location.hash === "#heritiers-de-dur";
+const openMemoirs = window.location.hash === "#memoires-de-dur";
+const openShadows = window.location.hash === "#ombres-de-dur";
+const openDays =
+  openMemoirs ||
+  openShadows ||
+  openHeirs ||
+  window.location.hash === "#jours-incertains";
+const openReceipt =
+  openNovel || openDays || window.location.hash === "#recu-de-dur";
+const tabs = [
+  ["Scènes", Clapperboard],
+  ["Fiches", Users],
+  ["Carte", Network],
+  ["Lore", BookOpen],
+  ["Agents", MessagesSquare],
+  ["Table ronde", Drama],
+  ["Essai libre", Feather],
+  ["Vie du monde", Orbit],
+  ["Manuscrit", BookOpenText],
+] as const;
+function App({ initial, warning }: { initial: Document; warning: string }) {
+  const [cfg, configure] = useState(initialConnection);
+  const [doc, update] = useState(initial);
+  const [loadError, setError] = useState(warning);
+  const [saved, mark] = useState(!!initial.revision);
+  const [tab, go] = useState(
+    openNovel ? 8 : openDays ? 7 : openReceipt ? 6 : 0,
+  );
+  const [source, fromSaga] = useState("");
+  const [panel, toggle] = useState(false);
+  const [show, popup] = useState(false);
+  const [docs, refresh] = useState<Document[]>([]);
+  const [name, rename] = useState("");
+  const [issue, warn] = useState("");
+  const past = useRef<Book[]>([]),
+    future = useRef<Book[]>([]);
+  const [card, selectCard] = useState("");
+  const [eleventh, retainEleventh] = useState<Book>();
+  const [tenth, retainTenth] = useState<Book>();
+  const [ninth, retainNinth] = useState<Book>();
+  const [eighth, retainEighth] = useState<Book>();
+  const [seventh, retainSeventh] = useState<Book>();
+  const [sixth, retainSixth] = useState<Book>();
+  const [older, retain] = useState<Book>();
+  const [original, backup] = useState<Book>();
+  const [trial, stage] = useState<Meeting>();
+  const [meeting, focus] = useState("");
+  const [seed, start] = useState("");
+  const [scene, selectScene] = useState("");
+  const writing = useRef({ key: "", time: 0 });
+  const book = doc.book;
+  const edit: Edit = (fn, key) => {
+    // La saisie dans le manuscrit ne modifie aucun objet de la simulation.
+    const next = key?.startsWith("novel:")
+      ? { ...doc.book, manuscript: structuredClone(doc.book.manuscript) }
+      : structuredClone(doc.book);
+    fn(next);
+    if (
+      !key ||
+      key !== writing.current.key ||
+      (!key.startsWith("passage-") && Date.now() - writing.current.time > 900)
+    ) {
+      past.current.push(doc.book);
+      if (past.current.length > 50) past.current.shift();
+    }
+    writing.current = { key: key || "", time: Date.now() };
+    future.current = [];
+    mark(false);
+    update({ ...doc, book: next });
+  };
+  function move(undo: boolean) {
+    const b = (undo ? past : future).current.pop();
+    if (!b) return;
+    (undo ? future : past).current.push(book);
+    writing.current.key = "";
+    mark(false);
+    update({ ...doc, book: b });
+  }
+  // Writes run sequentially, including during rapid typing. IndexedDB rejects a stale window.
+  const version = useRef(initial.revision);
+  const head = useRef(doc);
+  head.current = doc;
+  useEffect(() => {
+    if (loadError || (doc === initial && initial.revision)) return;
+    const timer = setTimeout(
+      () => {
+        const revision = version.current;
+        version.current = crypto.randomUUID();
+        save({ ...doc, revision }, version.current).then(
+          () => {
+            if (head.current === doc) mark(true);
+          },
+          (e) => {
+            if (head.current.key === doc.key)
+              setError(
+                e.message || "Stockage indisponible. Exportez votre projet.",
+              );
+          },
+        );
+      },
+      !version.current ? 0 : 160,
+    );
+    return () => clearTimeout(timer);
+  }, [doc, initial, loadError]);
+  useEffect(() => {
+    if (saved && !loadError) return;
+    const leave = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = true;
+    };
+    window.addEventListener("beforeunload", leave);
+    return () => window.removeEventListener("beforeunload", leave);
+  }, [saved, loadError]);
+  function choose(d: Document) {
+    if (
+      loadError &&
+      !confirm(
+        "Les changements non enregistrés seront perdus. Avez-vous exporté votre copie ?",
+      )
+    )
+      return;
+    const parsed = bookSchema.safeParse(d.book);
+    if (!parsed.success) {
+      warn("Projet invalide. " + parsed.error.issues[0]?.message);
+      return;
+    }
+    version.current = d.revision;
+    mark(false);
+    past.current = [];
+    future.current = [];
+    writing.current.key = "";
+    selectCard("");
+    selectScene("");
+    focus("");
+    stage(undefined);
+    retainEighth(undefined);
+    retainEleventh(undefined);
+    retainTenth(undefined);
+    retainNinth(undefined);
+    retainSeventh(undefined);
+    retainSixth(undefined);
+    retain(undefined);
+    backup(undefined);
+    start("");
+    fromSaga("");
+    go(0);
+    setError("");
+    popup(false);
+    toggle(false);
+    configure(initialConnection);
+    update({ ...d, book: parsed.data });
+  }
+  function projectMenu() {
+    warn("");
+    rename("");
+    popup(true);
+    refresh([]);
+    retainEighth(undefined);
+    retainEleventh(undefined);
+    retainTenth(undefined);
+    retainNinth(undefined);
+    retainSeventh(undefined);
+    retainSixth(undefined);
+    retain(undefined);
+    backup(undefined);
+    originalProject(doc.key, 11).then(
+      (b) => {
+        if (head.current.key === doc.key) retainEleventh(b);
+      },
+      () => retainEleventh(undefined),
+    );
+    originalProject(doc.key, 10).then(
+      (b) => {
+        if (head.current.key === doc.key) retainTenth(b);
+      },
+      () => retainTenth(undefined),
+    );
+    originalProject(doc.key, 9).then(
+      (b) => {
+        if (head.current.key === doc.key) retainNinth(b);
+      },
+      () => retainNinth(undefined),
+    );
+    originalProject(doc.key, 8).then(
+      (b) => {
+        if (head.current.key === doc.key) retainEighth(b);
+      },
+      () => retainEighth(undefined),
+    );
+    originalProject(doc.key, 7).then(
+      (b) => {
+        if (head.current.key === doc.key) retainSeventh(b);
+      },
+      () => retainSeventh(undefined),
+    );
+    originalProject(doc.key, 6).then(
+      (b) => {
+        if (head.current.key === doc.key) retainSixth(b);
+      },
+      () => retainSixth(undefined),
+    );
+    originalProject(doc.key, 5).then(
+      (b) => {
+        if (head.current.key === doc.key) retain(b);
+      },
+      () => retain(undefined),
+    );
+    originalProject(doc.key).then(
+      (b) => {
+        if (head.current.key === doc.key) backup(b);
+      },
+      () => warn("Copie d’origine inaccessible."),
+    );
+    list().then(refresh, () =>
+      warn("Stockage local indisponible. Conservez une copie JSON."),
+    );
+  }
+  function navigate(i: number) {
+    stage(undefined);
+    start("");
+    fromSaga("");
+    go(i);
+    toggle(false);
+  }
+  const active = book.scenes.find((s) => s.id === scene) || book.scenes[0];
+  const data = { book, edit };
+  return (
+    <>
+      <header>
+        <div className="brand">
+          <span>
+            <Feather />
+          </span>
+          <strong>Sillage</strong>
+        </div>
+        <button
+          className="project subtle"
+          onClick={projectMenu}
+          title="Mes projets"
+        >
+          <FolderOpen />
+          <span>{book.title || "Sans titre"}</span>
+          <ChevronDown />
+        </button>
+        <nav>
+          {tabs.map(([t, Icon], i) => (
+            <button
+              key={t}
+              aria-current={tab === i ? "page" : undefined}
+              onClick={() => navigate(i)}
+            >
+              <Icon />
+              {t}
+            </button>
+          ))}
+        </nav>
+        <div className="actions">
+          <span
+            role="status"
+            title={loadError || "Dans ce navigateur"}
+            className="status"
+          >
+            {saved && !loadError ? (
+              <>
+                <CheckCheck /> <span>Enregistré</span>
+              </>
+            ) : (
+              "…"
+            )}
+          </span>
+          <button
+            className="subtle"
+            disabled={!past.current.length}
+            title="Annuler"
+            aria-label="Annuler"
+            onClick={() => move(true)}
+          >
+            <Undo2 />
+          </button>
+          <button
+            className="subtle"
+            disabled={!future.current.length}
+            title="Rétablir"
+            aria-label="Rétablir"
+            onClick={() => move(false)}
+          >
+            <Redo2 />
+          </button>
+          <button
+            className="export"
+            title="Exporter le projet JSON"
+            aria-label="Exporter le projet JSON"
+            onClick={() => download(book.title || "Sillage", book)}
+          >
+            <Download />
+            <span>Exporter</span>
+          </button>
+        </div>
+      </header>
+      {loadError && <div role="alert">{loadError}</div>}
+      <button className="mobileToggle" onClick={() => toggle(!panel)}>
+        <PanelLeft />
+        {panel ? "Retour" : "Bibliothèque"}
+      </button>
+      <NovelSource.Provider
+        value={(path) => {
+          navigate(8);
+          fromSaga(path);
+        }}
+      >
+        <Server.Provider value={{ cfg, set: configure }}>
+          <main
+            key={doc.key}
+            className={panel ? "panel" : ""}
+            onClick={(e) => {
+              if ((e.target as Element).closest("aside button:not(.keep)"))
+                toggle(false);
+            }}
+          >
+            {tab === 8 ? (
+              <ManuscriptTab
+                source={source}
+                book={book}
+                edit={edit}
+                saved={saved && !loadError}
+                demo={(long) => {
+                  if (saved && !loadError) {
+                    choose(newDoc(long ? extendedDemo() : novelDemo()));
+                    go(8);
+                  }
+                }}
+              />
+            ) : tab === 7 ? (
+              <WorldPanel
+                memoirs={
+                  saved && !loadError
+                    ? () => {
+                        choose(newDoc(memoirsDemo()));
+                        go(7);
+                      }
+                    : undefined
+                }
+                shadows={
+                  saved && !loadError
+                    ? () => {
+                        choose(newDoc(shadowsDemo()));
+                        go(7);
+                      }
+                    : undefined
+                }
+                heirs={
+                  saved && !loadError
+                    ? () => {
+                        choose(newDoc(heirsDemo()));
+                        go(7);
+                      }
+                    : undefined
+                }
+                {...data}
+                open={(k) => {
+                  navigate(5);
+                  focus(k);
+                }}
+                demo={
+                  saved && !loadError
+                    ? () => {
+                        choose(newDoc(receiptDemo()));
+                        go(7);
+                      }
+                    : undefined
+                }
+              />
+            ) : tab === 6 ? (
+              <Studio
+                {...data}
+                selected={card}
+                select={selectCard}
+                openCard={(key) => {
+                  selectCard(key);
+                  navigate(1);
+                }}
+                meet={(draft) => {
+                  navigate(5);
+                  stage(draft);
+                }}
+                demo={
+                  saved && !loadError
+                    ? () => {
+                        choose(newDoc(receiptDemo()));
+                        go(6);
+                      }
+                    : undefined
+                }
+              />
+            ) : tab === 5 ? (
+              <Meetings
+                {...data}
+                initialTrial={trial}
+                selected={meeting}
+                seed={book.scenes.find((s) => s.id === seed)}
+                focus={(key) => {
+                  focus(key);
+                  start("");
+                }}
+                openScene={(id) => {
+                  selectScene(id);
+                  navigate(0);
+                }}
+                openAgents={() => navigate(4)}
+              />
+            ) : tab === 0 ? (
+              <Scenes
+                {...data}
+                rehearse={() => {
+                  navigate(5);
+                  start(active.id);
+                }}
+                scene={active}
+                select={selectScene}
+                openCard={(k) => {
+                  selectCard(k);
+                  navigate(1);
+                }}
+              />
+            ) : tab === 3 ? (
+              <Lore {...data} />
+            ) : (
+              <Cards
+                {...data}
+                scene={active}
+                selected={card}
+                select={selectCard}
+                mode={tab}
+                go={navigate}
+              />
+            )}
+          </main>
+        </Server.Provider>
+      </NovelSource.Provider>
+      {show && (
+        <Modal title="Mes projets" close={() => popup(false)}>
+          <Text
+            label="Nom du projet ouvert"
+            value={book.title}
+            set={(v) => edit((b) => (b.title = v), "project")}
+          />
+          <p>
+            Les projets sont enregistrés dans ce navigateur. Exportez une copie
+            JSON pour changer d’appareil ou de navigateur.
+          </p>
+          {eleventh && (
+            <button
+              onClick={() => download(eleventh.title + "-original", eleventh)}
+            >
+              <Download />
+              Exporter l’original · format {eleventh.format}
+            </button>
+          )}
+          {tenth && (
+            <button onClick={() => download(tenth.title + "-original", tenth)}>
+              <Download />
+              Exporter l’original · format {tenth.format}
+            </button>
+          )}
+          {ninth && (
+            <button onClick={() => download(ninth.title + "-original", ninth)}>
+              <Download />
+              Exporter l’original · format {ninth.format}
+            </button>
+          )}
+
+          {eighth && (
+            <button
+              onClick={() => download(eighth.title + "-original", eighth)}
+            >
+              <Download />
+              Exporter l’original · format {eighth.format}
+            </button>
+          )}
+          {seventh && (
+            <button
+              onClick={() => download(seventh.title + "-original", seventh)}
+            >
+              <Download />
+              Exporter l’original · format {seventh.format}
+            </button>
+          )}
+          {sixth && (
+            <button onClick={() => download(sixth.title + "-original", sixth)}>
+              <Download />
+              Exporter l’original · format {sixth.format}
+            </button>
+          )}
+          {older && (
+            <button onClick={() => download(older.title + "-original", older)}>
+              <Download />
+              Exporter l’original · format {older.format}
+            </button>
+          )}
+          {original && (
+            <button
+              onClick={() =>
+                download((original.title || "Sillage") + "-original", original)
+              }
+            >
+              <Download />
+              Exporter l’original · format {original.format}
+            </button>
+          )}
+          {docs
+            .filter((d) => d.key !== doc.key)
+            .map((d) => (
+              <button
+                key={d.key}
+                disabled={!saved && !loadError}
+                onClick={() => choose(d)}
+              >
+                <FolderOpen />
+                {d.book.title || "Sans titre"}
+              </button>
+            ))}
+          <hr />
+          <Text
+            label="Nouveau projet"
+            value={name}
+            set={rename}
+            placeholder="Titre de mon roman"
+          />
+          <div className="row wrap">
+            <button
+              className="primary"
+              disabled={!name.trim() || (!saved && !loadError)}
+              onClick={() => choose(newDoc(blank(name.trim())))}
+            >
+              <FilePlus2 />
+              Créer
+            </button>
+            <button
+              disabled={!saved && !loadError}
+              onClick={() => choose(newDoc(sample()))}
+            >
+              <LibraryBig />
+              Copier l’exemple
+            </button>
+            <label className="button upload">
+              <Upload />
+              Importer une copie
+              <input
+                type="file"
+                accept=".json"
+                disabled={!saved && !loadError}
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file) return;
+                  try {
+                    const parsed = JSON.parse(await file.text());
+                    choose(newDoc(parsed));
+                  } catch {
+                    warn(
+                      "Fichier illisible. Sélectionnez un projet JSON Sillage.",
+                    );
+                  }
+                }}
+              />
+            </label>
+          </div>
+          {issue && <p role="alert">{issue}</p>}
+        </Modal>
+      )}
+    </>
+  );
+}
+const root = createRoot(document.getElementById("app")!);
+if (openReceipt) {
+  // Consommer le raccourci pour ne pas recréer une copie à chaque rechargement.
+  window.location.replace("#");
+  root.render(
+    <App
+      initial={newDoc(
+        openNovel
+          ? longDemo
+            ? extendedDemo()
+            : novelDemo()
+          : openMemoirs
+            ? memoirsDemo()
+            : openShadows
+              ? shadowsDemo()
+              : openHeirs
+                ? heirsDemo()
+                : receiptDemo(),
+      )}
+      warning=""
+    />,
+  );
+} else
+  lastDoc().then(
+    (d) => root.render(<App initial={d ?? newDoc(sample())} warning="" />),
+    () =>
+      root.render(
+        <App
+          initial={newDoc(sample())}
+          warning="Chargement local impossible. Exportez vos modifications."
+        />,
+      ),
+  );

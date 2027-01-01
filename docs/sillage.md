@@ -1,0 +1,472 @@
+# Sillage · atelier narratif
+
+[Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
+
+## Version portable 0.12
+
+Sous Windows ou Linux, extraire le ZIP puis ouvrir `Sillage/Sillage.html` dans un navigateur moderne. Le [guide fourni](../atelier/LISEZ-MOI.txt) récapitule la reprise et les essais.
+
+Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 11 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
+
+Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 12. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
+
+## Ouvrir et sauvegarder
+
+Ouvrir `build/atelier/Sillage.html` dans un navigateur moderne, ou lancer [Atelier.sh](../Atelier.sh) sous Linux. Ce fichier autonome contient le logiciel, une illustration et un exemple de projet. Il ne contient pas les textes ajoutés après son ouverture. La connexion IA facultative reste inactive à l’ouverture.
+
+- Le menu du projet en haut à gauche ouvre une autre œuvre, crée un projet vierge ou importe une copie JSON. Pour un roman, écrire son titre puis choisir **Créer**.
+- Attendre **Enregistré** avant de quitter. Les projets sont conservés dans le stockage local du navigateur (IndexedDB). Une fenêtre privée, un autre navigateur, un changement de chemin ou l’effacement des données peuvent faire disparaître cet accès.
+- **Exporter** conserve le projet dans un fichier JSON, images et secrets compris. Garder des copies datées en dehors du navigateur. Les flèches d’annulation gardent jusqu’à 50 actions pendant la séance. Si deux fenêtres modifient le même projet, exporter la copie en conflit avant de recharger.
+- L’import ouvre un projet séparé. Un fichier HTML partagé donne accès à l’exemple embarqué. Partager un JSON de projet révèle aussi les notes d’auteur. Ne pas publier de secrets avec une version destinée aux lecteurs.
+
+## Exporter une fiche pour un modèle de langage
+
+Dans **Fiches** ou **Essai libre**, sélectionner le personnage et ouvrir **Fiche LLM**. Dans **Agents**, déplier **Cadre du récit** pour retrouver le même bouton. L’export reprend le parcours et le moment de l’essai ou de la discussion. Modifier ces réglages dans l’aperçu ne change rien au projet.
+
+1. Choisir le parcours et la date. Laisser la date vide pour aller à la fin de la chronologie ou au moment atteint par la simulation. Les propriétés sans date restent celles de la fiche actuelle.
+2. Cocher les rubriques souhaitées. Les liens publics et les autres propriétés visibles sont facultatifs. Décocher la consigne de jeu de rôle pour fournir une fiche de référence à un outil d’écriture.
+3. Relire le texte avant de le partager. **Copier** reprend le contenu de l’aperçu. **Télécharger** produit du Markdown lisible dans un éditeur de texte ou du JSON structuré. Aucun modèle n’est contacté.
+
+La fiche inclut les éléments de biographie partagés, les traits actifs, la voix, les souvenirs publics et les versions du Lore que le personnage peut raconter spontanément. Les notes d’auteur, les champs masqués, les secrets, les photos, les conversations et les souvenirs privés sont exclus. Un texte saisi dans un champ public peut lui-même contenir une révélation. Vérifier particulièrement les propriétés personnalisées.
+
+Pour comparer deux moments, ouvrir **Le reçu de Dûr** et exporter Dagna au jour 4 puis au jour 7. Le premier texte mentionne son reçu de sept caisses. Le second inclut aussi sa lecture du manifeste. Pour restaurer le projet dans Sillage, utiliser le JSON complet du bouton **Exporter** en haut de la fenêtre.
+
+## Manuscrit · les trois tomes des Mémoires de Dûr
+
+Pour essayer sans modifier un ouvrage, attendre **Enregistré**, puis choisir **Manuscrit → Dûr en trois tomes**. Le raccourci `Sillage.html#roman-de-dur` crée également une copie autonome. Revenir au fichier sans suffixe pour reprendre son travail. Le menu du projet garde la liste des ouvrages.
+
+C’est un premier jet court en 36 chapitres et 72 scènes. **La place du huit** commence par la mort de Dagna, puis revient au déchargement. **La maison des copies** suit le passage d’un reçu privé à un document que tout un port peut lire. **Les deux Loïs** se termine trois siècles après le convoi. La simulation d’origine, les libertés du roman et les nouveaux essais restent séparés. Les témoins de cet exemple ont leur propre chronologie. Pour reprendre l’intégralité d’une simulation, partir de son projet de monde.
+
+### 23.1 · Organiser le livre
+
+- **Commencer un roman** crée un tome, un chapitre et une scène. **+** ajoute aussi des parties, des prologues et des épilogues. Sélectionner l’élément et ouvrir **Organiser le manuscrit** pour le déplacer, le dupliquer ou le retirer avec ses enfants. Le champ du titre est éditable.
+- **Vie du monde → Sagas → Tomes → Préparer un manuscrit** ouvre les sources du parcours. **Adapter la saga publique** ajoute un plan avec un tome par siècle représenté et jusqu’à douze chapitres par siècle. Dans chaque tranche de temps, Sillage propose jusqu’à trois événements différents, en privilégiant les croisements publics, les intrigues, les moments importants et les dialogues. Les bilans, les événements privés et les pistes d’auteur sont écartés. Les refus et les échecs peuvent fournir une scène.
+- **Sources** permet aussi de retenir une seule rencontre ou un fait. Rechercher une date, un nom ou un sujet. Les sources sont copiées au moment de la mise en scène. Un nouveau calcul du monde ne réécrit pas le manuscrit. Adapter une deuxième fois ajoute un nouveau plan.
+
+### 23.2 · Écrire
+
+Le volet de gauche filtre le plan par titre, texte ou personnage. Au centre, les boutons insèrent des marques de gras, d’italique, un tiret de dialogue ou une coupure. **Concentration** agrandit la zone de travail. Utiliser **Échap** pour en sortir. Sur petit écran, retrouver le plan dans **Bibliothèque** et les coulisses sous le texte.
+
+Les scènes passent par **Idée**, **Brouillon**, **En rédaction**, **À relire** et **Validée**. Pour retravailler une scène validée, changer d’abord son état. Les titres internes des scènes n’apparaissent pas dans le livre.
+
+### 23.3 · Distribuer les rôles
+
+Dans les coulisses, choisir le parcours, la date, le lieu, l’heure, le point de vue et la personne grammaticale. Ajouter les interprètes, leurs objectifs, leur intention privée, leur état physique et leur émotion. Les personnages d’archives sans fiche utilisent une voix de base. Le volet **Mise en scène** précise météo, ambiance, objectif, tension et issue. **Sources et notes** conserve les références, les notes privées et un résumé partageable. L’insertion d’une réplique publique reste un choix de l’auteur.
+
+### 23.4 · Relire dans les deux sens
+
+**Lecture** suit l’ordre du plan. **Chronologie** classe les scènes par date et laisse les scènes non datées en fin de liste. **Mémoire du lecteur** reprend les indices déclarés dans les scènes précédentes du plan. Inscrire une expression par ligne. Le **Bilan** relève les prérequis manquants, les révélations anticipées, les expressions à taire, certaines présences impossibles et les souvenirs futurs repris littéralement. Ces contrôles ne détectent pas toutes les paraphrases ni les contradictions implicites. Un retour en arrière reste permis.
+
+### 24.1 · Répéter
+
+Dans le tome I, chercher **Les enveloppes**, puis **Répéter la scène**. Essayer de déposer une enveloppe sur le quai en narration ou d’incarner Maëra. Les tours classiques et le modèle facultatif utilisent les règles de la table ronde à la date retenue. Les apartés et les instructions de direction restent hors sélection. Cocher les passages utiles, les corriger et les insérer. Fermer oublie l’essai. Aucun événement, sentiment, dialogue de référence ou souvenir ne change dans le monde.
+
+### 24.2 · Choisir la part de coécriture
+
+- **A · Manuel** laisse la plume à l’auteur. La répétition accepte les interventions écrites.
+- **B · Coécriture** est le réglage initial. Demander un passage, le modifier, le refuser, le substituer ou l’ajouter. Tant qu’il est proposé, il reste en dehors du texte publié.
+- **C · Premier jet** prépare une file pour une scène, un chapitre, un tome ou le roman. L’intervalle de pause vaut une scène au départ. Zéro enchaîne la série. Une scène vide reçoit un brouillon avec un extrait servant de résumé. Un texte existant reçoit une proposition distincte. Les scènes validées ou déjà en attente de relecture d’une proposition sont ignorées. La file est enregistrée avec le projet. Après un arrêt, choisir **Reprendre**, vérifier l’assistant et le modèle puis relancer. Aucune requête ne repart au simple rechargement.
+
+### 24.3 · Consulter les assistants
+
+**Scénariste**, **Dialoguiste** et **Narrateur** proposent des passages. **Gardien du Lore**, **Correcteur**, **Lecteur critique** et **Lecteur témoin** donnent des avis séparés. Hors ligne, les outils fournissent des canevas, des extraits et des contrôles simples. La rédaction libre et les hypothèses détaillées nécessitent un modèle connecté.
+
+Le modèle est facultatif. Pour un atelier d’écriture, le sélectionner puis cocher **Utiliser le modèle connecté**. Vérifier l’aperçu. Le modèle reçoit les indications partageables, les profils filtrés à la date de la scène, le texte courant et jusqu’à quatre passages antérieurs sous forme de résumés ou d’extraits. Le lecteur témoin reçoit uniquement les 16 000 derniers caractères de la prose lue jusqu’ici. Les notes privées, indications de secret et intentions cachées n’entrent pas dans ces requêtes. Relire les champs publics et le manuscrit lui-même avant tout envoi. Un texte public peut déjà dévoiler un secret. Sans autorisation de séance compatible, chaque envoi reste manuel. Relire les inventions avant de valider.
+
+### 24.4 · Conserver et publier
+
+**Versions** garde des copies manuelles, le texte avant remplacement et le début d’une reprise de saisie. Comparer les textes côte à côte et restaurer l’ancien si besoin. **Bilan** affiche le nombre de mots, le temps estimé à 220 mots par minute, le taux de dialogue au tiret cadratin et les personnages ou fils absents depuis au moins cinq scènes.
+
+**Lire et exporter** propose le livre ou un tome, avec un filtre facultatif sur les scènes validées. Choisir Markdown, Word ou **PDF · Imprimer**, puis « Enregistrer au format PDF » sans en-têtes. Contrôler le texte en lecture avant de le partager. L’export JSON global contient aussi les secrets, les propositions, les versions et les notes. C’est le fichier à conserver pour reprendre l’écriture dans Sillage.
+
+## 25 et 26 · Étoffer un roman et vérifier sa continuité
+
+Dans **Manuscrit**, **Dûr · version longue** ou `Sillage.html#roman-long-de-dur` ouvre un projet indépendant. Le bouton **Dûr en trois tomes** conserve le premier jet. Les deux exemples couvrent les mêmes 36 chapitres. La version longue ajoute 36 interludes aux 72 scènes initiales. Les propositions de Mistral Small 3.2 reçues via LM Studio ont été retravaillées pour raccorder les dialogues, les voix et les gestes. Le livre reste un brouillon court. Aucune modification du monde simulé.
+
+### 25.1 · Bible du roman
+
+Choisir la scène puis **Bible du roman → Ajouter une note**. On peut aussi **Relever les faits** à partir de la prose d’un chapitre, ou demander ce relevé à la fin de chaque chapitre traité dans **Étoffer**. Une réponse JSON illisible n’ajoute rien. Chaque entrée issue du modèle commence en **Invention proposée**, privée. Corriger le texte et décider de son statut. Seuls faits établis, hypothèses et mensonges peuvent être explicitement partagés avec les assistants d’écriture. Restreindre les témoins dans **Qui le sait ?**. Une liste vide signifie que tous peuvent le savoir. Un secret d’auteur et une contradiction restent privés. Une note n’inscrit rien dans le Lore.
+
+### 25.2 · Mémoire du roman
+
+**Mémoire** permet de saisir le fil directeur et de voir les extraits retenus. Le fil reste privé par défaut. S’il est partagé, il doit convenir à toutes les dates. Les rappels réunissent des extraits de trois tomes, trois chapitres et trois scènes antérieurs au maximum. Le résumé partageable de la scène remplace sa prose pour ces rappels. Au plus huit notes valides sont retenues, avec priorité aux rappels et aux personnages présents. Les profils viennent des fiches partageables à cette date. Examiner l’aperçu exact avant envoi. Un passage marqué secret qui a déjà été copié dans la prose ou une consigne publique reste visible dans ce texte.
+
+### 25.3 · Contrôler les raccords
+
+Dans **Continuité**, alterner ordre du récit et chronologie. Revenir de l’an 28 à l’an 1 écarte les données datées de l’an 28 pour les assistants d’écriture. La modification du texte ou de la date d’une source écarte la note jusqu’à vérification. Pour un relevé de chapitre, toutes ses scènes comptent. Les passages suggérés s’appuient sur les liens explicites, la distribution et les occurrences du sujet. Le contrôle automatique ne reconnaît pas toutes les paraphrases ni les incohérences implicites.
+
+### 25.4 · Préparer les rappels
+
+Dans **Fils**, suivre le huit de Nélo jusqu’à l’ardoise de Loïs. Choisir la scène de résolution ou de rappel. L’atelier signale une source disparue, une résolution prématurée ou un fil laissé ouvert pendant plus de six scènes. Une question peut rester ouverte volontairement. Le sort de la huitième caisse en est un exemple.
+
+### 26.1 · Étoffer un passage
+
+En B, sélectionner du texte avant d’ouvrir **Étoffer**, ou choisir une scène ou un chapitre. Régler la longueur visée par passage, le travail demandé, les cinq curseurs et une consigne facultative. Au-delà de 8 000 caractères, sélectionner une portion plus courte. **Préparer la réécriture** ne déclenche aucun envoi. Relire le contenu puis envoyer une étape. Modifier la variante, décocher des paragraphes pour reprendre l’original au même rang et relire le montage. Les changements de découpage demandent parfois une retouche. Un interlude crée une scène après la source. Un remplacement conserve l’ancien texte dans **Versions**.
+
+### 26.2 · Dialogues et décisions d’auteur
+
+Renseigner les objectifs publics, états et émotions dans la scène. **Répéter la scène** reste disponible pour la table ronde en bac à sable. Dans **Étoffer**, choisir **Dialogues** ou faire préparer des répliques par le dialoguiste. **Isoler une invention** dépose une piste dans la bible pour décision ultérieure. Les objectifs privés ne sont pas inclus dans le dossier du narrateur.
+
+### 26.3 · Faire relire un chapitre
+
+Avec les sept assistants, le scénariste et le dialoguiste préparent la narration. Le gardien, le correcteur et le critique relisent la variante. Le lecteur témoin intervient à la fin de la portion traitée de chaque chapitre. Les avis restent dans le carnet des assistants, les réactions dans le lecteur virtuel. Sans ce réglage, seul le narrateur écrit. Un modèle différent peut être indiqué par rôle pendant l’ouverture de l’atelier. L’autorisation réseau d’un modèle ne s’étend pas à un autre.
+
+### 26.4 · Parcours et lecteur virtuel
+
+- **A** conserve l’écriture manuelle. **B** démarre en coécriture, un envoi à la fois. **C** ouvre aussi le tome et le roman. L’ancien bouton **Premier jet** reste indépendant.
+- En C, pour éviter de s’arrêter à chaque intervention, régler l’intervalle de pause, avec zéro pour toute la série. La série nécessite une connexion autorisée sans prévisualisation obligatoire. Les textes validés et propositions en cours sont préservés. Un contrôle bloquant, une erreur réseau ou une réponse interrompue arrête la série. La file, les variantes et les avis sont conservés dans le projet. Un rechargement nécessite une reconnexion puis une reprise explicite. Adopter les variantes pour les inclure dans la publication.
+- **Lecteur virtuel** suit l’ordre des pages. Il reçoit une fenêtre finale de 12 000 caractères, un extrait du début si nécessaire et jusqu’à trois impressions précédentes encore valides. Il ne voit ni la bible ni les fiches. Les retours distinguent compréhension, soupçons, trouble et envie de poursuivre. Un changement de prose en amont périme les lectures concernées. On peut aussi lire la copie de travail avec ses variantes sans alerte. Hors ligne, les repères citent le texte et des questions, sans modèle génératif.
+- Le serveur local est facultatif. Pour un premier essai, choisir un chapitre court et vérifier les extraits, puis ajuster la longueur selon la capacité du modèle. La fenêtre de contexte et les performances dépendent du serveur. L’atelier d’écriture laisse jusqu’à dix minutes à un envoi. Les identifiants de connexion et la clé ne sont pas stockés dans le projet. Le nom du modèle figure dans les avis et les variantes.
+
+## Les mémoires de Dûr · trois siècles
+
+Dans **Vie du monde**, ouvrir **Essayer Les mémoires de Dûr** ou utiliser `Sillage.html#memoires-de-dur`. Chaque lancement de l’exemple crée un projet indépendant. Pour continuer, revenir au fichier sans raccourci. Les sept pièces, les six organisations et les huit personnages du départ peuvent mener à plusieurs histoires. Le monde progresse localement, sans IA et sans scénario final imposé.
+
+### 21.1 · Rapprochements et occasions
+
+**Sagas → Croisements** affiche les points communs repérés par l’auteur entre deux intrigues indépendantes. Parenté, appartenance, contact antérieur, lieu, rivalité économique, confidence, dette, sentiment intense ou document peuvent les rapprocher. Une raison de les rapprocher reste une hypothèse tant qu’aucun canal ne permet le contact. Un entretien exige une présence commune. Une parenté ou une relation préalable permet un courrier. Le moteur vérifie une seconde fois les participants à la réponse.
+
+- **A · Simulation pure** laisse agir le monde. On peut examiner les liens et transmissions. Le directeur ne provoque aucune occasion.
+- **B · Suggestions à valider** suspend le temps pour une occasion ou une découverte. Modifier le rapprochement et sa note privée, autoriser ou refuser. Après autorisation, avancer d’une unité pour obtenir la réponse. Le refus de l’auteur laisse une trace sans appliquer les effets.
+- **C · Direction autonome** présente les occasions aux intéressés. Les personnages gardent leur libre arbitre. Les protections, les limites des plans et les réglages des personnes et organisations restent prioritaires. Le rythme minimum entre occasions est réglable. Les périodes très chargées sont évitées, les dossiers dormants et les protagonistes moins sollicités sont prioritaires.
+
+Pour valider uniquement les occasions et découvertes, passer la liberté et la création en C et garder la direction en B. Pour parcourir les 109 500 jours, choisir C pour les trois réglages, laisser la pause après événement majeur désactivée et cliquer sur **Simuler jusqu’au jour 109509**. Un arrêt en cours de route permet de revoir les événements et de reprendre la simulation.
+
+### 21.2 · Pièces et faux
+
+**Pièces** distingue le créateur, la date d’entrée, le propriétaire, le détenteur, les lecteurs et les groupes ou personnes concernés. Renseigner le contenu apparent et garder la vérité de l’auteur à part. Les trois valeurs sur cinq sont matérielle, politique et sentimentale. La première avance fige la fiche initiale. Un mouvement décidé par l’auteur utilise une unité du récit.
+
+Don, vente, vol, perte, redécouverte, héritage, copie, falsification, destruction et lecture sont datés. Une copie ou un faux a sa propre fiche liée à la source. Une pièce détruite ne peut plus être retrouvée. Une personne peut conserver le souvenir d’un texte lu. Le contenu d’une pièce privée reste réservé au lecteur, même si les autres connaissent son existence. Le logiciel conserve l’ensemble de ces informations dans l’export JSON de l’auteur.
+
+### 21.3 et 21.4 · Les décisions et leurs suites
+
+La rencontre peut déboucher sur une convergence, une opposition, une dépendance, une diversion, une fusion de moyens, une exploitation opportuniste ou la conséquence d’une décision antérieure. La loyauté, l’ambition, la confiance et les interdits des protagonistes influencent leur réaction. Refus, protection d’un témoin, accord, réconciliation ou trahison modifient le risque des deux plans. Les variations s’appliquent à leur prochaine étape. L’influence et la stabilité des groupes peuvent évoluer. Les dossiers gardent leurs identités même après une mise en commun.
+
+Les échanges à deux sont inscrits en aparté. Les participants simulés sans fiche restent des sièges d’archive. Depuis **Générations**, on peut leur consacrer une fiche pour les jouer. Une nouvelle piste peut réveiller un projet dormant. Un lecteur qui vient de recevoir un document peut ouvrir sa propre enquête.
+
+### 22.1 et 22.2 · Sagas et transmissions
+
+Les dossiers reliés par une cause, une riposte, une rencontre ou une transmission sont regroupés. Les motifs et les domaines fournissent aussi des thèmes. Dans **Frise → Composer un fil narratif**, réunir manuellement les dossiers d’un fil et régler son importance.
+
+**Héritages** suit chaque version de dépositaire en dépositaire. Les biens suivent les règles successorales du monde. Le successeur peut assumer une obligation, la refuser, en vérifier la source ou la déformer. Une lignée peut perdre son récit. Les traces anciennes restent consultables. La dette de récit correspond aux dépenses du plan, son poids intervient à la reprise de ce plan. Les organisations vieillissantes peuvent proposer de former la relève. Les recrutements supplémentaires respectent le réglage de création.
+
+### 22.3 et 22.4 · Lire et écrire
+
+Dans **Sagas**, choisir la lecture réelle, publique, secrète ou celle d’un témoin. Les pièces et les héritages détaillés sont des vues d’auteur. Filtrer la frise par personne, organisation, génération, thème, pièce, intrigue ou période. Les points indiquent les étapes, les losanges les croisements et les segments interrompus les périodes de sommeil. Sélectionner un fait puis parcourir ses causes et ses conséquences, lien après lien. Une variante reprend les traces antérieures à l’événement choisi.
+
+**Tomes** propose un plan de lecture par siècle et par tranche de vingt-cinq ans, avec les acteurs fréquents, les successions, les trahisons et les récits perdus. Les chapitres et scènes proposés sont des pistes d’écriture modifiables dans le Lore. **Raconter la saga publique** prépare un brouillon local. La reformulation facultative passe uniquement par le bouton d’envoi, après affichage des extraits publics. Relire le brouillon avant de le conserver. Le texte généré n’a aucun effet automatique sur les décisions.
+
+## Les ombres de Dûr · un siècle d’intrigues
+
+Dans **Vie du monde**, ouvrir **Essayer Les ombres de Dûr**. Le raccourci `Sillage.html#ombres-de-dur` crée lui aussi une nouvelle copie. Pour la retrouver, rouvrir le fichier ordinaire dans le même navigateur et choisir **Mes projets**. Les héritiers de Dûr restent disponibles séparément sur trente ans. Les huit personnages, les six organisations et le reçu donnent le point de départ. Seuls les premiers mandats sont conservés. Les suites dépendent des choix et de la graine.
+
+### 19.1 à 19.4 · préparer les intentions et les contre-intrigues
+
+Dans **Intrigues → Règles et motivations**, activer le moteur pour une simulation existante. Il ne rejoue aucun événement antérieur. Les nouvelles simulations créées par le formulaire proposent cette option cochée. On peut interdire un domaine, protéger un acteur, limiter les dossiers ouverts et réduire le nombre de nouveaux spécialistes. Le rythme réaliste propose une occasion tous les soixante jours environ. Les dates sont adaptées au calendrier. Le mode personnalisé permet de modifier l’intervalle.
+
+| Réglage | A | B par défaut | C |
+|---|---|---|---|
+| Liberté des participants | Arbitrer chaque action | Arbitrer les décisions majeures | Laisser les décisions aboutir |
+| Création par les intrigues | Composer avec les effectifs disponibles | Examiner, modifier, accepter ou refuser la recrue | Laisser le groupe recruter dans les limites prévues |
+
+Pour parcourir le siècle d’une traite, choisir **C** dans les deux réglages et **Simuler jusqu’au jour 36509**. Les dérogations individuelles et la pause après événement majeur restent prioritaires. Le deuxième réglage concerne les spécialistes des intrigues. Les naissances, adoptions et mandats ordinaires relèvent des règles de génération et des conseils.
+
+- Définir un porteur, une cible facultative, un mobile, une priorité et une intensité. À zéro, l’intensité neutralise la motivation. Le plafond de dépense et les méthodes interdites contraignent les décisions. Le sacrifice et les textes de réussite et de renoncement servent à la rédaction. Une intention déjà jouée reste datée dans le dossier.
+- Les initiatives spontanées s’appuient sur les faits connus, les engagements, les conflits, les sentiments, les archives, les réserves et les successions. Le moteur local assemble des plans en quatre étapes. Il peut solliciter un tiers, se replier faute d’argent, changer d’intermédiaire ou attendre une découverte.
+- Une organisation peut recruter un spécialiste si personne ne répond au besoin. En B, modifier son nom, son âge adulte, son parcours, sa compétence et son but avant validation. Retrouver la personne dans **Générations** pour créer sa fiche. Un refus ne débite rien. Un veto sur une action d’un plan déjà lancé le clôt.
+- Un intermédiaire peut rendre un service sans connaître le mobile. Sa loyauté et une double appartenance influencent le risque de fuite. La cible reçoit un indice. Si une place est disponible et que l’enquête est permise, elle peut engager une riposte. Un dossier apparenté mène au plan opposé dans la vue auteur.
+
+### 20.1 à 20.4 · jouer, bifurquer, écrire
+
+Les dépenses et le dénouement modifient les ressources, les rapports de confiance et les souvenirs. Selon les conditions, un accord ou la redécouverte d’une archive devient possible. Un projet transmissible peut changer de porteur ou être refusé par son héritier. Un dossier en sommeil peut reprendre après une découverte, une succession ou une intervention. Sans issue, le moteur y renonce au bout de cinquante ans. Une suspension explicite de l’auteur dure jusqu’à sa levée.
+
+- Dans **Intrigues**, filtrer les dossiers et consulter leurs étapes. Choisir le regard d’un personnage, d’une organisation ou du public pour lire les faits qui leur sont accessibles. Cette vue aide à l’écriture. L’utilisateur de l’atelier a toujours les droits d’auteur.
+- Sur une intrigue en cours, suspendre, reprendre, divulguer un indice ou abandonner. **Dans les coulisses** détaille les causes, les coûts et les conséquences. Une variante créée avant un fait ne reprend ni les recrues ni les effets postérieurs. Continuer les entretiens enregistrés à la table ronde lorsque les deux participants ont une fiche active.
+- Créer un brouillon de scène ou un chapitre privé depuis le dossier. Le bilan sur cent ans résume les maisons, les fortunes, les lignées, les défections et les archives perdues. La chronique retient jusqu’à six faits publics marquants par décennie.
+- **Raconte-moi ce siècle** prépare un texte modifiable sans requête réseau. Une reformulation facultative passe par la connexion IA de la séance. Vérifier les extraits publics et le modèle avant l’envoi explicite. La chronique ne modifie aucun fait du monde. Sa conservation dans le Lore est manuelle.
+
+## Les héritiers de Dûr · trente ans de vie collective
+
+Dans **Vie du monde**, cliquer sur **Essayer Les héritiers de Dûr**, ou ouvrir `Sillage.html#heritiers-de-dur`. Ce raccourci crée une copie indépendante à chaque utilisation. Pour continuer cette copie, rouvrir le fichier ordinaire ou choisir son nom dans **Mes projets**.
+
+Dagna a signé pour sept caisses et Nélo en a expédié huit. Le dispensaire, la compagnie de Silas, les douanes du port, la famille de Nélo, la confrérie des quais et le Sillage gris ont chacun une raison de s’intéresser au reçu. Les huit personnages du port participent à plusieurs conseils. L’exemple commence au jour 10 et se termine au jour 10 959 inclus, à raison de 365 jours par an.
+
+**Un premier parcours**
+
+1. En mode **B**, cliquer sur **Simuler jusqu’au jour 10959**. Examiner la proposition, les motifs des votants et leurs poids. **Autoriser** laisse le vote produire son résultat, y compris un refus du conseil. **Refuser** oppose le veto de l’auteur, sans créer de réunion, de souvenir ni de changement de patrimoine. Un veto peut ouvrir un mandat de secours.
+2. Pour écrire une intervention ou changer une voix, le faire avant d’autoriser. Pour poursuivre le débat, ouvrir le conseil depuis le journal à la table ronde. Cette discussion enrichit la scène. Pour changer le résultat acquis, créer une variante avant le vote.
+3. En mode **C**, laisser défiler trente ans. Avec le mode **A**, chaque proposition attend une réponse. Le réglage propre à une organisation et celui de l’autre partie peuvent imposer un arrêt, comme les réglages individuels des témoins. Les protections restent actives.
+4. Dans **Histoire**, choisir **Réelle** et **Mandats et lignées uniquement**. Retrouver la transmission du registre, revenir juste avant et essayer un veto dans une variante. Chercher ensuite la version du reçu qui circule dans chacun des deux parcours. Les autres projets et la chronologie d’origine restent accessibles.
+
+### 17.1 à 17.3 · Créer et régler un groupe
+
+Depuis **Fiches**, activer la vie collective pour la simulation choisie. En l’absence de simulation, Sillage en ouvre une. Dans **Vie du monde → Organisations**, le bouton **Organisation** propose une fiche existante, dix modèles ou un type personnalisé. Un « Clunk » peut avoir sa propre direction. Les appartenances et relations de départ sont copiées au moment de l’activation. Les réglages collectifs sont ensuite propres au parcours.
+
+Ouvrir **Direction et conseil**. Distinguer le titre officiel du membre le plus influent. Chaque siège possède une fonction, une influence, une loyauté, des dates d’entrée et de sortie inclusives et un éventuel accès aux secrets. Un membre peut siéger dans plusieurs groupes. Le régime règle le poids des voix et la succession. Le régime personnalisé utilise l’influence avec une prime de direction. Les dix valeurs et huit stocks sont facultatifs. Les stocks sont des indices entre 0 et 100. La population anonyme reste un nombre, même pour des millions d’habitants.
+
+Dans **Répliques du conseil**, écrire pour chaque membre son soutien ou son objection. Le moteur détermine le vote avant de choisir la réplique. Un champ vide conserve une prise de parole automatique.
+
+Un mandat précise un acte, un objectif, une cible éventuelle, un mandataire, une fenêtre de dates, un budget en pourcentage de la richesse, un sacrifice et des ressources intouchables. Les interdictions et ressources intouchables bloquent l’acte. Le texte du sacrifice explique le compromis au conseil. Pour écrire une bifurcation, choisir **Dépend du mandat**. Par défaut, la suite exige une réussite. Cocher la condition inverse pour une défaite, un veto ou un abandon. Un mandat sans cible requise ou sans moyens attend son échéance. Un groupe peut aussi prendre des initiatives de sa propre volonté.
+
+### 17.4 et 18.1 · Conseils et rapports de force
+
+Le conseil arbitre selon les voix pondérées. Il tient compte des liens personnels, des appartenances concurrentes, de la loyauté et du coût. Un membre peu loyal peut soutenir puis saboter une décision. Les accords négociés exigent une majorité stricte de chaque délégation représentée. Les doubles appartenances ne donnent pas deux voix à la même personne. Pour les actes confidentiels, seuls les initiés et la direction siègent. Les votes importants ou demandés par l’auteur réunissant au moins deux agents disposent d’une table ronde. La simulation fonctionne localement, sans solliciter un modèle à chaque tour.
+
+Les liens peuvent coexister, y compris une alliance et une opération d’espionnage. Une guerre interrompt notamment les alliances et contrats, la paix met fin au conflit et à l’embargo. Une absorption retire le groupe absorbé des initiatives. Une scission peut former une autre branche. Les conseils conservent leurs décisions et les personnages gardent des souvenirs privés dans la variante.
+
+### 18.2 et 18.3 · Lignées et archives
+
+Dans **Générations**, activer la simulation des générations et choisir les règles de chaque peuple. Les protections contre la mort, le vieillissement ou les changements personnels sont distinctes. Les dynasties peuvent accueillir des enfants. Les unions excluent les apparentés connus. La naissance ou l’adoption transmet une partie des dispositions familiales avec possibilité de rejet des traditions. Une disparition peut ouvrir une succession ou entraîner une extinction. Les nouveaux venus restent des personnes simulées jusqu’à **Créer sa fiche de personnage**. La fiche créée est commune au projet, sa participation est datée dans le parcours.
+
+Les archives distinguent le récit public, la version interne, le secret des initiés, le souvenir individuel, la version historique diffusée et la vérité réservée à l’auteur. La version historique remplace le récit public quand elle existe. Les dialogues peuvent citer la version publique et, entre membres identifiés, le récit interne. Les secrets, les souvenirs privés et les notes d’auteur restent hors du texte partagé au modèle. Une transmission change le dépositaire. Une falsification peut altérer les récits ultérieurs. Le vol donne une copie au destinataire, sans note d’auteur ni souvenir personnel. Un document perdu devient inaccessible jusqu’à une redécouverte.
+
+### 18.4 · Lire la fresque
+
+Les pistes regroupent organisations, personnages, conflits, générations et archives. Sélectionner une période ou déplacer le curseur pour consulter la carte à cette date. Cliquer sur un fait de la chronique recale le curseur. **Aujourd’hui** revient à l’extrémité du parcours. Les bilans annuels sont masqués par défaut. La vue publique écarte les actions privées. La vue réelle montre les faits de l’auteur, la vue secrète isole les affaires privées et le point de vue d’un témoin ajoute ses informations au récit public. Ces filtres sont des outils d’écriture. L’export du projet complet contient les secrets.
+
+Le calendrier en années réserve plusieurs moments de décision par an pour les groupes activés avant le premier tour. Les anciens journaux conservent leur échelle. Pour les longs parcours, préférer le rythme narratif. Le moteur produit des événements marquants et des bilans, sans créer une fiche pour chaque habitant. Les paramètres initiaux sont relus sur toute la période. Pour les modifier sans changer la lecture de la première version, créer une variante.
+
+## Vie du monde · entre deux rencontres
+
+**Premier essai.** Depuis **Vie du monde**, ouvrir une copie de Dûr. Le raccourci local `Sillage.html#jours-incertains` ouvre directement une nouvelle copie en pause, au matin du jour 10, en mode B. Le rechargement conserve cette copie. Sur un ancien reçu 0.6 qui contient encore Dagna, Nélo et « La confrontation » au jour 9, **Ajouter Les jours incertains** ajoute le parcours et les six nouveaux personnages au projet ouvert. L’ouverture et la conversion seules n’ajoutent aucun personnage. Les trois parcours écrits gardent leur historique.
+
+**Les jours incertains** part du jour 10 avec la promesse de Nélo. Maëra et Varek travaillent à la douane, Éline seconde Dagna, Orven écoute sa clientèle et Silas vise le contrat. Toma a ses propres dettes. Cliquer sur **Prochain événement**, puis **Simuler jusqu’au jour 30**. Au premier arbitrage, créer une **Variante** avant de choisir. Rejouer avec un refus, ou modifier la graine dans **Temps et réglages**. Observer ensuite le reçu, la diffusion des témoignages et la confiance de chacun. Une autre graine peut produire une autre issue.
+
+| Liberté | Décisions automatiques | Intervention |
+|---|---|---|
+| A · Guidé | Aucune initiative | Accepter ou refuser chaque proposition |
+| B · Équilibré, par défaut | Actions courantes | Arbitrer les actes graves, les objectifs majeurs et les transmissions sensibles |
+| C · Libre | Toutes les initiatives autorisées | Pause manuelle ou pause après un fait majeur |
+
+Le réglage individuel remplace celui du parcours pour le personnage. Le plus prudent des deux participants prévaut. La protection individuelle empêche les actes majeurs. Un veto ne produit aucun souvenir et met fin à l’objectif. Un changement de mode laisse l’arbitrage en cours à l’auteur.
+
+### Préparer une ellipse
+
+1. Dans **Essai libre → Chronologie**, choisir l’unité du récit avant la simulation. Les parcours existants conservent leur horloge. **Jour** et **Date** proposent une précision quotidienne (quatre périodes) ou détaillée (heures). **Narratif** joue une période par unité. En **Date**, les longueurs de mois et années bissextiles sont prises en compte.
+2. **Nouvelle simulation** recopie les évolutions retenues du parcours choisi jusqu’au départ inclus. Pour conserver aussi les lieux, les objectifs, la propagation et le journal, utiliser **Variante** sur une simulation existante. Les réglages actuels sont copiés. Les fiches, le Lore et les documents restent communs au projet.
+3. Dans **Lieux**, indiquer les horaires, le temps de trajet et les accès. Dans **Personnages**, ajuster le tempérament et les quatre plages de la journée. Pour se rencontrer, deux personnes doivent être ensemble, disponibles et admises. Une lettre peut partir à distance.
+4. Définir les objectifs, les soutiens, les rivaux et les réponses possibles. Les conditions reconnaissent le nom exact d’une action, d’une réussite ou d’une intervention. Une échéance passée peut provoquer un abandon. Un objectif persistant est réessayé avec un délai croissant. Le catalogue réutilise un modèle sur plusieurs personnages. Les conséquences politiques sont des faits narratifs et des déclencheurs, sans moteur économique ou militaire.
+5. Les périodes avancent sur commande. À chaque pas, le moteur retient au plus une initiative marquante parmi les propositions. Les routines et les temps morts restent implicites. Les rencontres fortuites sont davantage espacées après le premier mois. Les personnages peuvent réagir à un refus ou chercher à vérifier un bruit qui court.
+6. **Intervenir dans le récit** inscrit une expérience personnelle. Le journal explique la décision et montre les autres initiatives envisagées. Le bilan signale notamment les engagements en retard et les récits différents sur un même sujet. Les filtres portent sur les participants, leur groupe à la date du fait, le lieu et la gravité.
+7. Depuis une entrée, ouvrir le dialogue à la **Table ronde**, créer une variante juste avant le fait ou le reprendre comme brouillon, témoignage du Lore, souvenir ou piste d’intrigue. Les trois premières destinations rejoignent le projet commun, y compris si l’auteur y a transféré une confidence. L’intrigue ajoute un objectif local. Les évolutions du parcours restent visibles dans **Essai libre → Évolution**. Attendre **Enregistré** avant de quitter. Une reprise ne fait pas avancer le temps.
+
+### Rumeurs et IA
+
+**Rumeurs** donne à chaque message une source, une date, un degré de certitude et une règle de transmission. Une nouvelle information est verrouillée par défaut. Les textes de relais facultatifs décrivent les déformations successives. Chaque destinataire reçoit la même origine une seule fois. La chaîne conserve le chemin et la certitude ne monte pas avec la répétition. Renseigner un même sujet pour rapprocher deux témoignages. Un écart invite à enquêter et ne prouve pas qu’un témoin ment. Les secrets du Lore ne deviennent jamais automatiquement des rumeurs.
+
+**Classique** fonctionne hors connexion. **Hybride** permet de retravailler à la demande les deux voix d’un échange public encore intact. **Immersion** permet aussi de demander au modèle de choisir une initiative publique admissible, puis de la soumettre à l’auteur. Les appels se font à la demande, hors du calcul des ellipses. Les bruits rapportés et les apartés sont écartés. Le modèle reçoit le contenu public affiché dans l’aperçu. Vérifier les propositions avant de les retenir. En cas d’erreur, le moteur classique reste disponible.
+
+## Essai libre · une rencontre sans quête
+
+Ouvrir **Essai libre**, puis **Essayer Le reçu de Dûr** dans la bibliothèque. Ce bouton crée un autre projet. Le raccourci local `Sillage.html#recu-de-dur` ouvre directement une nouvelle copie dans **Essai libre**. Le raccourci est retiré de l’adresse à l’ouverture pour que le rechargement conserve les modifications. Revenir au projet précédent depuis le menu en haut à gauche. Un changement de projet déconnecte le modèle.
+
+1. Sélectionner Dagna et déplier **Point de vue** sur petit écran. Au **jour 4**, elle a signé pour sept caisses. Au **jour 7**, elle a lu le manifeste qui en annonce huit. Nélo apprend l’écart au **jour 9**.
+2. Choisir **Discuter**, puis demander « Qu’indique le manifeste ? ». **Cadre du récit** permet de remonter dans le temps ou de changer d’interlocuteur. Cette action efface le fil temporaire pour empêcher le futur d’entrer dans le passé.
+3. Revenir à l’essai, choisir Nélo comme interlocuteur et **Préparer une rencontre**. Compléter le sujet public, par exemple « Combien de caisses avez-vous reçues ? ». La date, les circonstances et le mode de lecture sont repris dans la séance. Les textes saisis dans le sujet public sont communs à tous les participants.
+4. Essayer aussi **Documentaire**. Dagna peut alors citer le reçu à partir du jour 4. Nélo, qui n’a pas accès à cette pièce, ne peut pas la citer.
+
+### Le reçu de Dûr, du quai vide à la seconde livraison
+
+Dans **Essai libre**, sélectionner Dagna, choisir Nélo comme **Interlocuteur** et ouvrir **Évolution**. Pour comparer les versions sans créer de propositions, choisir **Bac à sable**. Les trois parcours écrits restent indépendants de la simulation. Si un ancien exemplaire possède encore Dagna, Nélo et « La confrontation » au jour 9, la bibliothèque propose **Ajouter la suite du reçu de Dûr**. L’ajout reste facultatif. Pour écrire sans les événements de démonstration, utiliser un projet vierge ou conserver la copie 0.5 sans ajouter la suite.
+
+| Jour | Essai |
+|---|---|
+| 9 et 10 | Nélo découvre le reçu puis promet de retrouver la huitième caisse avant la fin du jour 14. |
+| 12 et 14 | Dagna entend une rumeur et attend en vain. Le délai court encore. Nélo connaît la raison de son absence. |
+| 17 | La promesse est en retard. Une douanière confirme l’arrestation. Dagna peut réviser son jugement sans connaître toute l’histoire. |
+| 20 | Comparer **Le détour**, **Le marché** et **Le double scellé**. Dagna pardonne dans le premier, estime la promesse rompue dans le deuxième et reconnaît la restitution dans le troisième. |
+| 30 | Choisir **Discuter** et demander « Vous acceptez cette livraison ? ». En classique, comparer les trois réponses d’exemple et ouvrir **Relations** pour retrouver la cause des écarts. |
+
+Les trois réactions du jour 30 sont des convictions écrites pour l’exemple. Elles peuvent être modifiées ou écartées dans **Mémoire**. Les courbes reflètent les changements validés. Un modèle connecté peut proposer une autre formulation.
+
+### Comment faire évoluer les personnages
+
+**Essai libre → Évolution**, **Fiches → Évolution** et **Table ronde → Bilan → Évolution** ouvrent le suivi. Dans une discussion, régler le **Cadre du récit**. Pour que deux personnes évoluent, nommer l’interlocuteur. Avec un visiteur anonyme, l’auteur peut proposer un souvenir depuis une réponse classique. Les discussions ne sont pas sauvegardées en entier, mais les propositions conservent leurs extraits d’origine. Les rencontres restent enregistrées.
+
+| Politique | Ce qui reste après l’essai |
+|---|---|
+| **Auteur** par défaut | Les propositions attendent une validation. On peut les modifier, les retenir, les refuser ou valider les effets mineurs en bloc. |
+| **Bac à sable** | Aucun effet tiré automatiquement des échanges. La rencontre et les modifications manuelles de l’auteur restent enregistrées. |
+| **Autonome** | Seuls les effets mineurs sont retenus directement. Importance et intensité doivent rester à 3/5 ou moins. Sont concernés les petits écarts de sentiment jusqu’à 0,25/5, les souvenirs privés ordinaires, les humeurs et les rappels. |
+
+Le mode de dialogue (classique ou IA) se règle séparément. Documentaire et Uchronie ne proposent pas d’évolution automatique. En Immersion individuelle, une réponse improvisée doit être relue et conservée pour que sa formulation déclenche une évolution. La question du personnage incarné peut déjà avoir produit des propositions.
+
+- **Bilan** présente l’extrait d’origine, les personnes concernées et la lecture proposée. Les règles locales utilisent des indices de formulation et peuvent se tromper sur le sarcasme, la négation ou l’intention. Corriger l’interprétation avant de l’approuver. Un aparté ne concerne que ses destinataires. Les consignes de direction ne sont pas des témoignages.
+- **Mémoire** rassemble les effets retenus. **Nouvelle proposition** sert aussi à écrire un fait antérieur à la rencontre. Distinguer sa date de la date où le personnage l’apprend. Une version incertaine peut être sincèrement fausse. Le récit du personnage, la citation originale et la vérité de l’auteur restent distincts. Le droit de parole s’applique au texte retenu. Les motifs et les citations originales restent des notes d’auteur. Si le texte reprend une citation, la relire avant d’en autoriser le partage.
+- Une impression immédiate s’estompe plus vite qu’un épisode, une émotion, une expérience relationnelle ou une conviction. La netteté dépend du temps du récit, de la personne, de l’importance et du dernier rappel. **Raviver** crée un rappel daté. Un souvenir fondateur ne s’estompe jamais. Un souvenir estompé reste lisible par l’auteur. **Annuler l’effet** le déplace dans les refus du bilan, où **Rétablir** permet de le récupérer.
+- Les promesses, dettes, serments, menaces, faveurs et objectifs communs ont une échéance facultative. Une échéance dépassée indique un retard. L’auteur décide à quel moment l’engagement est tenu, rompu, pardonné ou annulé. Pardonner ne rend pas automatiquement la confiance.
+- **Relations** montre les deux sens du lien à la date choisie. Sélectionner une variation pour revoir son origine. La carte compare les valeurs et peut ne retenir que les écarts. Les jauges affichées sur 5 avancent par pas de 0,005. **Liens** définit le point de départ commun. Les changements validés et le report explicite de confiance au bilan sont datés. Un report remplace les variations de confiance du même bilan dans le même sens.
+- Les habitudes sont propres à un duo. Un surnom, un geste ou un rituel peuvent revenir après plusieurs répliques. Un sujet sensible change le ton, un sujet à éviter peut entraîner une réserve ou un silence. Saisir les expressions à détecter sur des lignes distinctes. Les formulations à partager en tête-à-tête doivent avoir le droit **Duo** ou **Public**.
+- **Profil** règle les huit sensibilités, les sentiments supplémentaires et les verrous de personnalité. Les réglages de la fiche sont communs aux parcours. Les changements de traits sont datés et toujours soumis à validation. Deux précédents validés et une nouvelle expérience semblable peuvent suggérer une évolution de la méfiance ou une conviction. L’humeur, elle, finit par passer.
+- **Journal** rassemble jusqu’à cinq souvenirs récents en local. Une page de journal reste privée. On peut aussi en faire une proposition de souvenir ou de conviction. Avec un modèle configuré, le bouton d’envoi explicite utilise uniquement les extraits communicables affichés et remplace le brouillon. Relire le résultat avant de le soumettre au bilan. Aucun journal n’est envoyé en bloc.
+
+Une variante de rencontre reprend les effets validés jusqu’à la bifurcation. Les propositions ultérieures, les refus et les effets des autres parcours ne suivent pas. La chronologie générale, le Lore, les textes de référence et le profil de départ restent communs. Les garder neutres si la vérité diverge selon le parcours. Le JSON complet contient aussi les citations privées, les refus et les variantes.
+
+### Écrire les personnages
+
+**Nouveau personnage** crée une fiche directement utilisable. Aucune scène ni carte à préparer. Son nom, son rôle public, son portrait et sa personnalité sont communs aux espaces de travail. Dans **Portrait**, choisir une inspiration pour la jeunesse, lire puis ajouter le souvenir. La suggestion de trait reste facultative. Chaque texte biographique a sa case de partage. La date de disponibilité de la biographie adulte s’applique aux huit rubriques sauf à la jeunesse. Les autres informations permanentes, comme le nom et le rôle public, restent utilisables. Pour un parcours en plusieurs temps, utiliser les témoignages datés.
+
+Dans **Liens**, régler séparément les sentiments de chacun envers l’autre. Les dix valeurs de 0 à 5 sont indépendantes. La première modification crée la relation. Une date peut en retarder l’effet. Le récit du lien reste privé sauf autorisation pour un dialogue à deux. Les intensités peuvent être envoyées au modèle pour adapter le ton. En classique, les sentiments les plus marqués peuvent infléchir l’émotion et la confiance de départ.
+
+**Fiches → Contexte** et **Essai libre → Contexte** utilisent les mêmes données. Choisir un type existant ou créer une fiche d’un type libre comme « Clunk ». Attribuer explicitement les membres. Une flèche sur la carte ou une propriété « Famille » ne donne aucun droit de lecture.
+
+| Texte | Qui le connaît | Quand le raconter |
+| --- | --- | --- |
+| Histoire publique | Tout le monde | À tout interlocuteur |
+| Histoire interne | Membres présents à partir de la date de la version | Entre membres actifs |
+| Cercle restreint | Membres habilités | Entre membres actifs habilités |
+| Vérité de l’auteur | Auteur uniquement | Jamais transmise en tant que contexte |
+
+Les dates d’entrée et de sortie sont incluses. Un ancien membre garde la version connue pendant son appartenance, sans autorisation de la raconter. Chaque groupe conserve une seule version courante. Pour garder ses anciennes versions, en faire des souvenirs datés. Une discussion avec un visiteur anonyme ne donne aucun accès interne. Les habilitations sont vérifiées pour toutes les personnes présentes.
+
+### Choisir une date et un point de vue
+
+Dans **Chronologie**, l’unité vaut pour tout le projet. Un changement conserve les nombres. Le calendrier complet utilise AAAAMMJJ. Les années et les repères acceptent les valeurs négatives. À date égale, les événements sont disponibles ensemble. **Fin de la chronologie** inclut toutes les dates. Le chapitre de la carte reste une indication distincte pour les relations de la table.
+
+- **Auteur** présente les faits par ordre chronologique. **Lecteur** les classe selon leur révélation. Une révélation au lecteur ne donne aucun savoir aux personnages.
+- La diffusion publique rend le fait communicable à partir de la date choisie, au plus tôt lors de l’événement. Sans date de diffusion, le fait reste privé.
+- Chaque témoin peut avoir sa propre version, une source, une émotion, une certitude et une date d’apprentissage. Cette version prime sur la version publique. Cocher la case de partage pour la rendre utilisable en dialogue.
+- Les savoirs du Lore et les souvenirs peuvent eux aussi avoir un repère d’apprentissage. Sans repère, ils restent accessibles à toutes les dates selon leurs permissions. Le bilan conserve la date de l’essai dans les souvenirs et les témoignages retenus.
+
+### Travailler sur des sources
+
+Dans **Sources**, coller des extraits de texte séparés par des lignes vides, renseigner l’auteur et la page, choisir la date, les lecteurs et le droit de citation. Le classement local tient compte des termes de la question. Les biographies, histoires, témoignages et extraits fournissent ensemble jusqu’à 14 passages et 5 700 caractères de texte par tour. La liste combinée avec le Lore et le profil est limitée à 12 500 caractères de texte, hors métadonnées et historique.
+
+- **Documentaire** donne des citations locales avec leurs références. Les interventions libres de l’auteur restent possibles.
+- **Interprétation** utilise les éléments autorisés et les règles de dialogue du mode choisi.
+- **Uchronie** invite le modèle en improvisation à proposer des divergences comme hypothèses. Une invention entre au projet de référence seulement si l’auteur la reprend.
+
+Ces règles filtrent les données envoyées. Le contrôle des reprises littérales ne détecte pas toutes les paraphrases ni les inventions. Vérifier les réponses avant validation.
+
+## Essayer La huitième caisse
+
+1. Dans **Scènes**, ouvrir le brouillon. Cliquer sur la scène pour lire son texte intégral. Ouvrir **Écriture** pour modifier le texte et les personnages. Cliquer sur une branche pour écrire son choix, son résultat et d’éventuelles répliques. **Parcours** recense les liens vers les autres scènes.
+2. Choisir **Aperçu**. Comparer les bordereaux est libre. Les 20 biens disponibles ne suffisent à remplacer la caisse que si **60 s consécutives de besoins couverts au siège** est coché dans **Contexte d’essai**. Demander conseil à Dagna, puis au secrétaire.
+3. Cocher **Repaire pirate** ou réunir **Information du receleur** et **Fragment confié au réseau**. La troisième piste apparaît. À 600 secondes écoulées, l’offre expire. **Rejouer** réinitialise cette simulation.
+4. Dans **Fiches**, choisir **Personnaliser**. Cocher un champ le masque sans effacer sa valeur. Modifier ses libellés, ajouter d’autres propriétés ou changer le type de fiche. Les images PNG, JPEG ou WebP sont limitées à 5 Mo chacune.
+5. Ouvrir **Carte**. Double-cliquer sur le fond pour poser une nouvelle fiche. Faire glisser les fiches ou les déplacer avec les flèches du clavier. **Lier** crée une relation orientée avec une description libre. Cliquer sur son nom pour la modifier. Double-cliquer sur une fiche ou appuyer sur Entrée pour l’ouvrir.
+6. Dans **Lore**, ajouter une partie, un chapitre et un paragraphe. **Totalement** donne le texte intégral. **En partie** et **Soupçonne** exigent une version rédigée séparément. **Ignore** et **Incapable de l’imaginer** ne divulguent rien. Vérifier la lecture avec **Point de vue**.
+7. Dans **Agents**, demander au receleur « Que sais-tu du remorqueur ? » puis « Précise ». Comparer avec Dagna. Ces interlocuteurs locaux réagissent en mode classique aux mots-clés, à leurs dix traits et aux paragraphes connus. Ils peuvent reprendre le dernier sujet connu pendant la conversation. Choisir Immersion avec un modèle connecté pour produire une réplique libre. Les conversations temporaires disparaissent quand on change d’interlocuteur ou d’écran.
+8. Une réplique ou réponse personnalisée avec **Savoir requis** exige une connaissance totale du paragraphe. L’auteur reste responsable des phrases sans condition, des intitulés et du texte public. Les personnages ne déduisent pas automatiquement ce que sait leur faction.
+
+## Secrets, rumeurs et témoins
+
+**Lore → Point de vue** donne accès aux informations du personnage, y compris celles qu’il garde pour lui. Un paragraphe secret réserve par défaut toute version connue aux confidents. Pour chaque personnage ou faction, **Droit de parole** peut autoriser toutes les discussions, réserver la version aux confidents ou imposer le silence. Le champ **Source à citer** peut apparaître avec la réponse. Utiliser une désignation qu’il est permis de partager. Le titre et les mots associés permettent la recherche, sans afficher le texte intégral aux détenteurs d’une simple rumeur.
+
+**Scènes → Dialogues** donne le texte d’ouverture et toutes les branches du point de vue de l’auteur, y compris les résultats des choix cachés. **Aperçu** joue uniquement les réponses disponibles. Une scène sans réplique est signalée. L’auteur garde la main sur ce qui est dit. Le bouton **Écrire la suite** permet d’ajouter une transmission au choix correspondant. Elle est appliquée dans l’aperçu avant les répliques de résultat. Les transmissions suivent le parcours jusqu’à **Rejouer**. Le lore de départ reste inchangé. Une rumeur ou un soupçon n’efface ni un savoir complet ni une connaissance partielle. Un personnage incapable d’imaginer le fait ne l’apprend pas par ce moyen.
+
+### Essai avec Un témoin embarrassant
+
+1. Choisir la quête dans la bibliothèque et ouvrir **Dialogues**. Dans une copie précédente avec la scène intacte, utiliser **Ajouter le dialogue du manutentionnaire**. Cette action est facultative et annulable. Si des répliques ont déjà été écrites, le bouton disparaît. **Copier l’exemple** crée un autre projet sans remplacer le premier.
+2. Dans **Aperçu**, valider la scène précédente et le droit de consultation. Choisir **Comparer sa signature au registre**. La rumeur du quai devient une information vérifiée pour le secrétaire. Cocher **Jouer en tant que confident** pour entendre sa confirmation privée.
+3. Rejouer en choisissant la protection du témoin ou la divulgation de son matricule. Ces branches n’accordent pas ce savoir au secrétaire. Dans **Agents**, demander au manutentionnaire « Pourquoi as-tu peur ? ».
+
+## Conversation et personnalité
+
+Les entretiens s’ouvrent sans quête. Une scène est facultative pour demander un conseil. En discussion, le conseil suppose une réserve nulle et aucun prérequis. Dans l’aperçu, il dépend du stock et des conditions simulés. Sélectionner un agent avant de choisir pour lire sa réaction après la décision.
+
+- Régler le sexe librement pour la présentation, choisir un style et un tempérament indépendamment, puis ajuster les dix traits. Un profil de recycleur favorise l’enquête, un militaire la discrétion, un pirate la négociation. Le tempérament modifie également le ton et la recommandation.
+- Les goûts et les tics se désactivent sans effacer leur valeur. Certains goûts infléchissent le conseil, par exemple l’entraide, les preuves, le secret, le profit ou le commerce. Les répliques écrites sont prioritaires. Le tic s’ajoute à la réponse d’essai, sans modifier le texte enregistré.
+- Tester « Que sais-tu ? », « Des rumeurs ? », « Des soupçons ? », puis « Ta source ? ». La relance porte sur le dernier sujet connu. Passer de confident à interlocuteur ordinaire efface le fil pour éviter de conserver les confidences à l’écran. La discussion ne modifie pas les savoirs.
+- En mode classique, les réponses utilisent des règles locales, des formulations préparées et les textes accessibles. Ce système n’interprète pas toutes les paraphrases. Les secrets correspondent à des contraintes d’écriture. Ils restent lisibles par quiconque reçoit le projet complet.
+
+## Construire la voix d’un personnage
+
+Dans **Agents → Fondements**, les treize rubriques sont facultatives. Ajouter plusieurs exemples à la suite ou saisir un texte libre. Les références à Kant, Freud ou Keynes sont des pistes d’écriture. Cocher la case de partage d’une rubrique pour la rendre utilisable dans une conversation. Les autres rubriques et les commentaires de fiche restent dans l’éditeur. Pour un élément qui dépend du niveau de confiance, utiliser **Lore** ou **Souvenirs**.
+
+Les dix traits se règlent de 0 à 5. Désactiver un trait conserve sa valeur, applique la valeur neutre de 3 dans les règles et l’omet du profil transmis au modèle. Le rôle vient des propriétés visibles de la fiche. Une responsable de dispensaire peut parler comme un ministre sans se présenter comme telle.
+
+Dans **Tic de langage**, cliquer sur **Expression ou geste**. Essayer « Patron… » en début de réplique sur un désaccord à 100 %, puis écrire « Vous avez tort ». Avec la variété active, une expression déjà entendue dans les trois réponses précédentes est écartée. Choisir une émotion dans la discussion pour forcer un essai. Le mode automatique reconnaît des indices simples dans la question. Le curseur de créativité règle la température du mode Immersion, indépendamment de la fréquence des tics.
+
+**Dans les coulisses** présente les règles de Sillage, les traits actifs, l’émotion, les connaissances admissibles et le passage retenu quand il est identifiable. Les raccourcis ouvrent les fondements ou les sources du personnage. Pour une improvisation, l’outil indique ce qui était disponible et les contrôles réellement appliqués. Il ne peut pas attribuer une phrase du modèle à une source avec certitude.
+
+**Ajouter mon exemple** insère une copie et conserve le modèle dans la rubrique du projet. Les autres personnages peuvent le reprendre dans leur liste. **Mes exemples** permet de le modifier ou de le supprimer sans réécrire leurs fiches. Pour vérifier le registre affectif, essayer « Qu’aimes-tu ? » puis « Et si je te dis que je t’aime bien ? » avec le tempérament Yandere. Les règles locales séparent goûts et affection.
+
+## Table ronde
+
+1. Choisir **Essayer La huitième caisse** pour réunir Dagna, Nélo, le secrétaire et le manutentionnaire si sa fiche existe. Ou partir de **Scènes → Réunir les personnages**. Pour une rencontre indépendante, utiliser **Nouvelle rencontre** ou le bouton + de la bibliothèque.
+2. Préparer un sujet public. Vérifier les connaissances dans le panneau dépliable. L’intention guide la décision de parler. Le texte de l’objectif privé aide à classer les sujets par mots communs. Un observateur garde le silence. Décocher la présence initiale prépare une arrivée tardive. **Commencer** enregistre la rencontre et les liens de départ. Le chapitre sert à choisir les liens actifs, zéro réunit toutes les périodes.
+3. **Une réplique** laisse parler un personnage. **Un tour** donne au maximum une prise de parole à chacun. **Automatique** limite la série à 2–50 interventions, 8 par défaut. Une demande directe, un désaccord sur des quantités, une accusation ou un soutien peuvent changer la priorité. La séance peut s’arrêter avant la limite. Ajouter une intervention pour la relancer. La reprise se fait en pause, en mode classique.
+4. **Intervenir** suspend la lecture. Dans **Incarnation**, interpréter un invité et éventuellement interpeller quelqu’un devant la salle. Dans **Narration**, introduire un événement public. **Aparté** restreint l’audience aux destinataires présents. **Direction** change l’intention, l’objectif ou l’émotion sans ajouter de parole. Utiliser **Entrer**, **Sortir** ou **Inviter en cours de séance** pour modifier la distribution.
+5. Le **point de vue du fil** montre les interventions effectivement entendues et les réactions du personnage. Sa présence ne transforme pas un témoignage en fait certain. Le point de vue de l’auteur, le bilan, les comparaisons et le JSON du projet comprennent des informations privées.
+6. **Dans les coulisses** indique les règles appliquées. **Créer une variante ici** recopie les événements jusqu’au passage choisi. La variante garde ses propres présences, consignes et variations de confiance. Les fiches et le Lore de référence restent communs au projet. **Comparer** montre la première divergence, les passages suivants et la confiance dans chaque version. **Revenir en arrière** retire la dernière intervention de la version courante.
+7. **Bilan** laisse sélectionner le texte public pour créer une scène, compléter un dialogue existant, exporter en texte ou ajouter un événement à la **Chronologie**. L’auteur peut retenir un souvenir privé ou un témoignage sous silence pour un membre de l’audience. Un témoignage conserve l’attribution de la déclaration. Le bilan permet de reporter séparément une valeur de confiance sur la carte après confirmation. Les autres effets se relisent dans **Évolution**.
+
+### Interpréter le bilan
+
+La confiance va de 0 à 100 dans chaque sens. La jauge de confiance d’un sentiment actif fixe le départ à 20 points par cran. À défaut, une valeur explicite du lien de la carte prime. À défaut, une alliance solide, un lien familial ou une amitié commencent à 80, un conflit à 20, les autres à 50. Une accusation directe retire 14 points, une incohérence numérique en retire 6, un soutien adressé ajoute 9 points. La détection utilise des indices de formulation et peut se tromper. Les explications se consultent intervention par intervention.
+
+### Jouer avec un modèle
+
+**Classique** utilise les savoirs autorisés en public, les répliques préparées et des règles locales. **Assisté** dans la salle soumet une improvisation à relecture, modifiable ou rejetable. **Autonome** l’ajoute directement à la simulation. Une requête concerne une seule voix. Les modes IA emploient la connexion de la séance et le contrôle avant envoi décrit plus bas. Pour enchaîner des répliques sur le réseau local, activer **Faire confiance pour cette séance** dans **Connexion IA**, puis sélectionner **Autonome**, régler **Limite automatique** et lancer **Automatique**. **Pause** arrête la série sans retirer la confiance. Le mode **Assisté** conserve la relecture de chaque proposition.
+
+Le modèle reçoit le cadre public, les présents, le profil partagé du locuteur, les passages communicables et jusqu’à dix interventions publiques entendues par toute la distribution présente. Le tour rappelle le locuteur, son destinataire, son action et, le cas échéant, sa propre version communicable des faits. Les apartés et les consignes privées peuvent orienter l’action ou l’émotion locale. Leur texte et les objectifs privés ne sont pas joints à la requête. Toute information saisie aussi dans un champ public ou prononcée à voix haute peut être envoyée. L’improvisation peut introduire des erreurs ou deviner un secret. Examiner le texte avant de le conserver.
+
+## Écrire les croyances et les indiscrétions
+
+Dans **Lore** ou **Agents → Savoirs et sources**, séparer les éléments suivants.
+
+- Le niveau détermine ce qui est connu. Une erreur remplace la version connue par la croyance rédigée. Un personnage qui ment conserve sa version connue, mais raconte seulement le mensonge rédigé. Laisser ce texte vide impose le silence. Une réplique exigeant la vérité reste bloquée dans les deux cas.
+- L’intérêt règle l’ordre des sujets spontanés en mode classique. Un sujet indifférent ou non concerné doit être nommé pour être proposé, sauf relance directe. Choisir « Ignore » et « Non concerné » pour une ignorance sans curiosité.
+- Le droit de parole est indépendant. « Sur demande » exige le titre ou une expression déclarée dans les synonymes. « Sous condition » exige un libellé et une confirmation explicite dans Agents. Les deux nécessitent aussi le rôle de confident si le paragraphe est secret. La case de condition se réinitialise lors des modifications du projet. Les conditions manuelles ne sont pas déduites par le modèle.
+- La provenance libre et la date sont des notes privées. La source à citer peut être partagée, sauf protection explicite ou mensonge. Une source habituelle n’attribue jamais automatiquement de nouvelles connaissances.
+
+## Lire la carte dans le temps
+
+Les filtres portent sur le projet entier. Les vues **Géopolitique**, **Institutions** et **Dynasties** reconnaissent les types usuels. Pour un type inventé, utiliser **Personnalisée**. La vue **Quête** rassemble les participants, les intervenants et les destinataires des transmissions de la scène choisie. **Intrigue** inclut les scènes reliées par des suites ou des choix. **Proximité** se limite à l’entourage direct. **Filtres** permet de nommer une vue et de la retrouver dans le sélecteur après réouverture.
+
+Dans **Fiches → Place dans le récit et chronologie**, régler le rang et les chapitres de présence. Les bornes sont inclusives. Zéro signifie sans limite. Par exemple, terminer « Alliance fragile » au chapitre 6, puis créer « Guerre » au chapitre 7. Faire glisser le curseur pour suivre l’évolution. La position zéro réunit toutes les époques. Il s’agit d’une chronologie saisie par l’auteur.
+
+Cocher **Relation secrète** sur un lien puis indiquer les témoins. Changer de point de vue dans les filtres pour masquer ce lien aux autres. Le filtre concerne les relations du graphe. Les fiches, leurs notes et le projet complet restent accessibles à l’auteur.
+
+## Connecter un modèle facultatif
+
+1. Sur le PC du modèle, démarrer le serveur de LM Studio avec un modèle de dialogue. Vérifier le port et les [réglages du serveur](https://lmstudio.ai/docs/developer/core/server/settings), en particulier **Enable CORS** pour le navigateur. Restreindre l’accès du serveur aux appareils de confiance. Pour conserver le service sur le même PC, y ouvrir directement le ZIP et importer une copie JSON.
+2. Dans **Agents → Connexion IA**, choisir LM Studio. L’adresse proposée est `http://127.0.0.1:1234/v1`. Depuis un autre appareil du même réseau, il faut autoriser le réseau local côté serveur et remplacer 127.0.0.1 par son IP privée. Avec une clé hors de la machine, utiliser HTTPS. En HTTP local le contenu circule en clair. Certains navigateurs ou services refusent les pages ouvertes depuis un fichier.
+3. **Tester et lister les modèles** utilise uniquement `GET /v1/models` et la clé éventuelle. Sélectionner un modèle de dialogue ou saisir son identifiant, puis **Utiliser ce modèle**. Les autres préréglages et adresses doivent accepter le [format de requête compatible](https://lmstudio.ai/docs/developer/openai-compat) pour `POST /v1/chat/completions`. Les fournisseurs qui exigent un autre protocole ou interdisent les accès navigateur ne sont pas gérés.
+4. En **Classique**, la discussion reste locale sans requête. En **Assisté**, le modèle choisit un numéro d’extrait. Sillage rend le passage autorisé. Si le modèle répond zéro ou reprend le dernier extrait avec l’option **Éviter les répétitions**, Sillage propose une réserve ou demande une précision. Une demande explicite de répétition ou de source reste possible. En **Immersion**, le modèle rédige une proposition libre. Les conseils sur une scène restent traités localement. Les répliques écrites sont prioritaires par défaut, réglage modifiable dans la section du même nom.
+5. Contrôler l’aperçu avant envoi. Le serveur reçoit le profil partagé, les extraits communicables, la question et jusqu’à cinq échanges récents. La vérification reste obligatoire pour les destinations publiques. Une API distante peut conserver ou facturer ces données. La configuration et la clé restent en mémoire, en dehors du projet et de ses exports. Changer de projet ou recharger l’atelier les efface.
+6. Dans **Immersion**, relire le texte avant de l’ajouter à la fiche, de créer un témoignage secret dans le lore ou d’accepter un souvenir privé. Le rejet exclut la réplique des prochains envois. Un contrôle littéral peut écarter des reprises de textes réservés, sans garantir l’absence d’erreur, de paraphrase ou d’invention. Pour tester une révélation sensible, utiliser **Assisté**. Les dialogues temporaires et les souvenirs acceptés sont distincts.
+
+
+## Du brouillon au jeu
+
+L’atelier ne modifie ni une campagne ni le serveur. L’aperçu suit la branche choisie et la suite commune des chapitres. Il simule les délais saisis, coûts, récompenses, ouvertures et fermetures de routes, changements de réputation et conditions acquises. Il neutralise les tirages aléatoires et ne simule ni toute la chronologie ni les décisions des agents Go. Les conséquences différées restent des notes.
+
+**Écriture → Extrait de la scène** fournit un objet pour le [catalogue](../examples/galaxtrein/intrigues.json). Le format de projet complet est distinct. Une scène de jeu doit conserver son identifiant et respecter l’ordre des chapitres, les conditions et les règles du moteur. Seuls les champs reconnus sont exportés. Les effets propres à l’atelier, le lore et les dialogues supplémentaires nécessitent une adaptation avant intégration au jeu. Après vérification dans une copie, reconstruire le jeu pour intégrer le catalogue.
+
+### Faire confiance à un modèle du réseau local
+
+Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 172.31.x.x ou 192.168.x.x), choisir le modèle puis cocher **Faire confiance pour cette séance** avant **Utiliser ce modèle**. L’autorisation est désactivée par défaut. Elle dispense de l’aperçu dans **Agents** et **Table ronde** pour cette adresse précise (protocole, port et chemin compris), ce modèle et le projet ouvert dans cet onglet. En HTTP, le contenu reste en clair. Vérifier la destination avant d’autoriser.
+
+**Retirer la confiance** interrompt la lecture et rétablit la vérification dès le prochain envoi. Un message déjà transmis peut avoir été reçu par le serveur. Changer d’adresse, de clé, de modèle ou de projet, déconnecter le modèle, recharger ou fermer l’onglet met fin à l’autorisation. Elle ne figure dans aucun export.
+
+## Développement
+
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.12.zip`.
+
+Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
+
+Le parcours `node atelier/novel.browser.mjs` contrôle les trois tomes, les exports, les versions, une répétition, un appel de modèle simulé, la reprise de la file C et les écrans de 320 à 1 920 pixels. Avec `SHOTS`, il enregistre les quatre fichiers d’exemple et des captures.
+
+Le parcours `node atelier/characterSheet.browser.mjs` vérifie les exports Markdown et JSON, les dates de Dagna, le clavier et la conservation du projet après rechargement.
+
+Le parcours complémentaire `node atelier/connection.browser.mjs` démarre un serveur HTTP de test sur la boucle locale. Il contrôle la connexion, les erreurs, le filtrage, la validation éditoriale, les arrivées tardives et la reprise de la carte. Il ne mesure pas la qualité d’un modèle réel.
+
+Le parcours `node atelier/round.browser.mjs` vérifie les quatre interventions, la reprise, les variantes, les petits écrans et l’export public. Le navigateur intercepte les requêtes de modèle avec des réponses de test.
+
+Le parcours `node atelier/session.browser.mjs` intercepte les appels réseau et vérifie la confiance temporaire, la série autonome, la relecture assistée, le retrait en cours de génération, les exports et la fin de séance.
+
+Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.12 au même chemin. Il compare le projet migré et son export original au JSON de départ.
+
+Le parcours `node atelier/evolution.browser.mjs` compare les trois suites du reçu, les propositions, le journal, les jauges en sens inverse, la table autonome et la reprise après rechargement.
+
+Le parcours `node atelier/sagas.browser.mjs` vérifie les trois siècles, une proposition modifiée et reprise, les trois tomes, les vues réduites, le filtrage des secrets et l’envoi à un modèle simulé.
+
+Le parcours `node atelier/plots.browser.mjs` vérifie les deux réglages B et C, la reprise d’une proposition modifiée, le siècle complet, les filtres, les chapitres, une reformulation avec une API simulée et la largeur sur petit écran.
+
+Le parcours `node atelier/society.browser.mjs` vérifie les trente ans des Héritiers, l’intervention en conseil, la promotion d’un héritier, les filtres de la carte, le rechargement et une variante. Le test de migration reprend aussi une décision suspendue des Jours incertains depuis un HTML 0.9.
+
+Le parcours `node atelier/world.browser.mjs` vérifie les trois libertés, le filtrage des propositions IA avec une API simulée, les variantes, les petits écrans et la reprise d’une ellipse de 3 650 jours auprès de huit personnages.
+
+Le parcours `node atelier/long.browser.mjs` utilise une réponse simulée pour contrôler les envois, la bible, le lecteur, la sélection puis la reprise du mode C sans envoi automatique.

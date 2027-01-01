@@ -1,0 +1,339 @@
+.readScene {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--gold);
+  font-size: 0.87rem;
+}
+.script .story {
+  padding: 9px 0 15px;
+  border-bottom: 1px solid var(--rule);
+}
+.script .talk,
+.preview .talk {
+  padding: 5px 0;
+}
+.script .talk b,
+.talk small {
+  display: block;
+  margin: 0 0 5px;
+}
+.script article {
+  border-left: 3px solid #9fa9ee;
+}
+.talk.simulated {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 0;
+}
+.simulated small {
+  color: var(--teal);
+}
+.laboratory {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(330px, 1fr);
+  height: 100%;
+  margin: auto;
+  max-width: 1750px;
+}
+.conversation,
+.settings,
+.context,
+.history,
+.composer,
+.exchange,
+.settings details[open],
+.traits {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.conversation {
+  background: radial-gradient(ellipse at 70% 20%, #2a38472b, transparent 65%);
+  gap: 0;
+}
+.settings,
+.context,
+.history,
+.composer {
+  padding: 22px clamp(16px, 2.1vw, 36px);
+  overflow: auto;
+}
+.settings {
+  border-left: 1px solid var(--rule);
+  background: #151c29;
+}
+.settings > * {
+  flex-shrink: 0;
+}
+.settingFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+.settings .check {
+  margin: 0;
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+}
+.settings .traits {
+  gap: 9px;
+  margin: 6px 0;
+}
+.settings .traits label {
+  display: grid;
+  grid-template-columns: 100px 1fr 30px;
+  align-items: center;
+  gap: 14px;
+}
+.settings .traits input {
+  width: 100%;
+  margin: 0;
+}
+.settings output {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.settings details,
+.context details {
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  padding: 6px 14px;
+  background: #1a2131;
+}
+.settings details[open] {
+  padding-bottom: 16px;
+}
+.settings summary,
+.context summary {
+  font-size: 0.92rem;
+}
+.context {
+  flex: none;
+  padding-bottom: 14px;
+  gap: 6px;
+  max-height: 40%;
+  border-bottom: 1px solid var(--rule);
+}
+.context .useScene {
+  align-self: start;
+  padding: 5px 0;
+  font-size: 0.83rem;
+}
+.context > * {
+  flex: none;
+}
+.factNote {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+  font-size: 0.92rem;
+}
+.history {
+  flex: 1;
+  gap: 19px;
+  scrollbar-gutter: stable;
+}
+.history .talk > div {
+  background: var(--panel);
+  padding: 14px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 0 15px 15px 15px;
+  max-width: 86%;
+}
+.history .talk small {
+  margin: 9px 0 0;
+  color: var(--teal);
+  font-size: 0.79rem;
+}
+.history .userMsg {
+  max-width: 85%;
+  color: #f8deb4;
+  background: #342e28;
+  border: 1px solid #5f4b39;
+  border-radius: 15px 0 15px 15px;
+}
+.composer {
+  flex: none;
+  gap: 10px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.composer .chip {
+  margin: 0 7px 5px 0;
+  padding: 6px 10px;
+}
+.composer button.primary {
+  height: 44px;
+}
+.composer form input {
+  background: #1a2131;
+}
+.switchSettings {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .laboratory {
+    display: flex;
+    flex-direction: column;
+  }
+  .laboratory .settings,
+  .configure .conversation {
+    display: none;
+  }
+  .laboratory.configure .settings {
+    display: flex;
+  }
+  .switchSettings {
+    display: flex;
+    margin: 8px 14px 0;
+    padding: 6px;
+  }
+  .conversation {
+    flex: 1;
+  }
+  .context,
+  .composer,
+  .history {
+    padding: 12px 14px;
+  }
+  .history {
+    min-height: 125px;
+  }
+  .composer .prompts {
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .context {
+    max-height: 175px;
+  }
+}
+@media (max-width: 600px), (max-height: 650px) {
+  .conversation {
+    min-height: 520px;
+  }
+  .context .row label {
+    flex: 1 1 100px;
+  }
+  .tabs {
+    gap: 9px;
+  }
+  .tabs button {
+    font-size: 0.79rem;
+  }
+  .talk .avatar {
+    width: 24px;
+    height: 24px;
+  }
+  .history .talk > div {
+    padding: 9px 12px;
+  }
+  .history {
+    gap: 12px;
+  }
+  .composer .chip {
+    font-size: 0.78rem;
+  }
+  .composer small {
+    font-size: 0.75rem;
+  }
+  .bar .tabs {
+    flex-basis: 100%;
+  }
+}
+@media (max-height: 650px) and (min-width: 1081px) {
+  .laboratory {
+    height: 640px;
+  }
+}
+@media (max-height: 550px) {
+  .laboratory {
+    height: 680px;
+  }
+}
+.history > *,
+.exchange > * {
+  flex: none;
+}
+.history .talk small {
+  font-size: 0.83rem;
+}
+.history .talk p {
+  color: #e5e9f2;
+}
+.context .row.wrap label {
+  flex-basis: 135px;
+}
+.composer {
+  padding-block: 10px;
+}
+.composer .chip {
+  font-size: 0.8rem;
+  margin-right: 5px;
+  padding: 5px 8px;
+}
+.composer .row small {
+  font-size: 0.79rem;
+}
+.composer .subtle {
+  padding-block: 2px;
+}
+@media (max-width: 600px) {
+  .workspace:has(.laboratory) .bar {
+    padding-block: 6px;
+  }
+  .workspace:has(.laboratory) .bar .eyebrow {
+    display: none;
+  }
+  .workspace:has(.laboratory) .bar h1 {
+    font-size: 1.16rem;
+  }
+  .workspace:has(.laboratory) .bar.row.wrap > .fill {
+    flex-basis: 108px;
+  }
+  .workspace:has(.laboratory) .bar button {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+  .conversation {
+    min-height: 395px;
+  }
+  .context .row.wrap label {
+    flex-basis: 100px;
+  }
+  .context {
+    max-height: 132px;
+  }
+  .context select {
+    font-size: 0.83rem;
+    padding: 7px 3px;
+  }
+  .context .useScene {
+    display: none;
+  }
+  .context details {
+    padding: 1px 5px;
+  }
+  .context summary {
+    font-size: 0.8rem;
+  }
+  .composer {
+    gap: 4px;
+    padding-block: 6px;
+  }
+}
+.lanConsent {
+  padding: 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.lanConsent .check {
+  margin-bottom: 0.4rem;
+}
+.sessionAccess small {
+  color: var(--teal);
+  overflow-wrap: anywhere;
+}

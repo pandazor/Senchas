@@ -1,0 +1,121 @@
+dialog:has(.lit) {
+  width: min(94vw, 980px);
+  max-width: 96vw;
+}
+.lit {
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.lit .litPair,
+.litGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.litGrid {
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2fr);
+}
+.litGrid article,
+.litList {
+  overflow-y: auto;
+  max-height: 58vh;
+  padding: 2px 8px 8px 3px;
+}
+.litList {
+  display: grid;
+  gap: 8px;
+}
+.litList button {
+  display: grid;
+  justify-items: start;
+  text-align: left;
+  gap: 4px;
+  padding: 12px;
+}
+.litList button span,
+.lit [role="alert"] {
+  color: #ffb492;
+}
+.lit [aria-pressed="true"] {
+  background: #2c2828;
+  color: var(--gold);
+  border-color: #9c7945;
+}
+.lit summary {
+  color: var(--gold);
+  padding: 10px 0;
+  cursor: pointer;
+}
+.lit details {
+  border-top: 1px solid var(--rule);
+}
+.lit .litProse {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  max-height: 38vh;
+  overflow: auto;
+  padding-right: 10px;
+}
+.litPair textarea {
+  min-height: 180px;
+}
+.lit .litRow {
+  display: flex;
+  align-items: baseline;
+  margin: 8px 0;
+}
+.lit .litDial {
+  display: grid;
+  grid-template-columns: 1fr 1fr 55px;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+.lit fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.lit select,
+.lit input,
+.lit textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  .litGrid,
+  .lit .litPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .litList {
+    max-height: 22vh;
+  }
+  .litGrid article {
+    max-height: none;
+  }
+  .lit .litDial {
+    grid-template-columns: 1fr 1fr 42px;
+    gap: 6px;
+  }
+  .lit button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+.litReport h3 {
+  margin: 14px 0 3px;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+.litReport p {
+  margin: 0 0 0.75em;
+  line-height: 1.55;
+}
+.litList button {
+  justify-content: start;
+}

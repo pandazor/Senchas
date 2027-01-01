@@ -1,0 +1,31 @@
+{
+  "name": "senchas",
+  "version": "0.12.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p atelier && node atelier/build.mjs",
+    "test": "vitest run --config atelier/vitest.config.ts",
+    "lint": "eslint atelier --quiet",
+    "test:browser": "node atelier/long.browser.mjs",
+    "package": "npm run build && python3 atelier/package.py"
+  },
+  "dependencies": {
+    "lucide-react": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.14.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

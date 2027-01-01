@@ -1,0 +1,889 @@
+[
+  {
+    "id": "debt",
+    "title": "Une dette d’honneur",
+    "category": "Histoire",
+    "chapter": 1,
+    "body": "Le clan Fgihersen estime ses cartes et ses renseignements à 50 000 Digars. Au comptoir, les ventes livrées sont payées intégralement et comptent pour cette dette. Un détail reste à vérifier dans la missive qui nous a conduits ici.",
+    "choices": [
+      {
+        "id": "ledger",
+        "label": "Comparer avec les premières ventes",
+        "result": "Le marchand prête son registre. Il attend de savoir à qui vous montrerez les pièces.",
+        "intent": "merchant",
+        "need": [
+          [
+            "sale"
+          ]
+        ],
+        "trade": 2
+      },
+      {
+        "id": "copy",
+        "label": "Examiner notre copie de la missive",
+        "result": "Vos archives de bord suffisent pour ouvrir l’enquête. Le clan n’en a pas été avisé.",
+        "intent": "private"
+      },
+      {
+        "id": "moon",
+        "label": "Faire suivre le bordereau par le receleur",
+        "result": "Une copie du bordereau circule désormais sur le marché noir.",
+        "intent": "broker",
+        "need": [
+          [
+            "pirate"
+          ]
+        ],
+        "under": 2
+      }
+    ]
+  },
+  {
+    "id": "stamp",
+    "title": "Une erreur administrative",
+    "chapter": 2,
+    "category": "Histoire",
+    "after": "debt",
+    "body": "Sous le cachet du clan, une ligne presque effacée porte la mention « acheminement déjà réglé ». Quelqu’un avait payé pour que les coordonnées nous parviennent. L’identité du donneur d’ordre manque.",
+    "choices": [
+      {
+        "id": "ask",
+        "label": "Demander des comptes au marchand",
+        "result": "Le comptoir a reçu votre demande officielle. Il sait que vous avez repéré la mention.",
+        "intent": "merchant",
+        "trade": 1
+      },
+      {
+        "id": "analyse",
+        "label": "Confier le support au laboratoire",
+        "result": "Les techniciens distinguent deux encres d’âges différents. Ils conservent les résultats sous scellés.",
+        "intent": "study",
+        "need": [
+          [
+            "metal",
+            "crystal"
+          ],
+          [
+            "scan"
+          ]
+        ]
+      },
+      {
+        "id": "private",
+        "label": "Comparer discrètement les numéros de série",
+        "result": "La référence du transport et celle des cartes diffèrent. Aucune copie ne quitte le bureau.",
+        "intent": "private"
+      },
+      {
+        "id": "back",
+        "label": "Remonter la piste clandestine",
+        "result": "Un intermédiaire reconnaît un ancien code de transit et retient votre nom.",
+        "intent": "broker",
+        "under": 2
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "title": "Les affaires de famille",
+    "category": "Histoire",
+    "chapter": 3,
+    "after": "stamp",
+    "body": "Le comptoir et l’intermédiaire utilisent le même emblème. Leurs bordereaux portent deux numéros d’expédition différents. À qui confier le rapprochement des pièces ?",
+    "choices": [
+      {
+        "id": "warn",
+        "label": "Prévenir personnellement le marchand",
+        "result": "Le marchand sait qu’un autre circuit existe. Il vous doit une faveur.",
+        "intent": "merchant",
+        "trade": 3,
+        "under": -1
+      },
+      {
+        "id": "double",
+        "label": "Faire authentifier les deux expéditeurs",
+        "result": "Le marchand signe une attestation personnelle. L’identité des expéditeurs reste masquée.",
+        "intent": "merchant",
+        "need": [
+          [
+            "warning"
+          ]
+        ],
+        "trade": 2,
+        "reward": 7,
+        "hidden": true
+      },
+      {
+        "id": "verify",
+        "label": "Garder les originaux et recouper les relevés",
+        "result": "Les originaux sont placés au coffre. Le clan n’a reçu aucun nom.",
+        "intent": "private",
+        "wait": 90
+      },
+      {
+        "id": "price",
+        "label": "Demander un prix à l’intermédiaire",
+        "result": "Le receleur prépare son offre en contournant le comptoir.",
+        "intent": "broker",
+        "under": 3
+      }
+    ]
+  },
+  {
+    "id": "offer",
+    "title": "Une proposition discrète",
+    "category": "Histoire",
+    "chapter": 4,
+    "after": "family",
+    "body": "Une annonce sur un canal secondaire recherche les manifestes de cette période. La prime annoncée pour une copie intégrale est de 25 Digars. L’acheteur signe d’un simple sceau Fgihersen.",
+    "choices": [
+      {
+        "id": "sell",
+        "label": "Vendre la copie complète",
+        "result": "La copie change de mains. Les noms de l’équipage figurent sur le manifeste.",
+        "intent": "broker",
+        "reward": 25,
+        "under": 4,
+        "trade": -2
+      },
+      {
+        "id": "redact",
+        "label": "Masquer les noms avant de transmettre",
+        "result": "Le receleur accepte la copie expurgée et paie une prime réduite.",
+        "intent": "care",
+        "reward": 10,
+        "under": 1,
+        "outcome": "partial"
+      },
+      {
+        "id": "dock",
+        "label": "Échanger les références du quai sans révéler les noms",
+        "result": "Le réseau rémunère le recoupement. Vous conservez le manifeste.",
+        "intent": "study",
+        "need": [
+          [
+            "tip"
+          ]
+        ],
+        "under": 2,
+        "reward": 20,
+        "hidden": true
+      },
+      {
+        "id": "return",
+        "label": "Avertir le comptoir de l’offre",
+        "result": "Le marchand note le canal de diffusion et conserve votre message sur une ligne privée.",
+        "intent": "merchant",
+        "trade": 4,
+        "under": -2
+      },
+      {
+        "id": "decline",
+        "label": "Laisser passer l’offre",
+        "result": "La prime est perdue. Les deux originaux restent sous votre contrôle.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "open",
+    "title": "Le dossier reste ouvert",
+    "category": "Histoire",
+    "chapter": 5,
+    "after": "offer",
+    "body": "Un fragment de l’avis d’expédition porte une destination, mais aucune adresse de retour. Le règlement du transport ne prouve ni qui a envoyé les coordonnées, ni ce qui est arrivé au monde natal. Quelle consigne laisser à la relève ?",
+    "choices": [
+      {
+        "id": "seal",
+        "label": "Sceller les pièces et conserver la piste",
+        "result": "Le dossier restera consultable par vos successeurs. La destination est consignée comme indice à vérifier.",
+        "intent": "private"
+      },
+      {
+        "id": "share",
+        "label": "Ouvrir une enquête commune",
+        "result": "Le marchand prend connaissance de l’indice et accepte une correspondance confidentielle.",
+        "intent": "merchant",
+        "trade": 2
+      },
+      {
+        "id": "send",
+        "label": "Partager le fragment avec le réseau clandestin",
+        "result": "Vous confiez le fragment à l’intermédiaire. Sa provenance reste incertaine.",
+        "intent": "broker",
+        "under": 2
+      }
+    ]
+  },
+  {
+    "id": "custody",
+    "title": "Les frais de garde",
+    "category": "Une livraison en attente",
+    "chapter": 6,
+    "after": "open",
+    "body": "« Pardonnez ce contretemps. Un colis vous attend. Une personne a réglé les frais de garde pour les trois prochains siècles. » L’avis porte la même destination que le fragment. Seul le numéro de dépôt est lisible.",
+    "choices": [
+      {
+        "id": "copy",
+        "label": "Rapprocher les dates dans nos archives",
+        "result": "Une annexe de notre missive porte le même numéro. Le colis figure au registre avant notre installation.",
+        "intent": "private"
+      },
+      {
+        "id": "audit",
+        "label": "Faire certifier les deux encres",
+        "result": "Le laboratoire retrouve la matrice du premier cachet sur l’avis de garde.",
+        "intent": "study",
+        "need": [
+          [
+            "analysed"
+          ]
+        ]
+      },
+      {
+        "id": "clerk",
+        "label": "Invoquer la correspondance privée du marchand",
+        "result": "Le marchand signe la concordance et vous confie son double du reçu.",
+        "intent": "merchant",
+        "need": [
+          [
+            "shared"
+          ]
+        ],
+        "trade": 2,
+        "hidden": true
+      },
+      {
+        "id": "street",
+        "label": "Recouper le fragment envoyé au réseau",
+        "result": "Le réseau remet une copie de la feuille de quai. L’adresse de retour est découpée.",
+        "intent": "broker",
+        "need": [
+          [
+            "sent"
+          ]
+        ],
+        "under": 2,
+        "hidden": true
+      }
+    ]
+  },
+  {
+    "id": "warehouse",
+    "title": "Un entrepôt oublié",
+    "category": "Une livraison en attente",
+    "chapter": 7,
+    "after": "custody",
+    "body": "La carte montre un quai vide. Le registre et le plan ne semblent même pas décrire la même installation. Quel repère retenir ?",
+    "choices": [
+      {
+        "id": "chart",
+        "label": "Superposer les anciennes cartes",
+        "result": "L’entrepôt se cachait derrière le symbole du quai. Les courriers civils pourront y porter un mandat.",
+        "intent": "private"
+      },
+      {
+        "id": "locate",
+        "label": "Croiser les relevés d’exploration",
+        "result": "Les relevés situent le relais de l’entrepôt. Vous obtenez sa fréquence de service.",
+        "intent": "study",
+        "need": [
+          [
+            "scan"
+          ]
+        ]
+      },
+      {
+        "id": "repair",
+        "label": "Reconstituer la balise en atelier",
+        "result": "La balise répond au numéro de dépôt. Vos techniciens conservent le schéma de réglage.",
+        "intent": "study",
+        "need": [
+          [
+            "metal",
+            "crystal"
+          ]
+        ],
+        "cost": 15
+      },
+      {
+        "id": "under",
+        "label": "Utiliser le doublon du receleur",
+        "result": "Deux quais, un seul monte-charge. L’intermédiaire connaît le passage de service.",
+        "intent": "broker",
+        "need": [
+          [
+            "tip"
+          ]
+        ],
+        "hidden": true,
+        "under": 2
+      }
+    ]
+  },
+  {
+    "id": "title",
+    "title": "Une propriété contestée",
+    "category": "Une livraison en attente",
+    "chapter": 8,
+    "after": "warehouse",
+    "body": "Les Archives familiales détiennent le titre de garde. La Direction financière revendique les droits de consultation. Le conseil exige une trace du mandat avant de trancher.",
+    "choices": [
+      {
+        "id": "deposit",
+        "label": "Déposer une demande aux Archives",
+        "result": "Une archiviste accepte de conserver le reçu original sous votre nom. Le Conseil reçoit un numéro de dépôt.",
+        "intent": "private"
+      },
+      {
+        "id": "mandate",
+        "label": "Négocier un mandat au comptoir",
+        "result": "Votre première vente vaut référence. Le marchand répond de vous auprès du Conseil.",
+        "intent": "merchant",
+        "need": [
+          [
+            "sale"
+          ]
+        ],
+        "trade": 3
+      },
+      {
+        "id": "transfer",
+        "label": "Confier le mandat au réseau clandestin",
+        "result": "Le réseau dépose une demande sous prête-nom. Le Conseil connaît le mandat, sans connaître son bénéficiaire.",
+        "intent": "broker",
+        "under": 3
+      }
+    ]
+  },
+  {
+    "id": "silence",
+    "title": "Le prix du silence",
+    "category": "Une livraison en attente",
+    "chapter": 9,
+    "after": "title",
+    "body": "La Direction financière veut racheter votre droit de consulter le registre des témoins. Elle paie immédiatement. Vous pourrez toujours retirer le colis.",
+    "choices": [
+      {
+        "id": "decline",
+        "label": "Conserver le droit de consultation",
+        "result": "Vous conservez le registre. Sa dernière ligne porte la signature d’un manutentionnaire.",
+        "intent": "private"
+      },
+      {
+        "id": "sellRight",
+        "label": "Céder le droit de consultation",
+        "result": "La Direction rachète votre droit. La consultation directe est désormais fermée. Le paiement reste distinct de la dette d’honneur.",
+        "intent": "merchant",
+        "reward": 75,
+        "trade": -1
+      },
+      {
+        "id": "counter",
+        "label": "Présenter le reçu certifié au Conseil",
+        "result": "Le Conseil refuse la cession et fait placer un double sous scellés. La Direction retire son offre.",
+        "intent": "study",
+        "need": [
+          [
+            "receipt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keeper",
+    "title": "Un témoin embarrassant",
+    "category": "Une livraison en attente",
+    "chapter": 10,
+    "after": "silence",
+    "body": "Un manutentionnaire demande à parler sans décliner son identité. Il reconnaît le numéro de dépôt et redoute que son matricule circule à son tour.",
+    "choices": [
+      {
+        "id": "shelter",
+        "label": "Protéger son identité et enregistrer sa déposition",
+        "result": "Le témoin dépose sous pseudonyme. Son matricule reste à l’abri.",
+        "intent": "care"
+      },
+      {
+        "id": "listen",
+        "label": "Comparer sa signature au registre",
+        "result": "L’écriture concorde. Le témoin autorise une attestation anonyme.",
+        "intent": "study",
+        "need": [
+          [
+            "registry"
+          ]
+        ]
+      },
+      {
+        "id": "introduce",
+        "label": "Demander au premier équipage de le rassurer",
+        "result": "L’équipage que vous avez averti se porte garant. Le témoin remet son carnet de quart.",
+        "intent": "care",
+        "need": [
+          [
+            "safeWitness"
+          ]
+        ],
+        "hidden": true
+      },
+      {
+        "id": "name",
+        "label": "Donner son matricule à la Direction",
+        "result": "La Direction identifie le témoin. Il cesse de répondre. Le réseau vous offre un autre itinéraire.",
+        "intent": "broker",
+        "under": 2,
+        "trade": -3
+      }
+    ]
+  },
+  {
+    "id": "voyage",
+    "title": "Une expédition confidentielle",
+    "category": "Une livraison en attente",
+    "chapter": 11,
+    "after": "keeper",
+    "body": "Le relais accepte une empreinte de navigation récente. Après l’ouverture de ce dossier, achevez un sondage, un scan du système ou une analyse. Un transport escorté livré entre vos colonies ou une interception avec butin fournissent aussi des preuves. À défaut, le courrier civil peut relayer une demande limitée.",
+    "choices": [
+      {
+        "id": "fleet",
+        "label": "Transmettre le nouveau relevé de flotte",
+        "result": "Votre relevé authentifie la position du quai. La balise transmet le bordereau original.",
+        "intent": "study",
+        "need": [
+          [
+            "flight"
+          ]
+        ]
+      },
+      {
+        "id": "escort",
+        "label": "Présenter le manifeste de l’escorte",
+        "result": "La capitainerie atteste le passage de vos escorteurs. Le relais leur remet une copie complète.",
+        "intent": "care",
+        "need": [
+          [
+            "escort"
+          ]
+        ]
+      },
+      {
+        "id": "raid",
+        "label": "Exploiter le bordereau d’un convoi capturé",
+        "result": "Un code de transit récupéré sur la prise donne accès au double clandestin.",
+        "intent": "broker",
+        "need": [
+          [
+            "capture"
+          ]
+        ],
+        "under": 2
+      },
+      {
+        "id": "dispatch",
+        "label": "Financer un convoi de ravitaillement du relais",
+        "result": "Le convoyeur dépose les caisses et rapporte le bordereau complet sous escorte du port.",
+        "intent": "care",
+        "cost": 40
+      },
+      {
+        "id": "relay",
+        "label": "Mandater le courrier civil pour un extrait",
+        "result": "Le courrier revient avec un extrait public. Il manque le contreseing du quai.",
+        "intent": "private",
+        "wait": 90
+      }
+    ]
+  },
+  {
+    "id": "seal",
+    "title": "Les instructions du déposant",
+    "category": "Une livraison en attente",
+    "chapter": 12,
+    "after": "voyage",
+    "body": "Sur l’enveloppe extérieure, une clause réserve l’ouverture du colis au destinataire. Une seconde ligne est effacée. Le colis reste fermé.",
+    "choices": [
+      {
+        "id": "compare",
+        "label": "Comparer la clause aux conditions de garde",
+        "result": "Le libellé concerne la remise en main propre. Aucun nom de déposant n’est attesté.",
+        "intent": "private"
+      },
+      {
+        "id": "restore",
+        "label": "Examiner le contreseing au laboratoire",
+        "result": "La seconde ligne concerne l’accusé de réception. La case du destinataire du retour reste blanche.",
+        "intent": "study",
+        "need": [
+          [
+            "complete",
+            "crystal"
+          ]
+        ]
+      },
+      {
+        "id": "oath",
+        "label": "Faire confirmer les clauses au témoin",
+        "result": "Le témoin confirme une consigne orale de remise en main propre, sans en connaître l’auteur.",
+        "intent": "care",
+        "need": [
+          [
+            "protected"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trust",
+    "title": "Une question de confiance",
+    "category": "Une livraison en attente",
+    "chapter": 13,
+    "after": "seal",
+    "body": "Le colis est placé en consigne à votre nom. À qui confier le dossier de garde ? Cette décision détermine qui pourra parler de la remise. Le contenu, l’expéditeur et le sort du monde natal demeurent inconnus.",
+    "choices": [
+      {
+        "id": "vault",
+        "label": "Conserver le dossier au coffre du bureau",
+        "result": "Seul le bureau dispose du dossier complet. La relève pourra le retrouver.",
+        "intent": "private"
+      },
+      {
+        "id": "merchant",
+        "label": "Confier le dossier au marchand",
+        "result": "Le marchand engage sa parole personnelle. Le reste du clan devra le convaincre de parler.",
+        "intent": "merchant",
+        "trade": 4
+      },
+      {
+        "id": "broker",
+        "label": "Confier le dossier au réseau",
+        "result": "L’intermédiaire protège la piste derrière un nom d’emprunt et vous remet un mot de passe.",
+        "intent": "broker",
+        "under": 4
+      },
+      {
+        "id": "council",
+        "label": "Obtenir un dépôt contradictoire au Conseil",
+        "result": "Les Archives et le Conseil signent chacun une copie du dépôt. Le déposant demeure inconnu.",
+        "intent": "study",
+        "need": [
+          [
+            "certified"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beacon",
+    "title": "La balise du dispensaire",
+    "category": "Opportunité",
+    "body": "Un dispensaire propose une prime pour un essai du réseau de secours. Une fois l’essai accepté, couvrez les besoins de la capitale pendant 60 secondes consécutives, ou fournissez 20 biens de nécessité. Vous disposez de 180 secondes simulées pour rendre le rapport.",
+    "delay": 60,
+    "priority": 7,
+    "duration": 180,
+    "choices": [
+      {
+        "id": "stable",
+        "label": "Certifier la continuité des services",
+        "result": "Le dispensaire confirme que les réserves ont tenu.",
+        "intent": "care",
+        "need": [
+          [
+            "stable"
+          ]
+        ],
+        "reward": 18
+      },
+      {
+        "id": "supply",
+        "label": "Livrer le nécessaire depuis le siège",
+        "result": "Les caisses sont arrivées à temps.",
+        "intent": "care",
+        "cost": 20,
+        "reward": 12,
+        "outcome": "partial"
+      }
+    ]
+  },
+  {
+    "id": "relay",
+    "title": "Un relais de fortune",
+    "category": "Développement",
+    "body": "Le dispensaire a basculé sur un relais manuel après l’arrêt de l’essai. Une nouvelle équipe demande votre aide.",
+    "after": "beacon",
+    "when": [
+      "failed"
+    ],
+    "delay": 90,
+    "priority": 10,
+    "choices": [
+      {
+        "id": "spare",
+        "label": "Affecter des réserves au relais",
+        "result": "Le relais a tenu jusqu’à l’arrivée de la relève.",
+        "intent": "care",
+        "cost": 5,
+        "reward": 4
+      },
+      {
+        "id": "report",
+        "label": "Publier un rapport d’incident",
+        "result": "Les voisins prennent le relais. Votre rapport reconnaît les limites du réseau.",
+        "intent": "study",
+        "outcome": "partial"
+      }
+    ]
+  },
+  {
+    "id": "witness",
+    "title": "Les noms sur la liste",
+    "category": "Conséquence",
+    "body": "Un membre du convoi vient de recevoir une offre d’achat adressée à son ancien matricule. C’est celui de la copie que vous avez vendue.",
+    "after": "offer",
+    "delay": 180,
+    "when": [
+      "sold"
+    ],
+    "priority": 9,
+    "choices": [
+      {
+        "id": "alert",
+        "label": "Prévenir tout l’équipage",
+        "result": "Le réseau clandestin perd le contact avec les témoins. Ils vous remercient de les avoir avertis.",
+        "intent": "care",
+        "under": -2
+      },
+      {
+        "id": "trace",
+        "label": "Suivre l’acheteur en silence",
+        "result": "Un second courtier entre dans vos dossiers. L’équipage attend toujours une explication.",
+        "intent": "broker",
+        "under": 1
+      }
+    ]
+  },
+  {
+    "id": "alias",
+    "title": "Le troisième cachet",
+    "category": "Secrète",
+    "body": "Sous la seconde encre, le laboratoire relève un numéro d’atelier. Quelqu’un a réutilisé une matrice ancienne.",
+    "after": "stamp",
+    "delay": 120,
+    "when": [
+      "analysed"
+    ],
+    "priority": 8,
+    "choices": [
+      {
+        "id": "study",
+        "label": "Comparer aux relevés de sondes",
+        "result": "Le même atelier a remis en état une balise civile.",
+        "intent": "study",
+        "need": [
+          [
+            "scan"
+          ]
+        ],
+        "reward": 8
+      },
+      {
+        "id": "hide",
+        "label": "Déposer le numéro sous scellés",
+        "result": "La référence attendra une expertise indépendante.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "word",
+    "title": "Un mot dans la marge",
+    "category": "Personnelle",
+    "body": "Entre les lignes du rapport, une question manuscrite revient. Jusqu’où peut-on engager notre parole pour les autres ?",
+    "delay": 150,
+    "when": [
+      "promise"
+    ],
+    "priority": 5,
+    "choices": [
+      {
+        "id": "read",
+        "label": "Relire ensemble le dernier engagement",
+        "result": "La décision et ses conséquences sont désormais consignées au bureau.",
+        "intent": "care"
+      },
+      {
+        "id": "stop",
+        "label": "Maintenir la distance professionnelle",
+        "result": "Votre secrétaire referme le registre.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "quiet",
+    "title": "Le silence du comptoir",
+    "category": "Diplomatie",
+    "body": "Un agent du comptoir vous propose d’ouvrir une ligne privée. L’entretien n’engage que le représentant qui vous contacte.",
+    "delay": 240,
+    "when": [
+      "accord"
+    ],
+    "priority": 4,
+    "choices": [
+      {
+        "id": "answer",
+        "label": "Écouter le marchand",
+        "result": "Le marchand vous communique son indicatif personnel.",
+        "intent": "merchant",
+        "trade": 2
+      },
+      {
+        "id": "avoid",
+        "label": "Passer uniquement par les guichets",
+        "result": "Vous conservez les échanges officiels.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "pirates",
+    "title": "La part du remorqueur",
+    "category": "Civilisation",
+    "body": "Le pilote qui a remorqué votre première prise réclame une recommandation auprès du receleur de Ferria.",
+    "delay": 180,
+    "when": [
+      "pirate",
+      "job"
+    ],
+    "priority": 6,
+    "choices": [
+      {
+        "id": "credit",
+        "label": "Signer le carnet de bord",
+        "result": "Le pilote peut prouver sa part dans le remorquage.",
+        "intent": "broker",
+        "under": 2
+      },
+      {
+        "id": "deny",
+        "label": "Protéger l’identité de l’équipe",
+        "result": "Le carnet reste anonyme.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "field",
+    "title": "Un ciel sans légende",
+    "category": "Civilisation",
+    "body": "Un cartographe remarque une balise manquante sur les cartes de votre secteur. Des relevés indépendants pourraient corriger les routes civiles.",
+    "delay": 360,
+    "when": [
+      "scan"
+    ],
+    "priority": 4,
+    "choices": [
+      {
+        "id": "map",
+        "label": "Recouper les relevés",
+        "result": "L’institut publie une carte corrigée et règle vos frais.",
+        "intent": "study",
+        "reward": 9
+      },
+      {
+        "id": "keep",
+        "label": "Réserver la carte à nos pilotes",
+        "result": "La position reste dans vos archives.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "festival",
+    "title": "Le concours des ateliers",
+    "category": "Développement",
+    "body": "Deux ateliers se disputent la paternité d’une vis de réglage qui résiste au gel. La fête des inventeurs commence ce soir.",
+    "delay": 300,
+    "priority": 2,
+    "choices": [
+      {
+        "id": "share",
+        "label": "Publier le plan et citer les deux équipes",
+        "result": "Les ateliers présentent ensemble leur prototype.",
+        "intent": "study",
+        "need": [
+          [
+            "metal"
+          ]
+        ],
+        "reward": 6
+      },
+      {
+        "id": "listen",
+        "label": "Organiser une démonstration publique",
+        "result": "Les apprentis départagent les équipes à l’applaudimètre.",
+        "intent": "care"
+      }
+    ]
+  },
+  {
+    "id": "echo",
+    "title": "Une voix sur la fréquence",
+    "category": "Personnelle",
+    "body": "Un bref message sans signature demande à quel moment le bureau relève son courrier personnel. Votre secrétaire hésite à répondre.",
+    "delay": 480,
+    "priority": 3,
+    "random": true,
+    "choices": [
+      {
+        "id": "reply",
+        "label": "Offrir un canal privé",
+        "result": "La réponse part sur un canal personnel. Son contenu reste privé.",
+        "intent": "care"
+      },
+      {
+        "id": "wait",
+        "label": "Attendre une identification",
+        "result": "La transmission est classée sans réponse.",
+        "intent": "private"
+      }
+    ]
+  },
+  {
+    "id": "rumour",
+    "category": "Comptoir",
+    "title": "Votre version des faits",
+    "after": "offer",
+    "when": [
+      "leak"
+    ],
+    "delay": 240,
+    "priority": 6,
+    "body": "Le marchand vous écrit en privé. « Un docker prétend que vous avez vendu la liste de vos propres équipages. Je lui ai dit qu’il avait peut-être mal compris. Ai-je eu tort ? »",
+    "choices": [
+      {
+        "id": "admit",
+        "label": "Reconnaître la vente et expliquer pourquoi",
+        "result": "Le marchand sait désormais ce que vous avez fait. Il apprécie votre franchise.",
+        "intent": "merchant",
+        "trade": 1
+      },
+      {
+        "id": "deny",
+        "label": "Nier avoir transmis les noms",
+        "result": "Il consigne votre démenti. La rumeur reste sans preuve au comptoir.",
+        "intent": "private",
+        "trade": -2
+      },
+      {
+        "id": "protect",
+        "label": "Refuser de commenter et réclamer la protection des équipages",
+        "intent": "care",
+        "result": "Le marchand s’engage à ne pas relayer les matricules."
+      }
+    ]
+  }
+]

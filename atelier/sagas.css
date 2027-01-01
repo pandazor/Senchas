@@ -1,0 +1,174 @@
+.saga,
+.saga * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sagaControl label {
+  min-width: min(100%, 180px);
+}
+.saga fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.saga .wBox summary svg,
+.saga .eyebrow svg {
+  vertical-align: middle;
+}
+.sagaFields,
+.sagaBooks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.sagaFields {
+  align-items: end;
+}
+.sagaBooks {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+}
+.saga .sagaLink,
+.sagaSeed {
+  display: grid;
+  gap: 7px;
+  justify-content: start;
+  padding: 13px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  line-height: 1.55;
+  text-align: left;
+  white-space: normal;
+}
+.sagaLink small,
+.sagaSeed small,
+.sagaPath {
+  color: var(--teal);
+}
+.sagaChecks {
+  max-height: 250px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+}
+.sagaFocus {
+  background: linear-gradient(112deg, #222637, #131a28);
+  border: 1px solid #695238;
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 24px);
+}
+.sagaFocus h2,
+.saga h2 {
+  font:
+    normal 1.65rem Georgia,
+    serif;
+}
+.sagaNav button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: #705837;
+  background: #302b29;
+}
+.sagaLines {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: #0e1420;
+}
+.sagaLane {
+  display: grid;
+  grid-template-columns: minmax(100px, 29%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding-block: 9px;
+}
+.sagaLane + .sagaLane {
+  border-top: 1px solid var(--rule);
+}
+.sagaLane .sagaLabel {
+  font-weight: 500;
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  justify-content: start;
+  padding: 6px;
+  border-color: transparent;
+  background: transparent;
+}
+.sagaLabel span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.sagaLane .sagaLabel:hover {
+  background: #242d3e;
+}
+.sagaPath {
+  position: relative;
+  height: 100%;
+  min-height: 60px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff0d 0 1px,
+    transparent 1px 10%
+  );
+}
+.sagaPath.hue1 {
+  color: #99abeb;
+}
+.sagaPath.hue2 {
+  color: #ce99da;
+}
+.sagaPath.hue3 {
+  color: #f09483;
+}
+.sagaPath i {
+  position: absolute;
+  top: 50%;
+  border-top: 2px solid currentColor;
+}
+.sagaPath i.sleep {
+  border-top-style: dashed;
+  opacity: 0.65;
+}
+.saga .sagaPath button {
+  position: absolute;
+  top: 50%;
+  color: inherit;
+  min-height: 0;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  transform: translate(-50%, -40%);
+  border-radius: 100%;
+  background: currentColor;
+  border: 2px solid #101420;
+}
+.saga .sagaPath button.sagaDiamond {
+  top: 23%;
+  background: var(--gold);
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.sagaPath button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  z-index: 2;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .sagaLane {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .sagaPath {
+    min-height: 48px;
+  }
+  .sagaNav button {
+    flex: 1;
+  }
+  .sagaLane:first-child > small {
+    display: none;
+  }
+}

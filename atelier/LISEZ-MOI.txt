@@ -1,0 +1,264 @@
+SILLAGE 0.12   •   Atelier narratif hors ligne
+
+Windows et Linux
+Extrayez le dossier complet, puis ouvrez Sillage.html dans un navigateur
+récent. Aucun compte, serveur ou programme à installer. L’archive comprend
+une copie de travail des intrigues de Galaxtrein, avec les révélations du jeu.
+
+Avant de changer de version ou de navigateur
+Dans l’ancienne fenêtre, cliquez sur Exporter et conservez le fichier JSON.
+Fermez cette fenêtre. Ouvrez la version 0.12 dans le même navigateur et au
+même emplacement. Si le projet manque, ouvrez le menu du projet en haut
+à gauche puis Importer une copie. Les fichiers 0.1 à 0.11 sont acceptés.
+Après la première sauvegarde d’un ancien projet déjà présent dans ce
+navigateur, le menu du projet permet aussi d’exporter son original.
+Gardez votre JSON sur disque pour pouvoir revenir à l’ancienne version.
+
+Version longue · Sillage.html#roman-long-de-dur
+• Dans Manuscrit, Dûr · version longue ouvre une copie indépendante.
+  Les 36 chapitres conservent leurs scènes et gagnent chacun un interlude.
+• Dans Bible du roman, suivez le huit de Nélo et les rappels entre les tomes.
+  Chaque invention attend votre décision. Le Lore reste indépendant.
+• Lecteur virtuel lit les pages dans l’ordre et consigne ses impressions.
+  Une modification du texte précédent signale les lectures à refaire.
+• Sélectionnez quelques lignes, ouvrez Étoffer puis connectez LM Studio.
+  Vérifiez chaque envoi en B. En C, choisissez le rythme des pauses.
+  La série automatique nécessite une connexion de confiance sans aperçu
+  obligatoire. Après rechargement, reconnectez le modèle et relancez-la.
+  Vérifiez les variantes avant adoption. Seule la prose retenue est publiée.
+
+Manuscrit · écrire à partir d’une saga
+• Pour essayer dans un projet séparé, ouvrez Manuscrit puis Dûr en trois
+  tomes. Cherchez Les enveloppes et répétez la rencontre avec Maëra.
+• Pour adapter votre monde, ouvrez Vie du monde → Sagas → Tomes →
+  Préparer un manuscrit. Vous pouvez aussi partir d’une page blanche.
+• Lecture conserve le plan du livre. Chronologie le classe par date.
+  Les coulisses regroupent la distribution, les indices et les sources.
+• B propose une rédaction à relire. A permet l’écriture manuelle.
+  C enchaîne les scènes avec des pauses réglables et une file sauvegardée.
+  Une scène validée reste protégée. Seule une scène vide reçoit directement
+  le premier jet. Les autres reçoivent une proposition distincte.
+• Hors ligne, les propositions sont des canevas. Pour une rédaction libre,
+  connectez un modèle, activez-le dans l’atelier et relisez l’aperçu.
+• Comparez vos versions et vérifiez les indices dans Bilan. Lire et exporter
+  donne le Markdown, le fichier Word ou l’impression PDF de la prose.
+  Conservez le JSON complet pour la reprise, y compris les notes privées.
+
+Fiche pour un modèle de langage
+Dans Fiches ou Essai libre, sélectionnez un personnage puis Fiche LLM.
+Dans Agents, le bouton apparaît dans Cadre du récit. Choisissez le parcours,
+la date et les rubriques, puis relisez l’aperçu. Les secrets, les notes
+d’auteur et les souvenirs privés restent exclus. Vérifiez le contenu des
+champs publics avant tout partage. Copiez le texte ou téléchargez la fiche
+en Markdown ou JSON. Aucun envoi automatique. Pour sauvegarder le projet
+complet, utilisez toujours Exporter en haut de la fenêtre.
+
+Les mémoires de Dûr
+Dans Vie du monde, choisissez Essayer Les mémoires de Dûr. Le raccourci
+Sillage.html#memoires-de-dur crée également une copie indépendante.
+Rouvrez le fichier sans raccourci pour retrouver le dernier projet.
+
+Les trois réglages démarrent en B. Pour n’arbitrer que les croisements
+et découvertes, passez la liberté et la création en C et laissez la
+direction narrative en B. Autorisez une occasion puis avancez d’une
+unité pour connaître la réponse. Les personnages peuvent se raviser.
+La direction A observe les intrigues. Pour les trois siècles en continu,
+passez les trois réglages en C puis simulez jusqu’au jour 109509.
+
+Dans Sagas, ouvrez Pièces pour examiner le reçu, Héritages pour suivre
+la version familiale et Frise pour remonter les causes. Les losanges
+désignent des croisements. Les lignes en pointillé indiquent le sommeil
+d’une intrigue. Dans Tomes, vous pouvez garder un brouillon privé dans
+le Lore ou proposer au modèle une chronique fondée sur les faits publics.
+La simulation fonctionne sans connexion IA.
+
+Après reprise d’une ancienne simulation, ouvrez Sagas et cochez
+Activer les sagas si vous voulez que la direction intervienne à l’avenir.
+Une variante permet de repartir avant un tournant.
+
+Les ombres de Dûr
+Dans Vie du monde, choisissez Essayer Les ombres de Dûr. Chaque essai
+ouvre un projet indépendant. Le raccourci Sillage.html#ombres-de-dur
+crée aussi un nouvel essai. Rouvrez Sillage.html sans raccourci pour
+continuer le précédent.
+
+La liberté des participants et la création de spécialistes ont chacune
+leur réglage. Par défaut, B demande votre avis pour les décisions majeures
+et pour chaque nouveau spécialiste. Pour parcourir cent ans sans arrêt,
+choisissez C dans les deux réglages puis Simuler jusqu’au jour 36509.
+Gardez les dérogations individuelles vides et la pause sur événement
+majeur désactivée. Le calcul se fait localement et peut prendre du temps.
+
+Ouvrez Intrigues pour suivre les pistes et les ripostes. Dans un ancien
+projet, cochez Activer les intrigues autonomes dans Règles et motivations.
+Rien n’est recalculé dans le passé. Utilisez Variante pour essayer une
+autre décision sans perdre la première histoire.
+
+Raconte-moi ce siècle propose une chronique publique modifiable hors
+ligne. L’envoi facultatif au modèle se fait après aperçu. L’export du
+projet complet contient aussi les secrets et les chapitres privés.
+
+Les héritiers de Dûr
+Dans Vie du monde, choisissez Essayer Les héritiers de Dûr. Chaque essai
+crée un nouveau projet indépendant. Pour le reprendre, ouvrez le fichier
+ordinaire dans le même navigateur et retrouvez le nom dans Mes projets.
+Le raccourci Sillage.html#heritiers-de-dur ouvre un nouvel essai.
+
+Six organisations et huit personnages se disputent un reçu pendant trente
+ans. Le mode B vous laisse trancher les actes majeurs. Pour voir défiler
+les trente années, choisissez C puis Simuler jusqu’au jour 10959.
+Dans Histoire, choisissez Réelle puis Mandats et lignées uniquement.
+Retrouvez la transmission du reçu, créez une variante avant cette décision
+et essayez un autre vote. Le journal d’origine reste disponible.
+Dans Organisations, préparez les conseils, mandats et archives. Dans
+Générations, suivez les familles et créez une fiche pour un héritier.
+Les anciens projets gardent leurs propres personnages et leurs réglages.
+Depuis Fiches, activez la vie collective pour les groupes de votre choix.
+La simulation ne demande aucune connexion à une IA.
+
+Vie du monde
+Ouvrez une copie de Dûr ou ajoutez Les jours incertains à votre ancien reçu.
+La simulation commence en pause au jour 10 avec huit personnages. Choisissez
+Prochain événement ou Simuler jusqu’au jour 30. Ouvrez le journal pour
+continuer un échange à la table ronde ou créer une variante avant un fait.
+Le mode B demande votre accord pour les actes majeurs. Le mode A demande
+chaque décision. Le mode C laisse les personnages agir dans les limites
+des protections individuelles et des règles de transmission.
+Pour plusieurs années, choisissez Jour ou Date dans la chronologie avant
+de créer une simulation. Définissez les lieux, objectifs et rumeurs.
+Les modèles IA restent facultatifs. Les demandes de dialogue public ou
+de suggestion sont déclenchées à la lecture. Une ellipse reste locale.
+Attendez Enregistré avant de fermer. Le temps reste arrêté à la reprise.
+
+Essai libre
+Ouvrez Essai libre puis Essayer Le reçu de Dûr pour créer un projet séparé.
+Sur petit écran, ouvrez Bibliothèque pour voir les personnages et l’exemple.
+Sélectionnez Dagna. Dans Point de vue, choisissez Jour 4 puis Jour 7.
+Observez ses souvenirs et demandez-lui ce qu’indique le manifeste.
+Sélectionnez Nélo comme interlocuteur et cliquez sur Préparer une rencontre.
+Saisissez un sujet public puis ouvrez la séance. La date reste dans la rencontre.
+
+Créez aussi vos propres personnages. Portrait, Liens, Contexte, Chronologie
+et Sources sont partagés avec le reste du projet. Les sentiments vont de la
+personne sélectionnée vers l’autre. Créez le lien inverse séparément.
+Pour ouvrir un contexte de groupe, passez par Fiches → Contexte ou Essai
+libre → Contexte. Ajoutez explicitement les membres et leurs dates.
+En lecture Documentaire, seules les citations autorisées sont utilisées,
+sans modèle. Les extraits se collent en texte dans Sources. Vous décidez
+quels personnages les lisent et s’ils peuvent en parler.
+
+Le reçu de Dûr, la suite
+Dans Essai libre, sélectionnez Dagna et choisissez Nélo comme interlocuteur.
+Ouvrez Évolution. Au jour 10, Nélo fait une promesse pour le jour 14.
+Au jour 17, elle est en retard. Au jour 20, changez de parcours pour
+comparer Le détour, Le marché et Le double scellé. Au jour 30, demandez
+« Vous acceptez cette livraison ? » en mode Classique. Les trois réponses
+d’exemple se modifient dans Mémoire. Pour ne rien ajouter, passez en
+Bac à sable avant de discuter.
+
+Évolution
+Les réglages du récit se trouvent dans Point de vue ou Cadre du récit.
+Auteur attend votre validation. Autonome ne retient que les petits effets.
+Bac à sable n’ajoute aucun effet aux échanges. Le fil de la table reste
+enregistré. Ces trois réglages sont indépendants du choix du modèle.
+
+• Bilan réunit les propositions. Vérifiez qui a entendu quoi et les motifs.
+• Mémoire permet d’ajouter, de modifier, de raviver ou d’annuler un effet.
+  Les dates du récit font vieillir les souvenirs. Le temps réel ne compte pas.
+  Décidez vous-même si une promesse est rompue, tenue ou pardonnée.
+• Relations compare les deux sens. Cliquez sur un point pour lire sa cause.
+• Journal propose un brouillon local. L’IA facultative reçoit uniquement
+  les passages affichés, après un clic explicite. Relisez avant de valider.
+• Profil règle les sensibilités, les verrous et les sentiments facultatifs.
+
+Les nouvelles rencontres et les échanges entre interlocuteurs nommés
+peuvent produire des propositions dans les deux sens. Les fiches de base,
+le Lore et la chronologie générale sont communs aux parcours. Les effets
+et les souvenirs de chaque variante restent séparés. Le JSON d’auteur
+contient aussi les propositions refusées et leurs citations privées.
+
+Vos écrits
+L’enregistrement automatique reste dans le navigateur. Exportez régulièrement
+une copie JSON sur votre disque. Les images, notes et secrets y figurent.
+Une fenêtre privée peut perdre ses projets à la fermeture. Le fichier HTML
+ne reçoit jamais vos textes. Pour un roman, créez un projet vierge depuis
+le menu en haut à gauche. Pour retrouver les exemples, choisissez Copier
+l’exemple dans ce même menu.
+
+Deux essais
+• Scènes → Un témoin embarrassant → Dialogues. Pour une copie de la première
+  version sans dialogue, cliquez sur Ajouter le dialogue du manutentionnaire.
+  Dans Aperçu, cochez la scène précédente et le droit de consultation,
+  comparez la signature au registre, puis essayez le rôle de confident.
+• Agents → Le secrétaire. Posez une question sur les bordereaux. Passez en
+  mode Confident, puis demandez « Des rumeurs ? » et « Ta source ? ».
+  Essayez le style Militaire, puis Pirate alcoolique, avec ou sans tic.
+  Les styles, tempéraments, préférences et dix traits sont indépendants.
+
+Personnages et chronologie
+Dans Agents, ouvrez Fondements pour ajouter des exemples ou écrire librement.
+Les rubriques sont privées sauf si vous cochez leur partage. Dans Savoirs
+et sources, réglez ce que le personnage sait, croit, dit et garde pour lui.
+Dans les coulisses explique les règles appliquées à chaque réponse.
+Dans Carte, choisissez Géopolitique ou enregistrez vos filtres. Définissez
+les chapitres sur les liens et les fiches. Le curseur à 0 montre toute l’histoire.
+
+Table ronde
+Ouvrez Table ronde → Essayer La huitième caisse → Commencer. Vous pouvez
+aussi partir de Scènes → Réunir les personnages ou créer une rencontre
+indépendante. Vérifiez le sujet public, les intentions et les présences.
+Une réplique avance d’un pas. Un tour laisse chacun parler au plus une fois.
+Automatique s’arrête à la limite réglée ou quand personne ne veut parler.
+Intervenir suspend la lecture. Incarnez un rôle, racontez un événement,
+envoyez un aparté ou dirigez un seul personnage. Le filtre Point de vue du
+fil montre ce que chacun a entendu. Sur un petit écran, faites défiler la
+page sous les commandes pour retrouver la distribution et les réglages.
+
+Dans les coulisses → Créer une variante ici préserve l’original. Comparez
+les versions puis choisissez dans Bilan les interventions à conserver.
+Seuls les passages publics choisis passent dans le texte, la chronologie ou
+une scène. Le JSON complet contient aussi les objectifs privés et apartés.
+En mode Assisté de la Table ronde, relisez et validez la proposition de l’IA.
+En mode Autonome, elle rejoint le fil directement. Choisissez la limite
+automatique, puis Automatique pour jouer plusieurs répliques à la suite.
+Pause interrompt la série.
+
+Dans Agents → Fondements, Ajouter mon exemple insère le texte et le rend
+réutilisable dans la même rubrique pour les autres personnages du projet.
+
+IA facultative
+Le mode Classique fonctionne sans modèle. Dans Agents → Connexion IA,
+indiquez le serveur de LM Studio (http://127.0.0.1:1234/v1 sur le même PC).
+Démarrez son serveur et vérifiez les autorisations CORS du navigateur.
+Pour un autre PC, utilisez son IP privée si le réseau local est autorisé.
+En dehors de cette machine, utilisez HTTPS pour les clés et textes privés.
+Les API doivent accepter Chat Completions et les requêtes du navigateur.
+Testez la liste des modèles puis choisissez un modèle de dialogue.
+Sur votre réseau privé, pour éviter de confirmer chaque envoi, cochez
+« Faire confiance pour cette séance » puis « Utiliser ce modèle ».
+Agents et Table ronde pourront transmettre le profil partagé, les extraits
+autorisés et les échanges au serveur sélectionné. En HTTP, tout circule en
+clair. Les API publiques exigent toujours la vérification avant l’envoi.
+« Retirer la confiance » interrompt la série et rétablit l’aperçu.
+L’autorisation prend fin si vous changez de serveur, de modèle, de clé ou
+de projet, déconnectez le modèle, rechargez ou fermez l’onglet.
+Une API distante peut conserver ou facturer vos données. La clé reste en
+mémoire jusqu’à la déconnexion, au changement de projet ou au rechargement.
+Dans Agents, Assisté choisit un extrait autorisé et peut s’abstenir.
+Immersion improvise une réplique. Relisez chaque
+proposition avant de l’ajouter à une fiche, au lore ou aux souvenirs.
+Une réponse libre peut contenir des erreurs. Pour tester un secret,
+préférez le mode Assisté.
+
+Le dialogue d’auteur est écrit dans Scènes. Les essais classiques utilisent les
+mots-clés, les textes autorisés et des règles de personnalité. Les échanges
+individuels ont un fil temporaire. Les propositions gardent leurs extraits. Les tables rondes sont enregistrées. Aucun modèle génératif n’est inclus. La simulation ne
+modifie pas la campagne. Les droits de parole servent à tester l’histoire,
+jamais à protéger le fichier partagé contre la lecture.
+
+Sillage contient une illustration et des textes de Galaxtrein.
+Les licences des composants tiers sont regroupées dans Licences-tierces.txt.
+
+Dépôt de l’atelier et instructions de compilation
+https://github.com/pandazor/senchas/tree/dev
+La licence du dépôt est incluse dans le fichier LICENSE de l’archive.
