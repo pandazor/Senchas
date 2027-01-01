@@ -25,7 +25,7 @@ test("une copie 11 conserve pages, versions, file et mode", () => {
   old.format = 11;
   delete old.manuscript.studio;
   const next = bookSchema.parse(old);
-  expect(next).toMatchObject({ ...old, format: 12 });
+  expect(next).toMatchObject({ ...old, format: 13 });
   expect(next.manuscript.studio.jobs).toEqual([]);
 });
 test("lecture sans coulisses ni suite et hypothèses caduques en cas de réécriture", () => {

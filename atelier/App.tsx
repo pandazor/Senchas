@@ -1,3 +1,4 @@
+import { secondEdition } from "./durEdition";
 import { extendedDemo } from "./durLong";
 import { memoirsDemo } from "./memoirs";
 import { shadowsDemo } from "./shadows";
@@ -51,7 +52,9 @@ import { novelDemo } from "./durNovel";
 import "./novel.css";
 import "./workspace.css";
 const longDemo = window.location.hash === "#roman-long-de-dur";
-const openNovel = longDemo || window.location.hash === "#roman-de-dur";
+const editionDemo = window.location.hash === "#deuxieme-edition-de-dur";
+const openNovel =
+  editionDemo || longDemo || window.location.hash === "#roman-de-dur";
 const openHeirs = window.location.hash === "#heritiers-de-dur";
 const openMemoirs = window.location.hash === "#memoires-de-dur";
 const openShadows = window.location.hash === "#ombres-de-dur";
@@ -100,6 +103,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
   const [card, selectCard] = useState("");
+  const [twelfth, retainTwelfth] = useState<Book>();
   const [eleventh, retainEleventh] = useState<Book>();
   const [tenth, retainTenth] = useState<Book>();
   const [ninth, retainNinth] = useState<Book>();
@@ -200,6 +204,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     focus("");
     stage(undefined);
     retainEighth(undefined);
+    retainTwelfth(undefined);
     retainEleventh(undefined);
     retainTenth(undefined);
     retainNinth(undefined);
@@ -223,6 +228,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     popup(true);
     refresh([]);
     retainEighth(undefined);
+    retainTwelfth(undefined);
     retainEleventh(undefined);
     retainTenth(undefined);
     retainNinth(undefined);
@@ -230,6 +236,12 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     retainSixth(undefined);
     retain(undefined);
     backup(undefined);
+    originalProject(doc.key, 12).then(
+      (b) => {
+        if (head.current.key === doc.key) retainTwelfth(b);
+      },
+      () => retainTwelfth(undefined),
+    );
     originalProject(doc.key, 11).then(
       (b) => {
         if (head.current.key === doc.key) retainEleventh(b);
@@ -417,7 +429,15 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
                 saved={saved && !loadError}
                 demo={(long) => {
                   if (saved && !loadError) {
-                    choose(newDoc(long ? extendedDemo() : novelDemo()));
+                    choose(
+                      newDoc(
+                        long === "edition"
+                          ? secondEdition()
+                          : long
+                            ? extendedDemo()
+                            : novelDemo(),
+                      ),
+                    );
                     go(8);
                   }
                 }}
@@ -549,6 +569,14 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
             dossier, utilisez <strong>Exporter</strong> pour conserver le projet
             complet en JSON, notes privées comprises.
           </p>
+          {twelfth && (
+            <button
+              onClick={() => download(twelfth.title + "-original", twelfth)}
+            >
+              <Download />
+              Exporter l’original · format {twelfth.format}
+            </button>
+          )}
           {eleventh && (
             <button
               onClick={() => download(eleventh.title + "-original", eleventh)}
@@ -698,9 +726,11 @@ if (openReceipt) {
     <App
       initial={newDoc(
         openNovel
-          ? longDemo
-            ? extendedDemo()
-            : novelDemo()
+          ? editionDemo
+            ? secondEdition()
+            : longDemo
+              ? extendedDemo()
+              : novelDemo()
           : openMemoirs
             ? memoirsDemo()
             : openShadows

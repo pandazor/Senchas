@@ -1,3 +1,4 @@
+import { EditionRoom } from "./EditionRoom";
 import { LibraryRoom } from "./LibraryRoom";
 import { LongWorkshop } from "./LongWorkshop";
 import { useEffect, useRef, useState } from "react";
@@ -196,7 +197,7 @@ export function ManuscriptTab({
   font: number;
   resize: (px: number) => void;
   source: string;
-  demo: (long?: boolean) => void;
+  demo: (long?: boolean | "edition") => void;
   saved: boolean;
 } & Props) {
   const m = b.manuscript,
@@ -208,6 +209,7 @@ export function ManuscriptTab({
   const [modal, open] = useState(source ? "sources" : ""),
     [focus, concentrate] = useState(false),
     [side, toggle] = useState(true);
+  const [remark, setRemark] = useState("");
   const [range, setRange] = useState<[number, number]>([0, 0]);
   const ref = useRef<HTMLTextAreaElement>(null),
     editing = useRef("");
@@ -398,6 +400,13 @@ export function ManuscriptTab({
         <button className="nvDemo" disabled={!saved} onClick={() => demo(true)}>
           Dûr · version longue
         </button>
+        <button
+          className="nvDemo"
+          disabled={!saved}
+          onClick={() => demo("edition")}
+        >
+          Dûr · deuxième édition
+        </button>
       </aside>
       <section
         className={"workspace nvRoot" + (focus ? " nvFocus" : "")}
@@ -442,6 +451,15 @@ export function ManuscriptTab({
               </button>
               <button disabled={!count} onClick={() => open("reader")}>
                 <Glasses /> Lecteur virtuel
+              </button>
+              <button
+                disabled={!count}
+                onClick={() => {
+                  setRemark("");
+                  open("edition");
+                }}
+              >
+                Réviser
               </button>
               <button onClick={() => open("sources")}>
                 <Library />
@@ -776,7 +794,18 @@ export function ManuscriptTab({
         <LongWorkshop {...desk} saved={saved} range={range} />
       )}
       {["bible", "reader"].includes(modal) && !!seq.length && (
-        <LibraryRoom {...desk} choose={go} reader={modal === "reader"} />
+        <LibraryRoom
+          {...desk}
+          choose={go}
+          reader={modal === "reader"}
+          revise={(id) => {
+            setRemark(id);
+            open("edition");
+          }}
+        />
+      )}
+      {modal === "edition" && !!seq.length && (
+        <EditionRoom {...desk} saved={saved} initial={remark} go={go} />
       )}
       {modal === "plan" && (
         <Structure m={m} p={p} change={change} go={go} close={close} />

@@ -13,7 +13,7 @@ test("Une conversation distingue style et métier", () => {
 test("Le format 2 est lisible sans écraser ses champs", () => {
   const b = sample();
   const next = bookSchema.parse({ ...b, format: 2 });
-  expect(next.format).toBe(12);
+  expect(next.format).toBe(13);
   expect(next.cards[0].fields).toEqual(b.cards[0].fields);
   expect(bookSchema.parse(next)).toEqual(next);
 });

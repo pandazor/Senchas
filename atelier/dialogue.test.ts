@@ -119,7 +119,7 @@ test("La copie de l’ancien projet peut recevoir le témoin sans perdre ses mod
   json.format = 1;
   const copy = bookSchema.parse(json),
     keeper = copy.scenes.find((n) => n.id === "keeper")!;
-  expect(copy.format).toBe(12);
+  expect(copy.format).toBe(13);
   expect(canAddWitness(copy, keeper)).toBe(true);
   addWitness(copy);
   addWitness(copy);

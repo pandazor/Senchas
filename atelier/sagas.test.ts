@@ -15,7 +15,7 @@ test("la reprise 0.9 préserve les choix et le journal en attente", () => {
   old.format = 9;
   delete old.worlds[0].saga;
   const copy = bookSchema.parse(old);
-  expect(copy).toMatchObject({ ...old, format: 12 });
+  expect(copy).toMatchObject({ ...old, format: 13 });
   expect(copy.worlds[0].saga).toMatchObject({ enabled: false, director: "B" });
 });
 test("B arbitre une occasion, y compris si le reste est autonome", () => {

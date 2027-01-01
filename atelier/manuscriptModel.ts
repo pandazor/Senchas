@@ -1,3 +1,4 @@
+import { editionSchema } from "./editionModel";
 import { studioSchema, voices } from "./literaryModel";
 import { z } from "zod";
 
@@ -82,6 +83,7 @@ export function accepts(parent: Page | undefined, type: Kind) {
 }
 export const manuscriptSchema = z
   .object({
+    edition: editionSchema.prefault({}),
     studio: studioSchema.prefault({}),
     pages: z.array(pageSchema).default([]),
     mode: z.enum(["A", "B", "C"]).default("B"),

@@ -64,10 +64,10 @@ export async function save(doc: Document, successor: string) {
         tx.abort();
         return;
       }
-      // Conserver l’original v1–11 dans la même transaction que sa première conversion.
+      // Conserver l’original v1–12 dans la même transaction que sa première conversion.
       const prior = q.result;
-      if (prior && prior.book.format < 12) {
-        tx.objectStore("meta").put(prior.book, "avant12:" + doc.key);
+      if (prior && prior.book.format < 13) {
+        tx.objectStore("meta").put(prior.book, "avant13:" + doc.key);
       }
       store.put({ ...doc, revision: successor });
       tx.objectStore("meta").put(doc.key, "last");
@@ -102,7 +102,7 @@ export function downloadText(
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-export async function originalProject(key: string, version = 12) {
+export async function originalProject(key: string, version = 13) {
   const conn = await open();
   return new Promise<Book | undefined>((resolve, reject) => {
     const req = conn

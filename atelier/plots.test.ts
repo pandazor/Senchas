@@ -14,9 +14,9 @@ test("0.8 garde exactement son parcours et n'active pas les intrigues", () => {
   old.format = 8;
   delete old.worlds[0].plots;
   const b = bookSchema.parse(old);
-  expect(b.format).toBe(12);
+  expect(b.format).toBe(13);
   expect(b.worlds[0].plots).toMatchObject({ creation: "B", enabled: false });
-  expect(b).toMatchObject({ ...old, format: 12 });
+  expect(b).toMatchObject({ ...old, format: 13 });
 });
 test("validation B indépendante du monde C, édition, veto et bifurcation", () => {
   const b = shadowsDemo(),

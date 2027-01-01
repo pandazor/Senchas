@@ -2,13 +2,42 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Version portable 0.12.1
+## Version portable 0.13.0
 
 Sous Windows ou Linux, extraire le ZIP puis ouvrir `Sillage/Sillage.html` dans un navigateur moderne. Le [guide fourni](../atelier/LISEZ-MOI.txt) récapitule la reprise et les essais.
 
-Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 11 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
+Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 12 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
 
-Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 12. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
+Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 13. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
+
+<a id="revision"></a>
+## Réviser un roman avec ses lecteurs
+
+Dans **Manuscrit**, le bouton **Réviser** ouvre le carnet du chapitre. **Dûr · deuxième édition** crée un projet indépendant. Le raccourci `Sillage.html#deuxieme-edition-de-dur` mène au même exemple. Il contient les trois tomes, 36 chapitres et 108 scènes de la version longue. Les annotations et notes de l’atelier sont des exemples écrits pour l’exercice. Les deux avis d’origine restent dans **Lecteur virtuel**. Quatre variantes attendent votre choix, deux pour la poche de Dagna au chapitre 1, une pour la clef de Célian au chapitre 15 et une pour les mains de Loïs au chapitre 33. Pour les comparer hors ligne, choisissez le chapitre dans **Réviser**, puis **Variantes**.
+
+### 27 · Recueillir et comprendre les réactions
+
+1. Dans **Lecteur virtuel**, choisissez **+ Fiche de révision** sous une observation de la version courante. Vous pouvez aussi partir de **Réviser → Carnet → Nouvelle remarque**. Le carnet garde la version lue, la date et l’auteur de la remarque. Une modification du texte en amont périme les avis. Relisez puis reprenez la remarque sur une nouvelle fiche si nécessaire.
+2. Classez la fiche. **Effet voulu** et **Fausse piste volontaire** transmettent la consigne de préservation ou, si elle est vide, le texte de la fiche aux assistants de réécriture concernés. Cela guide le modèle sans garantir son résultat. **À surveiller**, **À améliorer** et **À corriger** permettent de préparer des variantes. **Sans importance** retire la fiche des travaux à traiter.
+3. Sélectionnez un chapitre ou une scène. Dans **Intentions**, réglez les huit curseurs et ce que le lecteur doit comprendre, soupçonner, ignorer ou croire à tort. Les intentions restent privées tant que vous ne cochez pas le partage avec l’assistant de réécriture. Elles ne sont jamais incluses dans les demandes de lecture.
+4. Dans **Lectures**, choisissez un des sept profils ou créez le vôtre. Son nom et son regard sont communiqués au modèle. Vous pouvez consigner un retour humain à la main. Les nombres sont des appréciations subjectives. La **Carte de lecture** compare le ressenti moyen et l’intention du chapitre. Les points correspondent aux dernières lectures valides par profil et passage. Un chapitre sans avis garde une case vide. Choisissez une colonne pour retrouver ses retours. Les fils sans résolution après six chapitres sont signalés, même si ce silence est volontaire.
+
+### 28 · Reprendre la poche de Dagna
+
+1. Ouvrez la première fiche. Le profil Détective se demande comment Dagna est morte. L’auteur voudrait attirer son attention sur le reçu. Gardez la consigne « À vérifier » et la poche entière. Cliquez sur **Retravailler ce passage**.
+2. Dans **Variantes**, choisissez l’étendue. Pour **passage**, sélectionnez les mots dans le texte affiché. Une demande de réécriture porte sur 8 000 caractères au maximum. Pour une scène plus longue, sélectionnez un extrait. Les scènes validées ou occupées par un autre travail sont protégées. Cochez les approches désirées. La variante personnalisée reprend la consigne de la fiche. Le modèle reçoit le passage, les raccords, les éléments d’écriture autorisés et les contraintes de la fiche. Vérifiez l’aperçu.
+3. Sans modèle, comparez les deux propositions du premier chapitre ou choisissez **Écrire ma variante**. Pour combiner des paragraphes, ouvrez **Composer un montage par paragraphe** et choisissez une source par rang. Vérifiez les raccords si les paragraphes ont changé d’ordre. **Garder ce montage à part** crée une proposition indépendante.
+4. Dans **Comparaison**, lancez une double lecture. Deux demandes indépendantes utilisent le même profil et le même modèle, sans indication de la version, des objectifs, des réactions précédentes, de la bible ni de la suite. Chaque demande inclut au plus 2 900 caractères de rappel et 12 000 caractères de prose. En cas de coupe, la comparaison vise la première différence. Comparez ensemble les mots du lecteur et ses estimations. Un effet peut gagner en clarté et perdre en émotion.
+5. Ouvrez **Conséquences**. La poche réapparaît au troisième tome, dans *Le dernier trajet*. Vérifiez les indices, les scènes de résolution, les prérequis, les fils et les prochaines réactions des personnages. Ces repères locaux dépendent des liens renseignés et des formulations du texte. Ils ne détectent pas toutes les contradictions implicites. Cochez les points vérifiés ou créez une fiche de suivi par scène.
+6. **Adopter ce montage** modifie seulement la scène retenue. La bible et les autres scènes restent intactes. Les alertes bloquantes demandent une correction du brouillon. Une proposition périmée ne peut pas écraser la nouvelle version. Ouvrez **Versions → Restaurer cette version** pour revenir en arrière.
+
+### Choisir l’autonomie de la révision
+
+Le **mode de révision** est indépendant du mode d’écriture. Les anciens manuscrits s’ouvrent avec B pour les révisions et gardent leurs réglages d’écriture.
+
+- **A · Manuel** garde les textes et avis saisis à la main. Les envois sont suspendus.
+- **B · Accompagné** est le réglage initial. Préparer crée une file sans appeler le serveur. **Envoyer cette étape** transmet une seule demande au modèle choisi.
+- **C · Autonome** ouvre l’étendue tome et le parcours de tous les chapitres. Dans **Après chaque variante**, un profil permet d’ajouter deux lectures par proposition recevable. Pour une série, réglez **Pause après** puis cliquez sur **Lancer la série**. Chaque envoi compte, y compris les lectures. La vérification obligatoire ou l’absence de confiance pour le serveur empêche le départ automatique. Une erreur ou une alerte suspend la série. La fermeture et le rechargement arrêtent les envois. Le JSON conserve la file, sans clé ni autorisation de séance. Aucune variante n’est adoptée automatiquement.
 
 ## Ouvrir et sauvegarder
 
@@ -443,7 +472,7 @@ Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 17
 
 ## Développement
 
-Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.12.1.zip`.
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.13.0.zip`.
 
 Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
 
@@ -457,7 +486,7 @@ Le parcours `node atelier/round.browser.mjs` vérifie les quatre interventions, 
 
 Le parcours `node atelier/session.browser.mjs` intercepte les appels réseau et vérifie la confiance temporaire, la série autonome, la relecture assistée, le retrait en cours de génération, les exports et la fin de séance.
 
-Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.12.1 au même chemin. Il compare le projet migré et son export original au JSON de départ.
+Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.13.0 au même chemin. Il compare le projet migré et son export original au JSON de départ.
 
 Le parcours `node atelier/evolution.browser.mjs` compare les trois suites du reçu, les propositions, le journal, les jauges en sens inverse, la table autonome et la reprise après rechargement.
 
@@ -468,5 +497,7 @@ Le parcours `node atelier/plots.browser.mjs` vérifie les deux réglages B et C,
 Le parcours `node atelier/society.browser.mjs` vérifie les trente ans des Héritiers, l’intervention en conseil, la promotion d’un héritier, les filtres de la carte, le rechargement et une variante. Le test de migration reprend aussi une décision suspendue des Jours incertains depuis un HTML 0.9.
 
 Le parcours `node atelier/world.browser.mjs` vérifie les trois libertés, le filtrage des propositions IA avec une API simulée, les variantes, les petits écrans et la reprise d’une ellipse de 3 650 jours auprès de huit personnages.
+
+Le parcours `node atelier/edition.browser.mjs` vérifie les sept vues de révision, le mode manuel, les séries, les lectures et la restauration. Pour tester la reprise d’une copie au format 12, passez le chemin du HTML 0.12.1 dans `SILLAGE_PREVIOUS`. Les essais utilisent un profil Chromium temporaire et un serveur simulé.
 
 Le parcours `node atelier/long.browser.mjs` utilise une réponse simulée pour contrôler les envois, la bible, le lecteur, la sélection puis la reprise du mode C sans envoi automatique.

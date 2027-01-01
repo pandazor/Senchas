@@ -1,4 +1,4 @@
-SILLAGE 0.12.1   •   Atelier narratif hors ligne
+SILLAGE 0.13.0   •   Atelier narratif hors ligne
 
 Windows et Linux
 Extrayez le dossier complet, puis ouvrez Sillage.html dans un navigateur
@@ -7,9 +7,9 @@ une copie de travail des intrigues de Galaxtrein, avec les révélations du jeu.
 
 Avant de changer de version ou de navigateur
 Dans l’ancienne fenêtre, cliquez sur Exporter et conservez le fichier JSON.
-Fermez cette fenêtre. Ouvrez la version 0.12.1 dans le même navigateur et au
+Fermez cette fenêtre. Ouvrez la version 0.13.0 dans le même navigateur et au
 même emplacement. Si le projet manque, ouvrez le menu du projet en haut
-à gauche puis Importer une copie. Le format 12 est inchangé. Les projets 0.1 à 0.12 sont acceptés.
+à gauche puis Importer une copie. Les formats 1 à 12 sont convertis au format 13.
 Après la première sauvegarde d’un ancien projet déjà présent dans ce
 navigateur, le menu du projet permet aussi d’exporter son original.
 Gardez votre JSON sur disque pour pouvoir revenir à l’ancienne version.
@@ -20,6 +20,16 @@ Cherchez une action, par exemple « réécriture » ou « rumeur ».
 Dans le manuscrit, A− et A+ ajustent le confort de lecture à l’écran.
 Le lecteur virtuel permet de rouvrir le chapitre dans le manuscrit.
 Étoffer indique le nombre de requêtes prévues avant toute préparation.
+
+Deuxième édition · Sillage.html#deuxieme-edition-de-dur
+• Ouvrez Manuscrit → Dûr · deuxième édition → Réviser. C’est une copie.
+• Le carnet contient des remarques sur les trois tomes. Retrouvez la poche
+  de Dagna, puis ouvrez Variantes, Comparaison et Conséquences.
+• Les impressions et les chiffres marqués comme exemples sont fictifs.
+• A permet la saisie manuelle. B, par défaut, attend chaque demande.
+  C peut enchaîner des propositions et leurs doubles lectures sur un serveur
+  autorisé. Choisissez la pause et le profil avant la préparation.
+• Seul Adopter ce montage remplace la scène. Versions permet de la restaurer.
 
 Version longue · Sillage.html#roman-long-de-dur
 • Dans Manuscrit, Dûr · version longue ouvre une copie indépendante.

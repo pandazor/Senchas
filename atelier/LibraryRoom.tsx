@@ -6,6 +6,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { useState } from "react";
+import { addRemark } from "./edition";
 import { Modal, Text, Combo } from "./ui";
 import { ancestors, sequence, words } from "./manuscript";
 import type { Page, Manuscript } from "./manuscriptModel";
@@ -37,8 +38,13 @@ export function LibraryRoom({
   change,
   close,
   reader,
+  revise,
   choose,
-}: Desk & { reader: boolean; choose: (id: string) => void }) {
+}: Desk & {
+  revise: (id: string) => void;
+  reader: boolean;
+  choose: (id: string) => void;
+}) {
   const m = b.manuscript,
     s = m.studio,
     seq = sequence(m);
@@ -360,15 +366,50 @@ export function LibraryRoom({
                         </p>
                       )}
                       <div className="litReport">
-                        {report.text
-                          .split("\n")
-                          .map((line, i) =>
-                            /^\*\*.+\*\*$/.test(line) ? (
-                              <h3 key={i}>{line.slice(2, -2)}</h3>
-                            ) : (
-                              line && <p key={i}>{line}</p>
-                            ),
-                          )}
+                        {report.text.split("\n").map((line, i) =>
+                          /^\*\*.+\*\*$/.test(line) ? (
+                            <h3 key={i}>{line.slice(2, -2)}</h3>
+                          ) : (
+                            line && (
+                              <div key={i}>
+                                <p>{line}</p>
+                                {!working && !report.stale && (
+                                  <button
+                                    className="subtle"
+                                    disabled={busy}
+                                    aria-label={
+                                      "Créer une fiche de révision · " + (i + 1)
+                                    }
+                                    onClick={() => {
+                                      const target =
+                                        ul[ul.indexOf(end) + 1]?.parent !==
+                                          end.parent &&
+                                        m.pages.some(
+                                          (x) =>
+                                            x.id === end.parent &&
+                                            x.kind === "Chapitre",
+                                        )
+                                          ? end.parent
+                                          : end.id;
+                                      let id = "";
+                                      change((d) => {
+                                        id = addRemark(
+                                          d,
+                                          target,
+                                          line,
+                                          report.model,
+                                        ).id;
+                                      });
+                                      revise(id);
+                                    }}
+                                  >
+                                    + Fiche de révision
+                                  </button>
+                                )}
+                              </div>
+                            )
+                          ),
+                        )}
                       </div>
                     </article>
                   ) : (

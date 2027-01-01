@@ -1,3 +1,4 @@
+import {protection} from "./edition";
 import type { Book } from "./model";
 import type { Manuscript, Page, Voice } from "./manuscriptModel";
 import { page, voices } from "./manuscriptModel";
@@ -196,6 +197,11 @@ export function workRequest(b: Book, job: Job, model: string) {
     );
     data.consigne = s.instruction.slice(0, 1200);
     data.direction = s.direction;
+    const keep=protection(m,p);
+    if(keep){
+      data.préserver=keep.slice(0,1800);
+      req.messages[0].content+=" Garde les ambiguïtés et les effets du champ préserver sans les expliciter.";
+    }
     data.motsVisés = s.length;
     data.préparation = !s.pipeline
       ? []
