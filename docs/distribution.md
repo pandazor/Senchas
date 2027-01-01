@@ -94,6 +94,24 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Bêta 0.19 · Observatoire
+
+Les trois livres utilisent la graine 487 et le climat équilibré. Le mode C est activé pour l’essai. À la création, B reste la valeur proposée. Chaque simulation a été sauvegardée et rechargée à 500 et 1 000 ans.
+
+| Départ | Première guerre | Guerres | Dont militaires | Médiations | Alliances | Naissances | Moteur à 1 000 ans |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Les héritiers du dispensaire | an 135 | 32 | 0 | 90 | 314 | 167 | 25,6 s |
+| La république des quais | an 101 | 23 | 0 | 44 | 407 | 170 | 36,4 s |
+| Les seigneurs du marché noir | an 3 | 35 | 1 | 163 | 280 | 655 | 30,5 s |
+
+Ces mesures locales excluent l’enregistrement et le rendu. Le total inclut les affrontements économiques, civils, familiaux, clandestins et religieux. En l’an 3 du troisième départ, les Douanes du port disputent les passages clandestins au Sillage gris.
+
+- Pour refaire les traversées, créer un dossier vide puis lancer `OUT=/chemin/vers/le/dossier npm run test:millennium`. Les trois fichiers .sillage sont indépendants. Avec Chromium disponible, lancer `OUT=/chemin/vers/le/dossier node atelier/history.browser.mjs` pour tester l’import, la comparaison et la création d’un tome.
+- `npm run test:climates` compare les mêmes 24 graines sur 20 ans par climat en alternant les trois départs. Lors de cet essai, les nombres de guerres s’élèvent à 3 en paisible, 16 en équilibré et 54 en brutal. Onze des 24 parcours équilibrés restent sans guerre. Ces nombres décrivent le jeu d’essai.
+- `SILLAGE_CLASSIC=1 CASE=0 npm run test:millennium` contrôle les empreintes des journaux classiques à 500 et 1 000 ans. Une bibliothèque 0.18 peut conserver ses simulations et essayer les règles historiques dans une variante. Un livre au format 15 nécessite Sillage 0.19 ou plus récent.
+
+### Référence 0.18 · Moteur classique
+
 Les trois livres partent du même univers et de la même graine. Seule la politique initiale change. Les trois réglages d’autonomie sont en C pour aller au bout sans intervention. Les exemples interactifs démarrent en B.
 
 | Première décision | 300 ans | 1 000 ans | Faits | Personnes en vie / recensées | Groupes actifs | Successions | Alliances | Guerres |
@@ -104,7 +122,7 @@ Les trois livres partent du même univers et de la même graine. Seule la politi
 
 Mesures locales du moteur seul, avec 365 000 jours simulés. Le temps de sérialisation, le rendu et le chargement du projet s’ajoutent dans l’application. Les deux premières politiques donnent des populations très proches. Aucune guerre n’est apparue dans ces essais. Un monde plus conflictuel reste à étudier avant de conclure sur l’équilibrage.
 
-Pour reproduire, exécuter `npm run test:millennium`. Le test vérifie les dates et recharge chaque archive à 500 et 1 000 ans. Sur le premier scénario, il compare les actions, dates, résultats, motifs et scores des 12 645 premiers faits avec la référence 0.17. Pour conserver les trois projets, définir `OUT` avec le chemin d’un dossier vide avant la commande. Prévoir au moins 300 Mio pour les archives seules.
+Pour reproduire, exécuter `SILLAGE_CLASSIC=1 npm run test:millennium`. Le test vérifie les dates et recharge chaque archive à 500 et 1 000 ans. Sur le premier scénario, il compare les actions, dates, résultats, motifs et scores des 12 645 premiers faits avec la référence 0.17. Pour conserver les trois projets, définir `OUT` avec le chemin d’un dossier vide avant la commande. Prévoir au moins 300 Mio pour les archives seules.
 
 ## Vérifications de la bêta 0.18
 

@@ -171,6 +171,7 @@ function App({
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
   const [card, selectCard] = useState("");
+  const [fourteenth, retainFourteenth] = useState<Book>();
   const [thirteenth, retainThirteenth] = useState<Book>();
   const [twelfth, retainTwelfth] = useState<Book>();
   const [eleventh, retainEleventh] = useState<Book>();
@@ -364,6 +365,7 @@ function App({
     focus("");
     stage(undefined);
     retainEighth(undefined);
+    retainFourteenth(undefined);
     retainThirteenth(undefined);
     retainTwelfth(undefined);
     retainEleventh(undefined);
@@ -389,6 +391,7 @@ function App({
     popup(true);
     refresh([]);
     retainEighth(undefined);
+    retainFourteenth(undefined);
     retainThirteenth(undefined);
     retainTwelfth(undefined);
     retainEleventh(undefined);
@@ -398,6 +401,12 @@ function App({
     retainSixth(undefined);
     retain(undefined);
     backup(undefined);
+    originalProject(doc.key, 15).then(
+      (b) => {
+        if (head.current.key === doc.key) retainFourteenth(b);
+      },
+      () => retainFourteenth(undefined),
+    );
     originalProject(doc.key, 13).then(
       (b) => {
         if (head.current.key === doc.key) retainThirteenth(b);
@@ -882,6 +891,15 @@ function App({
             utilisez <strong>Exporter</strong> pour conserver le projet complet
             en JSON, notes privées comprises.
           </p>
+          {fourteenth && (
+            <button
+              onClick={() =>
+                download(fourteenth.title + "-original", fourteenth)
+              }
+            >
+              Exporter l’original · format 14
+            </button>
+          )}
           {thirteenth && (
             <button
               onClick={() =>

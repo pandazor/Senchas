@@ -1,3 +1,4 @@
+import { annualSlot, historicAgenda, register } from "./horizons";
 import { citizen } from "./society";
 import { indexed } from "./indexes";
 import { sagaAgenda, concludeSaga } from "./sagas";
@@ -99,6 +100,10 @@ export function branchWorld(b: Book, w: World, tick: number, name: string) {
   copy.plots.drives = copy.plots.drives.filter((d) => d.since <= copy.tick);
   copy.saga.objects = copy.saga.objects.filter((r) => r.since <= copy.tick);
   copy.saga.threads = copy.saga.threads.filter((t) => t.since <= copy.tick);
+  if (copy.era) {
+    if (copy.era.since > copy.tick) delete copy.era;
+    else copy.era.stories = copy.era.stories.filter((t) => t.at <= copy.tick);
+  }
   copy.log = copy.log.filter((e) => e.tick < copy.tick);
   const ids = new Set(copy.log.map((e) => e.id)),
     prev = new Map<string, string>();
@@ -848,6 +853,7 @@ function nextReview(w: World, groups: number) {
     );
   }
   return Math.min(
+    w.era ? annualSlot(w, next) : Infinity,
     due(Math.max(1, Math.min(7, Math.floor(year / 12))), 0),
     next + year - 1 - window - day,
     w.plots.enabled ? due(cadence(w), 2) : Infinity,
@@ -892,7 +898,8 @@ function* simulate(
     }
     const e =
       (state &&
-        (sagaAgenda(b, w, state, where) ||
+        ((w.era && historicAgenda(w, state)) ||
+          sagaAgenda(b, w, state, where) ||
           plotAgenda(b, w, state) ||
           (w.society.houses.length
             ? collectiveAgenda(b, w, state)
@@ -907,6 +914,7 @@ function* simulate(
           : w.tick + 1;
       continue;
     }
+    if (w.era && state && e.affair && !e.plot && !e.saga) register(w, e, state);
     const modes =
       e.affair && state
         ? collectiveModes(w, state, e)
@@ -948,7 +956,7 @@ function* simulate(
       return;
     }
     commit(b, w, e, state);
-    if (state && e.affair) applyAffair(state, e);
+    if (state && e.affair) applyAffair(state, e, !!w.era);
     if (untilEvent || (e.major && w.pauseMajor)) return;
     if (
       w.tick < end &&

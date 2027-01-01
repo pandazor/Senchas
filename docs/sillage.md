@@ -2,9 +2,9 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.18.0 bêta 1
+## Versions bureau et Web portable 0.19.0 bêta 1
 
-Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Le format interne reste 14. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les nouvelles simulations historiques utilisent le format 15. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
 
 ### Observer mille ans à Dûr
 
@@ -16,11 +16,26 @@ Le mode B demande votre avis lors des décisions majeures. A vous laisse arbitre
 
 Dans **Mémoire**, comparez les personnages vivants et les générations passées. Retrouvez une succession ou une alliance par date, personne, organisation ou intrigue. Les vues d’auteur incluent les secrets. Le [guide d’essai](essai-beta.md) détaille les manipulations et le [bilan](distribution.md#essais-sur-mille-ans) compare les trois histoires.
 
+### Observatoire historique
+
+**Vie du monde → Observatoire** rassemble les outils de l’auteur. Les secrets y sont visibles. Sur une ancienne simulation, **Créer une variante historique** préserve le parcours classique dans le même livre. La variante commence à la date courante ou reprend au premier jour si la simulation est terminée. Avant la conversion, conservez un export pour Sillage 0.18. Sur cette machine, le passage du format 14 au format 15 conserve également une copie du livre précédent dans la bibliothèque du navigateur. Après rechargement, le menu du projet propose **Exporter l’original · format 14**.
+
+1. **35.1 · Fondation.** Dans Réglages, définissez la décision, son auteur, son partenaire et l’orientation. Une décision doit être adoptée pour agir. Ses effets directs s’appliquent au groupe. Son influence dure cinq ans, 65 ans ou persiste comme tradition culturelle susceptible d’être révisée. Le dispensaire forme des soignants, les quais s’unissent ou le port se ferme aux cargaisons de Silas.
+2. **35.2 · Ressources.** Ajoutez des échanges entre deux groupes. Renseignez la production par an, le besoin et la réserve initiale de chaque filière sur une échelle de 0 à 100. Les accords, les contrôles et les régimes de pénurie modifient les livraisons. La réserve absorbe les manques avant que la stabilité en souffre. **Pouvoirs et échanges** donne la projection du prochain bilan.
+3. **35.3 · Mémoires.** Comparez les témoignages des deux camps. Le souvenir d’une injustice peut alimenter une revendication ou perdre de sa force. Une génération peut le contester ou le raviver. Les agents d’une organisation retrouvent ses récits publics récents à la date de la rencontre. Les objectifs secrets restent réservés à l’auteur.
+4. **35.4 · Relève.** Consultez les successions, l’ambition et l’honneur des dirigeants, la force des traditions et les réformes proposées. Un régime peut changer après une succession ou pendant une campagne.
+5. **36.1 · Crises.** Le climat est indépendant du mode d’arbitrage. Choisissez Paisible, Équilibré, Instable, Brutal ou Personnalisé. Dans ce dernier, ajustez la pression, la diplomatie, la gravité et l’oubli. Un déséquilibre de puissance, des griefs, des pénuries ou une revendication d’indépendance peuvent déclencher une crise. Une alliance ou un protecteur peut faire échouer la mobilisation. Le mode B soumet notamment les ultimatums et les traités à l’auteur.
+6. **36.2 · Conflits.** Les guerres peuvent être civiles, militaires, économiques, familiales, clandestines ou religieuses. Le type et l’autorisation des armes se règlent par organisation. Les deux camps doivent pouvoir prendre les armes pour engager une guerre militaire. Le moteur privilégie une crise ou campagne par bilan annuel et règle simultanément les échanges. Il ne simule pas chaque bataille individuelle.
+7. **36.3 · Conséquences.** Suivez les campagnes, les personnes déplacées, la chute d’un gouvernement, les réparations, les monuments ou un protectorat. Les trêves et la fatigue collective ralentissent les nouvelles offensives. La reconstruction peut commencer au bilan suivant. L’Observatoire indique le motif affiché, le motif caché éventuel et le protecteur.
+8. **36.4 · Du fait au tome.** Les barres indiquent les crises et guerres par siècle. Cliquez pour examiner un pic de tension. **Causes** permet de remonter ou de suivre une branche. Choisissez le dernier fait à raconter pour inclure ses antécédents. **Créer la saga et son tome** ajoute une ébauche au manuscrit avec une scène par fait public, des chapitres par tranche de 25 ans et les références au journal. La rédaction et la relecture restent à faire. **Comparer** relit à la demande les simulations historiques enregistrées sur l’appareil.
+
+Les réglages de période se figent au démarrage. Pour essayer une autre politique, créez un nouveau livre par le sélecteur de Dûr. Pour rejouer avec d’autres paramètres, ouvrez **Réglages → Repartir de l’origine dans une variante**.
+
 ### Version Web
 
 Sous Windows ou Linux, extraire le ZIP puis ouvrir `Sillage/Sillage.html` dans un navigateur moderne. Le [guide fourni](../atelier/LISEZ-MOI.txt) récapitule la reprise et les essais.
 
-Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 14 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
+Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 15 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
 
 Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 14. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
 
@@ -513,7 +528,7 @@ Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 17
 
 ## Développement
 
-Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/public/Sillage-0.18.0-beta.1-Web-portable.zip`.
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/public/Sillage-0.19.0-beta.1-Web-portable.zip`.
 
 Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
 

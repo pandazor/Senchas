@@ -617,8 +617,9 @@ const projectBase = z.strictObject({
       z.literal(12),
       z.literal(13),
       z.literal(14),
+      z.literal(15),
     ])
-    .transform(() => 14 as const),
+    .transform((n) => (n === 15 ? (15 as const) : (14 as const))),
   title: str,
   cards: z.array(cardSchema),
   links: z.array(relation),
@@ -812,6 +813,19 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
   if (new Set(b.worlds.map((w) => w.path)).size !== b.worlds.length)
     fail("Simulation en double");
   for (const w of b.worlds) {
+    if (
+      (w.era || w.log.some((e) => e.history) || w.pending?.history) &&
+      b.format !== 15
+    )
+      fail("Historique sans format 15");
+    if (w.era) {
+      ids(w.era.supplies);
+      if (
+        w.era.since > w.tick ||
+        w.era.supplies.some((g) => g.seller === g.buyer)
+      )
+        fail("Chronologie ou dépendance historique invalide");
+    }
     if (!paths.has(w.path) || w.path === "main")
       fail("Parcours de simulation inconnu");
     if (!slots(w) || w.tick > slots(w) || !calendars.some((c) => c === w.clock))

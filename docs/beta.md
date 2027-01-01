@@ -1,16 +1,18 @@
-# Sillage 0.18.0 bêta 1 · Mille ans à Dûr
+# Sillage 0.19.0 bêta 1 · Les trois millénaires de Dûr
 
 Bienvenue dans la première bêta de Sillage destinée aux testeurs. Vous pouvez écrire un roman, explorer les relations d’un univers, essayer les voix de personnages et faire évoluer leurs familles pendant mille ans. L’atelier fonctionne hors ligne avec cinq exemples et six parcours de démarrage.
 
-## Quel fichier télécharger ?
+## Fichiers prévus pour la distribution
+
+Cette version est en cours de test local. Les noms ci-dessous servent à identifier les paquets une fois préparés.
 
 | Usage | Fichier |
 |---|---|
-| Installer sous Windows x64 | Sillage-0.18.0-beta.1-Windows-x64.exe |
-| Essayer sous Windows x64 sans installateur | Sillage-0.18.0-beta.1-Windows-portable.zip |
-| Essayer sous Linux x64 | Sillage-0.18.0-beta.1-Linux-x64.AppImage |
-| Installer sous Debian ou une distribution compatible | Sillage-0.18.0-beta.1-Linux-x64.deb |
-| Utiliser le navigateur | Sillage-0.18.0-beta.1-Web-portable.zip |
+| Installer sous Windows x64 | Sillage-0.19.0-beta.1-Windows-x64.exe |
+| Essayer sous Windows x64 sans installateur | Sillage-0.19.0-beta.1-Windows-portable.zip |
+| Essayer sous Linux x64 | Sillage-0.19.0-beta.1-Linux-x64.AppImage |
+| Installer sous Debian ou une distribution compatible | Sillage-0.19.0-beta.1-Linux-x64.deb |
+| Utiliser le navigateur | Sillage-0.19.0-beta.1-Web-portable.zip |
 
 Pour vérifier un fichier, comparez son SHA-256 à la ligne correspondante de SHA256SUMS. Les sources de cette édition accompagnent les téléchargements dans Sources.zip. Le guide de test propose quatre parcours de 5 à 45 minutes.
 
@@ -20,7 +22,7 @@ Ouvrez **Premiers pas → Simuler un monde**. Dans **Vie du monde**, choisissez 
 
 ## Avant de changer de version
 
-Conservez l’ancienne installation et exportez votre travail en .sillage et en JSON. Le format interne reste le 14. Après ouverture, vérifiez le dernier texte et les images, attendez **Enregistré**, puis fermez et relancez. Pour passer entre le Web et le bureau, importez le fichier dans **Mes livres**.
+Conservez l’ancienne installation et exportez votre travail en .sillage et en JSON. Sillage ouvre les formats 1 à 15. Les anciennes simulations conservent leurs règles. Une nouvelle simulation historique ou une variante historique fait passer le livre au format 15. Gardez une copie pour le relire avec Sillage 0.18. Après ouverture, vérifiez le dernier texte et les images, attendez **Enregistré**, puis fermez et relancez. Pour passer entre le Web et le bureau, importez le fichier dans **Mes livres**.
 
 ## Limites de cette bêta
 

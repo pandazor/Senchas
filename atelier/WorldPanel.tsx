@@ -1,8 +1,10 @@
+import { Observatory } from "./Observatory";
 import { Archives } from "./Archives";
 import type { Launch } from "./Journey";
+import { durTitles } from "./horizonModel";
 import { milestones } from "./centuries";
 import { Sagas, SagaDecision, Director } from "./Sagas";
-import { ScrollText } from "lucide-react";
+import { ScrollText, Scale } from "lucide-react";
 import { Plots } from "./Plots";
 import { Creation, PlotDecision } from "./PlotSettings";
 import { Drama } from "lucide-react";
@@ -170,6 +172,9 @@ export function WorldPanel({
             ))}
           </select>
         </label>
+        <small className="demoHint">
+          {durTitles[policy]} · B · climat équilibré
+        </small>
         <button
           className="block"
           disabled={!journey.policy}
@@ -588,6 +593,7 @@ function Run({
                   ["Intrigues", Drama],
                   ["Sagas", ScrollText],
                   ["Mémoire", BookOpen],
+                  ["Observatoire", Scale],
                 ] as const
               ).map(([k, Icon]) => (
                 <button
@@ -599,7 +605,8 @@ function Run({
                     k !== "Histoire" &&
                     k !== "Intrigues" &&
                     k !== "Sagas" &&
-                    k !== "Mémoire"
+                    k !== "Mémoire" &&
+                    k !== "Observatoire"
                   }
                   onClick={() => go(String(k))}
                 >
@@ -609,7 +616,13 @@ function Run({
               ))}
             </div>
             {notice && <p role="status">{notice}</p>}
-            {tab === "Mémoire" ? (
+            {tab === "Observatoire" ? (
+              <Observatory
+                desk={desk}
+                locked={busy || !!pending}
+                select={select}
+              />
+            ) : tab === "Mémoire" ? (
               <Archives desk={desk} />
             ) : tab === "Sagas" ? (
               <Sagas
@@ -693,6 +706,12 @@ function Run({
                   w.saga.director === "C"
                     ? "Revenir au mode B partout"
                     : "Passer en C pour les trois réglages"}
+                </button>
+              )}
+              {w.era && (
+                <button onClick={() => go("Observatoire")}>
+                  <Scale />
+                  Climat {w.era.climate.toLowerCase()} · Observatoire
                 </button>
               )}
               {w.plots.enabled && (
@@ -1020,7 +1039,7 @@ function Journal({
             {w.log.length
               ? "Élargis les filtres pour retrouver les autres événements."
               : w.source === "dur" && slots(w) === 365000
-                ? "La huitième caisse manque toujours. Observez ce que la première décision du dispensaire change au fil des générations. B suspend le temps pour les arbitrages. Pour une traversée autonome, passez les trois réglages en C. Mémoire donne accès à toutes les archives."
+                ? "La huitième caisse manque toujours. Observez ce que la première décision du dispensaire change au fil des générations. B suspend le temps pour les arbitrages. Pour une traversée autonome, passez les trois réglages en C. Ouvrez l’Observatoire pour suivre les conflits et comparer les départs."
                 : w.source === "dur" && slots(w) === 109500
                   ? "Sept caisses reçues, huit expédiées. Parmi les sept pièces, un testament circule déjà. Ouvre Sagas pour suivre les transmissions. Pour parcourir les trois siècles sans arrêt, règle la liberté, la création et la direction sur C."
                   : w.society.generations &&

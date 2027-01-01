@@ -12,8 +12,8 @@ def public_source(root: Path, dest: Path, prefix: str) -> Path:
         "src-tauri/tauri.conf.json", "src-tauri/sillage.xml", "src-tauri/sillage.svg",
         "tools/release.py", "tools/public_source.py",
         "docs/essai-beta.md", "docs/beta.md",
-        "atelier/portable.test.ts", "atelier/beta.test.ts", "atelier/centuries.test.ts",
-        "atelier/portable.browser.mjs", "atelier/beta.browser.mjs", "atelier/build.mjs",
+        "atelier/horizons.test.ts", "atelier/portable.test.ts", "atelier/beta.test.ts", "atelier/centuries.test.ts",
+        "atelier/history.browser.mjs", "atelier/portable.browser.mjs", "atelier/beta.browser.mjs", "atelier/build.mjs",
         "atelier/tsconfig.json", "atelier/durImpressions.json", "atelier/durLong.json",
         "atelier/LISEZ-MOI.txt", "atelier/package.py",
     ]

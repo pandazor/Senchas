@@ -1,6 +1,6 @@
 {
   "name": "senchas",
-  "version": "0.18.0-beta.1",
+  "version": "0.19.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "test:portable": "node atelier/portable.browser.mjs",
     "test:beta": "node atelier/beta.browser.mjs",
     "test:millennium": "vitest run checks/millennium.test.ts --reporter=verbose --silent=false",
+    "test:climates": "vitest run checks/climates.test.ts --reporter=verbose --silent=false",
     "test:stress": "vitest run checks/stress.test.ts --reporter=verbose --silent=false",
     "tauri": "tauri",
     "desktop": "tauri build",

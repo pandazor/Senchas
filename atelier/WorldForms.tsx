@@ -1,3 +1,4 @@
+import { enableHistory } from "./horizonModel";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { type Book, type Edit, id, newCard, who } from "./model";
@@ -57,6 +58,7 @@ export function NewRun({
     edit((b) => {
       if (needs) b.cards.push(newCard(first.trim()));
       const next = createWorld(b, title, start, end, path);
+      enableHistory(b, next);
       next.pace = pace;
       next.plots.enabled = plots;
       next.saga.enabled = plots;

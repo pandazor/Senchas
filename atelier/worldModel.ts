@@ -1,3 +1,4 @@
+import { era, historicalStep } from "./horizonModel";
 import { sagaSettings, crossing, move, legacy } from "./sagaModel";
 import { settings, plotStep } from "./plotModel";
 import { societySchema, affair } from "./societyModel";
@@ -148,6 +149,7 @@ const news = z.object({
 const line = z.object({ speaker: key, text });
 export type Speech = z.infer<typeof line>;
 export const event = z.object({
+  history: historicalStep.optional(),
   saga: crossing.optional(),
   moves: z.array(move).optional(),
   legacies: z.array(legacy).optional(),
@@ -201,6 +203,7 @@ export const event = z.object({
 });
 export type Incident = z.infer<typeof event>;
 export const worldSchema = z.object({
+  era: era.optional(),
   saga: sagaSettings.prefault({}),
   plots: settings.prefault({}),
   society: societySchema.prefault({}),

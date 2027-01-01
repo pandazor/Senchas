@@ -1,5 +1,12 @@
 # Versions de Sillage
 
+## 0.19.0 bêta 1 · Les trois millénaires de Dûr
+
+- L’Observatoire retrace les effets des décisions fondatrices, des pénuries, des successions et des versions divergentes de la mémoire collective.
+- Les crises peuvent déboucher sur des médiations, des guerres, des traités et la reconstruction. B et le climat équilibré sont sélectionnés au départ. A et C restent disponibles.
+- Les trois départs permettent de comparer des histoires indépendantes et de créer une ébauche de tome à partir des événements publics.
+- Les anciennes simulations gardent leur moteur. Les livres avec une simulation historique utilisent le format 15. [Mode d’emploi et reprise](docs/sillage.md#observatoire-historique).
+
 ## 0.18.0 bêta 1 · Mille ans à Dûr
 
 - La simulation avance en arrière-plan avec une estimation de durée et des commandes pour examiner, sauvegarder ou interrompre le calcul.

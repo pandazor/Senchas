@@ -1,4 +1,4 @@
-# Tester Sillage 0.18.0 bêta 1
+# Tester Sillage 0.19.0 bêta 1
 
 Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq téléchargements sont indépendants. Choisissez-en un seul. Cette bêta vise les ordinateurs x64. Gardez une copie séparée de vos textes.
 
@@ -28,6 +28,14 @@ Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq t
 Ouvrez **Intelligence artificielle** dans la bibliothèque. Si vous avez déjà LM Studio, chargez un modèle de dialogue et lancez son serveur local. Entrez son adresse de base, par exemple `http://127.0.0.1:1234/v1` sur le même PC. Testez et sélectionnez le modèle. Sur le réseau local, utilisez l’adresse du serveur, vérifiez les autorisations du navigateur et conservez la prévisualisation des envois. Restez sur les exemples de démonstration. La simulation longue fonctionne sans contacter de modèle.
 
 Dans **Exemples**, ouvrez **Dûr · édition imparfaite**. Suivez un écart de continuité, corrigez le passage dans une copie et relisez l’épreuve. Sans modèle, utilisez les retours du lecteur déjà inclus.
+
+## Comparer les trois départs
+
+1. Avant de lancer le calcul, ouvrez **Observatoire → Réglages** et gardez le climat équilibré. Gardez aussi la même graine et le mode C pour comparer les effets des décisions sans intervention.
+2. En fin de simulation, ouvrez **Panorama → Revoir le premier conflit**. Sélectionnez une campagne pour retrouver la décision, les crises ou les successions qui y ont contribué.
+3. Dans **Causes**, donnez un titre à la saga. **Créer la saga et son tome** ajoute des scènes publiques au manuscrit. Relisez-les avant toute publication.
+4. Si vous avez reçu les trois projets calculés, décompressez leur ZIP puis importez les trois fichiers .sillage un à un dans **Mes livres**. Dans **Vie du monde → Observatoire → Comparer**, lancez **Comparer avec la bibliothèque**. Choisissez le profil Expert dans **Espaces** si vous ne voyez pas Vie du monde.
+5. Pour changer le climat sans perdre une histoire, ouvrez **Réglages** et repartez de l’origine dans une variante. Un second millénaire dans le même livre peut dépasser la limite de 192 Mio. Un nouveau départ indépendant évite de cumuler les archives.
 
 ## Un retour utile
 

@@ -250,7 +250,7 @@ export function Bookshelf({
             <div className="shelfIntro">
               <div>
                 <small className="eyebrow">
-                  Sillage · {desktop ? "Bureau" : "Web portable"} · 0.18 bêta
+                  Sillage · {desktop ? "Bureau" : "Web portable"} · 0.19 bêta
                 </small>
                 <h2>
                   {first

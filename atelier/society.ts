@@ -280,18 +280,72 @@ function connect(s: State, l: Pact) {
   );
   s.links.push(l);
 }
-export function applyAffair(s: State, e: Incident) {
+export function applyAffair(s: State, e: Incident, historical = false) {
   const a = e.affair;
   if (!a || !valid(e)) return;
   const h = s.houses.find((h) => h.id === a.house),
     other = s.houses.find((h) => h.id === a.other);
   if (!h) return;
   adjust(h, a.changes);
+  const x = e.history;
+  if (x) {
+    if (x.system) h.system = x.system;
+    for (const row of x.ledger ?? []) {
+      const g = s.houses.find((o) => o.id === row.who);
+      if (!g?.enabled) continue;
+      adjust(g, { Richesse: row.wealth, Stabilité: row.stability });
+      g.population = norm(g.population + row.population, 1e12);
+    }
+    if (x.tribute && other) {
+      const occupying = x.tribute === h.id ? h : other;
+      const subject = occupying === h ? other : h;
+      connect(s, {
+        from: occupying.id,
+        to: subject.id,
+        kind: "Protectorat",
+        tick: e.tick,
+        witnesses: a.witnesses,
+        hidden: false,
+      });
+      subject.system = occupying.system;
+    }
+    if (x.influence)
+      h.character.Agressivité = norm(trait(h, "Agressivité") + x.influence, 5);
+    if (x.stage === "Fondation" || x.recovered) {
+      const value =
+        x.doctrine === "Solidarité"
+          ? "Solidarité"
+          : x.doctrine === "Union"
+            ? "Cohésion"
+            : "Discrétion";
+      h.character[value] = norm(trait(h, value) + 1, 5);
+      adjust(
+        h,
+        x.doctrine === "Fermeture"
+          ? { Richesse: -6, Influence: 4 }
+          : x.doctrine === "Union"
+            ? { Stabilité: 8, Influence: 6 }
+            : { Réputation: 9 },
+      );
+    }
+    if (x.displaced && other)
+      other.population = norm(other.population + x.displaced, 1e12);
+  }
   if (other) adjust(other, a.impact);
   if (a.trait && h.character[a.trait] !== undefined)
     h.character[a.trait] = norm(trait(h, a.trait) + a.drift, 5);
   h.population = norm(h.population + a.population, 1e12);
-  if ((isTreaty(e.act) || e.plot?.agreement) && other) {
+  const wartimePact =
+    historical &&
+    other &&
+    ["Alliance", "Fédération"].includes(e.plot?.agreement || e.act) &&
+    s.links.some(
+      (p) =>
+        p.kind === "Guerre" &&
+        [p.from, p.to].includes(h.id) &&
+        [p.from, p.to].includes(other.id),
+    );
+  if (!wartimePact && (isTreaty(e.act) || e.plot?.agreement) && other) {
     connect(s, {
       from: h.id,
       to: other.id,
@@ -411,7 +465,9 @@ export function snapshot(w: World, t = w.tick): State {
   for (const l of lives) remember(families, l);
   offspring.set(s, families);
   census.set(s, new Map(lives.map((l) => [l.who, l])));
-  for (const e of w.log) if (e.tick < through && e.affair) applyAffair(s, e);
+  for (const e of w.log)
+    if (e.tick < through && e.affair)
+      applyAffair(s, e, !!w.era && e.tick >= w.era.since);
   for (const h of s.houses)
     h.records = h.records.filter((r) => r.since <= through);
   return s;
@@ -488,6 +544,37 @@ export function archiveContext(
       if (pov && pov === r.keeper)
         entries.push({ text: r.personal, allowed: false });
     }
+  // Only the account transmitted by the speaker’s own group can feed a conversation.
+  // Limit context to recent distinct memories and keep the author’s motives out.
+  if (w.era) {
+    const groups = s.houses.filter(
+      (h) =>
+        h.enabled && (h.id === pov || roster(s, h).some((m) => m.who === pov)),
+    );
+    const sent = new Set<string>();
+    for (let i = w.log.length - 1; i >= 0 && sent.size < 5; i--) {
+      const e = w.log[i],
+        x = e.history;
+      if (!x || !x.versionA || !valid(e) || e.private || e.tick >= s.tick)
+        continue;
+      const group = groups.find((g) => x.pair.includes(g.id));
+      if (!group) continue;
+      const account = x.pair[0] === group.id ? x.versionA : x.versionB;
+      if (!account || sent.has(x.motive)) continue;
+      sent.add(x.motive);
+      entries.push({
+        text:
+          group.name +
+          " · an " +
+          (x.year + 1) +
+          " · " +
+          x.motive +
+          " — " +
+          account,
+        allowed: true,
+      });
+    }
+  }
   return entries.filter((m) => m.text.trim());
 }
 export function archiveTexts(w: World, tick: number, pov: string) {

@@ -16,7 +16,7 @@ await page.route(/^https?:/, (route) => {
   requests.push(route.request().url());
   return route.fulfill({
     headers: { "Access-Control-Allow-Origin": "*" },
-    json: [{ tag_name: "v0.19.0-beta.1", html_url: "https://example.net" }],
+    json: [{ tag_name: "v0.20.0-beta.1", html_url: "https://example.net" }],
   });
 });
 const button = (name) => page.getByRole("button", { name, exact: true });
@@ -50,11 +50,30 @@ try {
   await click("Exporter le diagnostic");
   const diag = await readFile(await (await download).path(), "utf8");
   expect(diag).not.toContain("Simuler un monde");
-  expect(diag).toContain("0.18.0");
+  expect(diag).toContain("0.19.0");
   expect(requests).toEqual([]);
   await click("Vérifier maintenant");
-  await expect(button("Télécharger v0.19.0-beta.1")).toBeVisible();
+  await expect(button("Télécharger v0.20.0-beta.1")).toBeVisible();
   expect(requests).toHaveLength(1);
+  await click("Fermer");
+  await click("Essayer Les héritiers de Dûr");
+  await saved();
+  const readJSON = async (name) => {
+    const promise = page.waitForEvent("download");
+    await click(name);
+    return JSON.parse(await readFile(await (await promise).path(), "utf8"));
+  };
+  const classic = await readJSON("Exporter le projet JSON");
+  expect(classic.format).toBe(14);
+  await click("Observatoire");
+  await click("Créer une variante historique");
+  await saved();
+  const converted = await readJSON("Exporter le projet JSON");
+  expect(converted.format).toBe(15);
+  expect(converted.worlds[0]).toEqual(classic.worlds[0]);
+  expect(converted.worlds.at(-1).era.climate).toBe("Équilibré");
+  await page.locator("button.project").click();
+  expect(await readJSON("Exporter l’original · format 14")).toEqual(classic);
   await click("Fermer");
   await click("Simuler 1 000 ans à Dûr");
   await saved();
@@ -62,6 +81,10 @@ try {
     "aria-pressed",
     "true",
   );
+  await click("Observatoire");
+  await click("Équilibré");
+  await expect(page.getByLabel("Climat historique")).toHaveValue("Équilibré");
+  await shot("reglages");
   await click("Passer en C pour les trois réglages");
   await until();
   await expect(page.locator(".voyage")).toContainText("en vie");
@@ -103,6 +126,20 @@ try {
     timeout: 45000,
   });
   await shot("millenaire");
+  await click("Observatoire");
+  const observatory = page.locator(".observatory");
+  await expect(observatory).toContainText("1 000");
+  await expect(observatory.locator(".ohBars button")).toHaveCount(10);
+  await observatory.locator(".ohStats").scrollIntoViewIfNeeded();
+  await shot("panorama");
+  await observatory
+    .getByRole("button", { name: "Conflits", exact: true })
+    .click();
+  await expect(observatory.locator(".ohBattle")).not.toHaveCount(0);
+  await shot("conflits");
+  await observatory.locator(".ohJump").first().click();
+  await expect(observatory.locator(".ohFocus")).toBeVisible();
+  await shot("causes");
   expect(requests).toHaveLength(1);
   expect(errors).toEqual([]);
   console.log(

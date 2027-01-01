@@ -785,6 +785,7 @@ function initiative(w: World, s: State, h: House) {
     if (roll < 35 && other?.family)
       return build("Unir les deux maisons", "Mariage politique", true);
   }
+  if (war && other && w.era) return build("Soutenir la population", "Mission");
   if (war && other) return build("Négocier un cessez-le-feu", "Paix", true);
   if (
     (h.stock.Stabilité ?? 80) < 30 ||
@@ -817,7 +818,7 @@ function initiative(w: World, s: State, h: House) {
       roll < 25
     )
       return build("Rattacher la maison affaiblie", "Absorption", true);
-    if (!allied && trait(h, "Agressivité") >= 4 && roll < 20)
+    if (!w.era && !allied && trait(h, "Agressivité") >= 4 && roll < 20)
       return build("Revendiquer le contrôle de la région", "Guerre", true);
     if (trait(h, "Discrétion") >= 4 && roll < 45)
       return build("Placer un informateur", "Espionnage", true);

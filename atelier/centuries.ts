@@ -1,3 +1,4 @@
+import { enableHistory, durTitles } from "./horizonModel";
 import type { World, Incident } from "./worldModel";
 import { memoirsDemo } from "./memoirs";
 import { valid } from "./society";
@@ -8,10 +9,12 @@ export const milestones = [
   "Unir les quais",
   "Fermer le port",
 ] as const;
-export function millennial(policy = 0, b = memoirsDemo()) {
+export function millennial(policy = 0, b = memoirsDemo(), historical = true) {
   const w = b.worlds[0],
     org = w.society.houses;
-  b.title = "Dûr · Mille ans · " + milestones[policy];
+  b.title = historical
+    ? "Dûr · " + durTitles[policy]
+    : "Dûr · Mille ans · " + milestones[policy];
   b.tracks.find((t) => t.id === w.path)!.name = b.title;
   w.end = w.start + 365000 - 1;
   w.mode = w.plots.creation = w.saga.director = "B";
@@ -33,6 +36,7 @@ export function millennial(policy = 0, b = memoirsDemo()) {
     g.due = w.start + 300;
     org[0].plans[0] = g;
   }
+  if (historical) enableHistory(b, w, policy);
   return b;
 }
 export function chronicle(w: World) {
