@@ -10,6 +10,7 @@ import {
   recordReport,
   reportsFor,
   planJobs,
+  workload,
   acceptEdit,
   finishJob,
   workRequest,
@@ -244,4 +245,25 @@ test("un parcours relu depuis le JSON n’embarque pas les préparations du pré
   expect(
     JSON.stringify(workRequest(b, m.studio.jobs[0], "local")),
   ).not.toContain("PLAN_REJETÉ");
+});
+
+test("le décompte avant envoi est sans effet et correspond à la file préparée", () => {
+  const m = novelDemo().manuscript,
+    [first, second] = sequence(m);
+  m.mode = "C";
+  m.studio.pipeline = true;
+  m.studio.collect = true;
+  second.status = "Validée";
+  const copy = structuredClone(m);
+  const total = workload(m, first, "roman");
+  expect(m).toEqual(copy);
+  expect(total.scenes).toBe(sequence(m).length - 1);
+  planJobs(m, first, "roman");
+  expect(total.requests).toBe(m.studio.jobs.length);
+  expect(workload(m, first, "roman")).toEqual({ scenes: 0, requests: 0 });
+  m.studio.jobs = [];
+  m.mode = "B";
+  expect(workload(m, first, "roman").requests).toBe(0);
+  expect(workload(m, second, "scène").requests).toBe(0);
+  expect(workload(m, first, "passage")).toEqual({ scenes: 1, requests: 8 });
 });

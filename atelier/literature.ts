@@ -21,11 +21,13 @@ export const scopes = [
   "roman",
 ] as const;
 export type Scope = (typeof scopes)[number];
-export function planJobs(
+// Le devis et la préparation parcourent exactement les mêmes étapes.
+// Seule la préparation crée des identifiants et écrit dans la file.
+function visitJobs(
   m: Manuscript,
   p: Page,
   scope: Scope,
-  range?: [number, number],
+  queue: (q: Page, voice: Voice, extract?: boolean) => void,
 ) {
   if (
     m.studio.jobs.length ||
@@ -46,21 +48,7 @@ export function planJobs(
     ? voices.slice(0, -1)
     : ["Narrateur"];
   const groups = new Set<string>();
-  const batch = crypto.randomUUID();
   const last = new Map(selected.map((q) => [q.parent || q.id, q]));
-  const queue = (q: Page, voice: Voice, extract = false) => {
-    const [start, end] =
-      scope === "passage" && range ? range : [0, q.text.length];
-    m.studio.jobs.push({
-      page: q.id,
-      voice,
-      extract,
-      batch,
-      stamp: stamp(q),
-      start,
-      end,
-    });
-  };
   for (const q of selected) {
     const group = q.parent || q.id;
     if (
@@ -76,6 +64,38 @@ export function planJobs(
       if (m.studio.collect) queue(q, "Gardien du Lore", true);
     }
   }
+}
+
+export function workload(m: Manuscript, p: Page, scope: Scope) {
+  let scenes = 0,
+    requests = 0;
+  visitJobs(m, p, scope, (_, voice) => {
+    if (voice === "Narrateur") scenes++;
+    requests++;
+  });
+  return { scenes, requests };
+}
+export function planJobs(
+  m: Manuscript,
+  p: Page,
+  scope: Scope,
+  range?: [number, number],
+) {
+  const batch = crypto.randomUUID();
+  const queue = (q: Page, voice: Voice, extract = false) => {
+    const [start, end] =
+      scope === "passage" && range ? range : [0, q.text.length];
+    m.studio.jobs.push({
+      page: q.id,
+      voice,
+      extract,
+      batch,
+      stamp: stamp(q),
+      start,
+      end,
+    });
+  };
+  visitJobs(m, p, scope, queue);
 }
 export function editedText(e: Revision) {
   return e.original.slice(0, e.start) + e.proposed + e.original.slice(e.end);

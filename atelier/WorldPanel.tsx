@@ -160,14 +160,19 @@ export function WorldPanel({
         {!w ? (
           <div className="content">
             <section className="wIntro storyStack">
-              <Orbit size={42} />
-              <span className="eyebrow">Vie du monde</span>
+              <span className="eyebrow">
+                <Orbit /> Vie du monde
+              </span>
               <h1>Entre deux rencontres</h1>
               <p>
-                Donne un objectif à tes personnages, puis avance le récit. Leurs
-                décisions, leurs conversations et leurs silences dépendent de ce
-                qu’ils savent et des lieux où ils se croisent.
+                Choisissez les objectifs de vos personnages, puis avancez le
+                temps. En mode B, la simulation s’arrête pour vous laisser
+                trancher les décisions majeures.
               </p>
+              <button className="primary" onClick={create}>
+                <Plus />
+                Créer une simulation
+              </button>
               {extend && (
                 <>
                   <button
@@ -182,22 +187,55 @@ export function WorldPanel({
                   </small>
                 </>
               )}
-              <div className="row wrap">
-                <button className={extend ? "" : "primary"} onClick={create}>
-                  Créer une simulation
-                </button>
-                <button disabled={!demo} onClick={demo}>
-                  Ouvrir une copie de Dûr
-                </button>
-                <button disabled={!heirs} onClick={heirs}>
-                  Simuler 30 ans à Dûr
-                </button>
-                <button disabled={!shadows} onClick={shadows}>
-                  Simuler 100 ans à Dûr
-                </button>
-                <button disabled={!memoirs} onClick={memoirs}>
-                  Simuler 300 ans à Dûr
-                </button>
+              <div className="worldDemos">
+                <h2>Découvrir Dûr</h2>
+                <small>
+                  Chaque exemple ouvre une copie indépendante. Vous décidez
+                  quand le temps avance.
+                </small>
+                <div>
+                  {(
+                    [
+                      [
+                        demo,
+                        "Ouvrir une copie de Dûr",
+                        "Les jours incertains",
+                        "Suivez les conversations et les rumeurs autour du reçu.",
+                      ],
+                      [
+                        heirs,
+                        "Simuler 30 ans à Dûr",
+                        "Les héritiers de Dûr",
+                        "Arbitrez les décisions des familles et préparez les successions.",
+                      ],
+                      [
+                        shadows,
+                        "Simuler 100 ans à Dûr",
+                        "Les ombres de Dûr",
+                        "Observez les intrigues qui naissent et se transmettent.",
+                      ],
+                      [
+                        memoirs,
+                        "Simuler 300 ans à Dûr",
+                        "Les mémoires de Dûr",
+                        "Suivez les croisements de plusieurs intrigues en une saga.",
+                      ],
+                    ] as const
+                  ).map(([action, label, title, description]) => (
+                    <button
+                      key={title}
+                      aria-label={label}
+                      disabled={!action}
+                      onClick={action}
+                    >
+                      <strong>{title}</strong>
+                      <small>{description}</small>
+                      <span>
+                        {label} <ChevronRight />
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </section>
           </div>

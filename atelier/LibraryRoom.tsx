@@ -1,3 +1,10 @@
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpenText,
+  CheckCircle2,
+  Clock3,
+} from "lucide-react";
 import { useState } from "react";
 import { Modal, Text, Combo } from "./ui";
 import { ancestors, sequence, words } from "./manuscript";
@@ -78,6 +85,13 @@ export function LibraryRoom({
   const at = (k: string) => seq.findIndex((q) => q.id === k);
   const reports = reportsFor(lens);
   const report = reports.find((r) => r.page === end.id);
+  const position = ends.indexOf(end);
+  const known = chapters.flatMap(([id, label]) => {
+    const item = reports.find((r) => r.page === id);
+    return item ? [{ id, label, stale: item.stale }] : [];
+  });
+  const firstInChapter =
+    (end.parent && ul.find((q) => q.parent === end.parent)) || end;
   const [chosen, setEntry] = useState("");
   const alerts = s.entries.filter((e) => warnings(m, e, seq).length > 0);
   const entries = s.entries
@@ -149,7 +163,7 @@ export function LibraryRoom({
   };
   return (
     <Modal title={reader ? "Lecteur virtuel" : "Bible du roman"} close={close}>
-      <div className="lit nvPile">
+      <div className={"lit nvPile" + (read ? " readingRoom" : "")}>
         {!reader && (
           <div
             className="row wrap"
@@ -182,106 +196,191 @@ export function LibraryRoom({
         )}
         {read || tab === "Relever les faits" ? (
           <>
-            <p>
-              {read
-                ? "Le lecteur découvre le roman dans l’ordre des pages. Il reçoit uniquement des extraits de prose et ses impressions antérieures encore valides. Une modification en amont périme sa lecture."
-                : "Le modèle relève des pistes dans la prose du chapitre. Chaque proposition reste privée jusqu’à votre décision. La simulation et le Lore sont inchangés."}
-            </p>
-            <fieldset disabled={busy} className="nvPile">
-              <Combo
-                label={
-                  read
-                    ? "Lire jusqu’à la fin du chapitre"
-                    : "Chapitre à examiner"
-                }
-                value={end.id}
-                set={pick}
-                options={chapters}
-              />
-              {read && s.edits.length > 0 && (
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={working}
-                    onChange={() => proof(!working)}
-                  />{" "}
-                  Inclure les variantes en attente sans alerte
-                </label>
-              )}
-              <small>
-                Fin sur « {end.title} » · {words(end.text)} mots dans la
-                dernière scène · fenêtre de 12 000 caractères
-              </small>
-              <div className="row wrap">
-                <ModelButton />
-                {cfg.model && (
-                  <button
-                    className="primary"
-                    onClick={() =>
-                      void request(payload, (t) => write(t, cfg.model))
-                    }
-                  >
-                    {read
-                      ? "Interroger le lecteur"
-                      : "Extraire les propositions"}
-                  </button>
-                )}
-                {read && !report && (
-                  <button
-                    onClick={() =>
-                      write(offlineReport(lens, end), "Repères hors ligne")
-                    }
-                  >
-                    Relever les passages hors ligne
-                  </button>
-                )}
-              </div>
-              {cfg.model && <Preview payload={payload} />}
-            </fieldset>
-            {busy && <button onClick={cancel}>Interrompre la lecture</button>}
-            {issue && <p role="alert">{issue}</p>}
-            {read && (
-              <>
-                {report ? (
-                  <article className="nvLine nvPile">
-                    <strong>
-                      {report.stale
-                        ? "Lecture périmée · version différente"
-                        : "Impressions de lecture"}{" "}
-                      · {report.model}
-                    </strong>
-                    <div className="litReport">
-                      {report.text
-                        .split("\n")
-                        .map((line, i) =>
-                          /^\*\*.+\*\*$/.test(line) ? (
-                            <h3 key={i}>{line.slice(2, -2)}</h3>
-                          ) : (
-                            line && <p key={i}>{line}</p>
-                          ),
-                        )}
-                    </div>
-                  </article>
-                ) : (
-                  <p>
-                    Aucune lecture pour ce chapitre. Les repères hors ligne
-                    citent le texte. Connectez un modèle pour formuler des
-                    théories.
-                  </p>
-                )}
-                <h3>Carnet de lecture</h3>
-                {chapters.map(([id, label]) => {
-                  const r = reports.find((x) => x.page === id);
-                  return (
-                    r && (
-                      <button key={id} disabled={busy} onClick={() => pick(id)}>
-                        {label} · {r.stale ? "À relire" : "Lu"}
-                      </button>
-                    )
-                  );
-                })}
-              </>
+            {!read && (
+              <p>
+                Le modèle relève des pistes dans la prose du chapitre. Chaque
+                proposition reste privée jusqu’à votre décision. La simulation
+                et le Lore sont inchangés.
+              </p>
             )}
+            {read && (
+              <div className="readingNav">
+                <div className="row wrap">
+                  <h3 className="fill">Carnet de lecture</h3>
+                  <small>
+                    {known.length} / {chapters.length}
+                  </small>
+                </div>
+                <p>
+                  Le lecteur découvre les pages dans l’ordre du roman, sans
+                  accès à vos secrets d’auteur.
+                </p>
+                <div className="readingList">
+                  {known.map(({ id, label, stale }) => (
+                    <button
+                      key={id}
+                      disabled={busy}
+                      aria-pressed={end.id === id}
+                      onClick={() => pick(id)}
+                    >
+                      <span>{label}</span>
+                      <small className={stale ? "nvWarning" : ""}>
+                        {stale ? (
+                          <>
+                            <Clock3 />À relire
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle2 />
+                            Lu
+                          </>
+                        )}
+                      </small>
+                    </button>
+                  ))}
+                  {!known.length && (
+                    <small>Vos premières lectures apparaîtront ici.</small>
+                  )}
+                </div>
+              </div>
+            )}
+            <div className="nvPile readingMain">
+              <fieldset disabled={busy} className="nvPile">
+                <Combo
+                  label={
+                    read
+                      ? "Lire jusqu’à la fin du chapitre"
+                      : "Chapitre à examiner"
+                  }
+                  value={end.id}
+                  set={pick}
+                  options={chapters}
+                />
+                {read && (
+                  <div className="row wrap readingMove">
+                    <button
+                      aria-label="Chapitre précédent"
+                      title="Chapitre précédent"
+                      disabled={position <= 0}
+                      onClick={() => pick(ends[position - 1].id)}
+                    >
+                      <ArrowLeft />
+                    </button>
+                    <small>
+                      {position + 1} / {ends.length}
+                    </small>
+                    <button
+                      aria-label="Chapitre suivant"
+                      title="Chapitre suivant"
+                      disabled={position === ends.length - 1}
+                      onClick={() => pick(ends[position + 1].id)}
+                    >
+                      <ArrowRight />
+                    </button>
+                    <button
+                      className="subtle"
+                      aria-label="Ouvrir le chapitre dans le manuscrit"
+                      onClick={() => jump(firstInChapter.id)}
+                    >
+                      <BookOpenText /> Ouvrir dans le manuscrit
+                    </button>
+                  </div>
+                )}
+                {read && s.edits.length > 0 && (
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={working}
+                      onChange={() => proof(!working)}
+                    />{" "}
+                    Inclure les variantes en attente sans alerte
+                  </label>
+                )}
+                {read ? (
+                  <details className="readingSource">
+                    <summary>Extraits lus et confidentialité</summary>
+                    <p>
+                      La lecture s’arrête à « {end.title} ». L’envoi comprend la
+                      fin du texte à lire (12 000 caractères au plus), un
+                      extrait du début si nécessaire et jusqu’à trois
+                      impressions précédentes encore valides. Si vous modifiez
+                      les pages précédentes, vérifiez les avis à relire.
+                    </p>
+                  </details>
+                ) : (
+                  <small>
+                    Fin sur « {end.title} » · {words(end.text)} mots dans la
+                    dernière scène
+                  </small>
+                )}
+                <div className="row wrap">
+                  <ModelButton />
+                  {cfg.model && (
+                    <button
+                      className="primary"
+                      onClick={() =>
+                        void request(payload, (t) => write(t, cfg.model))
+                      }
+                    >
+                      {read
+                        ? "Interroger le lecteur"
+                        : "Extraire les propositions"}
+                    </button>
+                  )}
+                  {read && !report && (
+                    <button
+                      onClick={() =>
+                        write(offlineReport(lens, end), "Repères hors ligne")
+                      }
+                    >
+                      Relever les passages hors ligne
+                    </button>
+                  )}
+                </div>
+                {cfg.model && <Preview payload={payload} />}
+              </fieldset>
+              {busy && <button onClick={cancel}>Interrompre la lecture</button>}
+              {issue && <p role="alert">{issue}</p>}
+              {read && (
+                <>
+                  {report ? (
+                    <article className="nvLine nvPile">
+                      <div className="reportTitle">
+                        <strong className={report.stale ? "nvWarning" : ""}>
+                          {report.stale
+                            ? "Lecture périmée · version différente"
+                            : "Impressions de lecture"}
+                        </strong>
+                        <small>{report.model}</small>
+                      </div>
+                      {report.stale && (
+                        <p>
+                          Cette impression concerne une autre version du texte.
+                          Relancez une lecture pour la mettre à jour.
+                        </p>
+                      )}
+                      <div className="litReport">
+                        {report.text
+                          .split("\n")
+                          .map((line, i) =>
+                            /^\*\*.+\*\*$/.test(line) ? (
+                              <h3 key={i}>{line.slice(2, -2)}</h3>
+                            ) : (
+                              line && <p key={i}>{line}</p>
+                            ),
+                          )}
+                      </div>
+                    </article>
+                  ) : (
+                    <p>
+                      Aucune lecture pour ce chapitre. Les repères hors ligne
+                      citent le texte. Connectez un modèle pour formuler des
+                      théories.
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
           </>
         ) : tab === "Mémoire" ? (
           <>

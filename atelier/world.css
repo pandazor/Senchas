@@ -1,9 +1,10 @@
 .wIntro {
-  max-width: 680px;
-  margin: 9vh auto;
+  max-width: 860px;
+  margin: 2vh auto;
+  border: 0;
   padding: 24px;
 }
-.wIntro > svg,
+.wIntro > .eyebrow svg,
 .wTag,
 .wStats b,
 .wChain {
@@ -200,5 +201,53 @@
   }
   .wLayout .wActions button {
     flex: 1 0 100%;
+  }
+}
+
+.wIntro > button {
+  align-self: flex-start;
+}
+.worldDemos {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  margin-top: 8px;
+}
+.worldDemos small {
+  display: block;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.worldDemos > div {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+}
+.worldDemos button {
+  align-items: start;
+  gap: 4px;
+  padding: 18px;
+  flex-direction: column;
+}
+.worldDemos button small {
+  flex: 1;
+  margin: 0;
+}
+.worldDemos button span {
+  display: flex;
+  align-items: center;
+  color: var(--teal);
+  gap: 8px;
+  margin-top: 8px;
+}
+.worldDemos button strong {
+  color: var(--gold);
+  font:
+    1.2rem Georgia,
+    serif;
+}
+@media (max-width: 600px) {
+  .wIntro {
+    padding: 14px;
   }
 }

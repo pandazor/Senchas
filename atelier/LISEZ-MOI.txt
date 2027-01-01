@@ -1,4 +1,4 @@
-SILLAGE 0.12   •   Atelier narratif hors ligne
+SILLAGE 0.12.1   •   Atelier narratif hors ligne
 
 Windows et Linux
 Extrayez le dossier complet, puis ouvrez Sillage.html dans un navigateur
@@ -7,12 +7,19 @@ une copie de travail des intrigues de Galaxtrein, avec les révélations du jeu.
 
 Avant de changer de version ou de navigateur
 Dans l’ancienne fenêtre, cliquez sur Exporter et conservez le fichier JSON.
-Fermez cette fenêtre. Ouvrez la version 0.12 dans le même navigateur et au
+Fermez cette fenêtre. Ouvrez la version 0.12.1 dans le même navigateur et au
 même emplacement. Si le projet manque, ouvrez le menu du projet en haut
-à gauche puis Importer une copie. Les fichiers 0.1 à 0.11 sont acceptés.
+à gauche puis Importer une copie. Le format 12 est inchangé. Les projets 0.1 à 0.12 sont acceptés.
 Après la première sauvegarde d’un ancien projet déjà présent dans ce
 navigateur, le menu du projet permet aussi d’exporter son original.
 Gardez votre JSON sur disque pour pouvoir revenir à l’ancienne version.
+
+Trouver une commande
+Le bouton Guide ou Ctrl+K (⌘K sur Mac) ouvre l’aide de l’espace actif.
+Cherchez une action, par exemple « réécriture » ou « rumeur ».
+Dans le manuscrit, A− et A+ ajustent le confort de lecture à l’écran.
+Le lecteur virtuel permet de rouvrir le chapitre dans le manuscrit.
+Étoffer indique le nombre de requêtes prévues avant toute préparation.
 
 Version longue · Sillage.html#roman-long-de-dur
 • Dans Manuscrit, Dûr · version longue ouvre une copie indépendante.
@@ -236,8 +243,8 @@ Les API doivent accepter Chat Completions et les requêtes du navigateur.
 Testez la liste des modèles puis choisissez un modèle de dialogue.
 Sur votre réseau privé, pour éviter de confirmer chaque envoi, cochez
 « Faire confiance pour cette séance » puis « Utiliser ce modèle ».
-Agents et Table ronde pourront transmettre le profil partagé, les extraits
-autorisés et les échanges au serveur sélectionné. En HTTP, tout circule en
+Sillage pourra transmettre au modèle choisi les extraits du manuscrit,
+le profil partagé et les échanges sans nouvel aperçu. En HTTP, tout circule en
 clair. Les API publiques exigent toujours la vérification avant l’envoi.
 « Retirer la confiance » interrompt la série et rétablit l’aperçu.
 L’autorisation prend fin si vous changez de serveur, de modèle, de clé ou

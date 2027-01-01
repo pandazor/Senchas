@@ -1,7 +1,9 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Essayer Sillage 0.12
+## Essayer Sillage 0.12.1
+
+[Guide d’utilisation illustré](https://github.com/pandazor/Senchas/blob/main/README.md) · [Connexion à LM Studio](https://github.com/pandazor/Senchas/blob/main/docs/connexion-ia.md)
 
 Senchas contient la version autonome de **Sillage**. L’atelier fonctionne dans un navigateur sur Linux et Windows. LM Studio est facultatif. Les exemples de Galaxtrein sont inclus et le jeu n’a pas besoin d’être installé.
 
@@ -22,12 +24,12 @@ npm run build
 
 Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
 
-Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/atelier/Sillage-0.12.zip`.
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/atelier/Sillage-0.12.1.zip`.
 
 ### Vérifier l’atelier
 
 - `npm run lint` analyse le code et `npm test` lance les tests unitaires.
-- Après compilation, `npm run test:browser` vérifie la bible, le lecteur, la réécriture et la reprise en mode C. Utiliser un Chromium local via la variable `CHROMIUM` ou installer le navigateur de test avec `npx playwright install chromium`.
+- Après compilation, `npm run test:browser` vérifie la bible, le lecteur, la réécriture, la reprise en mode C et la navigation de 320 à 1 920 pixels. Utiliser un Chromium local via la variable `CHROMIUM` ou installer le navigateur de test avec `npx playwright install chromium`.
 - Le [guide de l’atelier](docs/sillage.md) décrit les autres parcours, les réglages de LM Studio et la reprise des projets existants.
 
 Le [catalogue](examples/galaxtrein/intrigues.json) et le [dictionnaire de conditions](examples/galaxtrein/conditions.json) sont des copies d’exemple issues de Galaxtrein au commit `ef07180`. Aucune synchronisation avec le jeu n’est requise.

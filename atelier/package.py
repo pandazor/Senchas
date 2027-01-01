@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 here = Path(__file__).resolve().parent
 output = here.parent / "build" / "atelier"
-archive = output / "Sillage-0.12.zip"
+archive = output / "Sillage-0.12.1.zip"
 html = (output / "Sillage.html").read_bytes()
 notices = []
 for name in ("react", "react-dom", "scheduler", "lucide-react", "zod"):

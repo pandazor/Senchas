@@ -9,15 +9,10 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Feather,
-  BookOpenText,
+  Compass,
   Undo2,
   Redo2,
   FolderOpen,
-  Clapperboard,
-  Users,
-  Network,
-  BookOpen,
-  MessagesSquare,
   Download,
   ChevronDown,
   CheckCheck,
@@ -25,8 +20,6 @@ import {
   Upload,
   PanelLeft,
   LibraryBig,
-  Orbit,
-  Drama,
 } from "lucide-react";
 import { type Book, type Meeting, type Edit, blank, bookSchema } from "./model";
 import { sample } from "./example";
@@ -42,7 +35,8 @@ import {
 import { Scenes } from "./Scenes";
 import { Cards } from "./Cards";
 import { Lore } from "./Lore";
-import { Modal, Text } from "./ui";
+import { Guide, tabs } from "./Guide";
+import { matches, Modal, Text } from "./ui";
 import "./style.css";
 import "./conversation.css";
 import "./extension.css";
@@ -55,6 +49,7 @@ import { NovelSource } from "./novelSource";
 import { ManuscriptTab } from "./Manuscript";
 import { novelDemo } from "./durNovel";
 import "./novel.css";
+import "./workspace.css";
 const longDemo = window.location.hash === "#roman-long-de-dur";
 const openNovel = longDemo || window.location.hash === "#roman-de-dur";
 const openHeirs = window.location.hash === "#heritiers-de-dur";
@@ -67,17 +62,6 @@ const openDays =
   window.location.hash === "#jours-incertains";
 const openReceipt =
   openNovel || openDays || window.location.hash === "#recu-de-dur";
-const tabs = [
-  ["Scènes", Clapperboard],
-  ["Fiches", Users],
-  ["Carte", Network],
-  ["Lore", BookOpen],
-  ["Agents", MessagesSquare],
-  ["Table ronde", Drama],
-  ["Essai libre", Feather],
-  ["Vie du monde", Orbit],
-  ["Manuscrit", BookOpenText],
-] as const;
 function App({ initial, warning }: { initial: Document; warning: string }) {
   const [cfg, configure] = useState(initialConnection);
   const [doc, update] = useState(initial);
@@ -94,6 +78,27 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
   const [issue, warn] = useState("");
   const past = useRef<Book[]>([]),
     future = useRef<Book[]>([]);
+  const [guide, help] = useState(false);
+  const [projectFilter, filterProjects] = useState("");
+  const [page, selectPage] = useState("");
+  const [font, resize] = useState(18);
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        !(e.metaKey || e.ctrlKey) ||
+        e.altKey ||
+        e.shiftKey ||
+        e.key.toLowerCase() !== "k" ||
+        e.isComposing ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      e.preventDefault();
+      help(true);
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
   const [card, selectCard] = useState("");
   const [eleventh, retainEleventh] = useState<Book>();
   const [tenth, retainTenth] = useState<Book>();
@@ -191,6 +196,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     writing.current.key = "";
     selectCard("");
     selectScene("");
+    selectPage("");
     focus("");
     stage(undefined);
     retainEighth(undefined);
@@ -211,6 +217,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     update({ ...d, book: parsed.data });
   }
   function projectMenu() {
+    filterProjects("");
     warn("");
     rename("");
     popup(true);
@@ -284,6 +291,10 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
   }
   const active = book.scenes.find((s) => s.id === scene) || book.scenes[0];
   const data = { book, edit };
+  const others = show ? docs.filter((d) => d.key !== doc.key) : [];
+  const found = others.filter((d) =>
+    matches(d.book.title || "Sans titre", projectFilter),
+  );
   return (
     <>
       <header>
@@ -299,13 +310,14 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           title="Mes projets"
         >
           <FolderOpen />
-          <span>{book.title || "Sans titre"}</span>
+          <span title={book.title}>{book.title || "Sans titre"}</span>
           <ChevronDown />
         </button>
-        <nav>
-          {tabs.map(([t, Icon], i) => (
+        <nav aria-label="Espaces de travail">
+          {tabs.map(({ title: t, icon: Icon, task }, i) => (
             <button
               key={t}
+              title={task}
               aria-current={tab === i ? "page" : undefined}
               onClick={() => navigate(i)}
             >
@@ -315,15 +327,27 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           ))}
         </nav>
         <div className="actions">
+          <button
+            className="openGuide"
+            aria-label="Guide de l’atelier"
+            aria-keyshortcuts="Control+k Meta+k"
+            title="Guide de l’atelier (Ctrl ou ⌘ + K)"
+            onClick={() => help(true)}
+          >
+            <Compass />
+            <span>Guide</span>
+          </button>
           <span
             role="status"
-            title={loadError || "Dans ce navigateur"}
+            title={loadError || "Enregistrement local dans ce navigateur"}
             className="status"
           >
             {saved && !loadError ? (
               <>
                 <CheckCheck /> <span>Enregistré</span>
               </>
+            ) : loadError ? (
+              "!"
             ) : (
               "…"
             )}
@@ -358,9 +382,13 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
         </div>
       </header>
       {loadError && <div role="alert">{loadError}</div>}
-      <button className="mobileToggle" onClick={() => toggle(!panel)}>
+      <button
+        className="mobileToggle"
+        aria-expanded={panel}
+        onClick={() => toggle(!panel)}
+      >
         <PanelLeft />
-        {panel ? "Retour" : "Bibliothèque"}
+        {panel ? "Retour" : tab === 8 ? "Plan du manuscrit" : "Bibliothèque"}
       </button>
       <NovelSource.Provider
         value={(path) => {
@@ -379,6 +407,10 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           >
             {tab === 8 ? (
               <ManuscriptTab
+                id={page}
+                select={selectPage}
+                font={font}
+                resize={resize}
                 source={source}
                 book={book}
                 edit={edit}
@@ -497,6 +529,14 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           </main>
         </Server.Provider>
       </NovelSource.Provider>
+      {guide && (
+        <Guide
+          current={tab}
+          go={navigate}
+          projects={projectMenu}
+          close={() => help(false)}
+        />
+      )}
       {show && (
         <Modal title="Mes projets" close={() => popup(false)}>
           <Text
@@ -504,9 +544,10 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
             value={book.title}
             set={(v) => edit((b) => (b.title = v), "project")}
           />
-          <p>
-            Les projets sont enregistrés dans ce navigateur. Exportez une copie
-            JSON pour changer d’appareil ou de navigateur.
+          <p className="localHint">
+            Enregistrement dans ce navigateur. Avant de changer d’appareil ou de
+            dossier, utilisez <strong>Exporter</strong> pour conserver le projet
+            complet en JSON, notes privées comprises.
           </p>
           {eleventh && (
             <button
@@ -567,19 +608,9 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
               Exporter l’original · format {original.format}
             </button>
           )}
-          {docs
-            .filter((d) => d.key !== doc.key)
-            .map((d) => (
-              <button
-                key={d.key}
-                disabled={!saved && !loadError}
-                onClick={() => choose(d)}
-              >
-                <FolderOpen />
-                {d.book.title || "Sans titre"}
-              </button>
-            ))}
           <hr />
+          <h3>Créer ou importer</h3>
+
           <Text
             label="Nouveau projet"
             value={name}
@@ -626,6 +657,34 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
             </label>
           </div>
           {issue && <p role="alert">{issue}</p>}
+          {others.length > 0 && (
+            <>
+              <hr />
+              <h3>Rouvrir un projet · {others.length}</h3>
+              <input
+                type="search"
+                aria-label="Chercher un projet"
+                value={projectFilter}
+                onChange={(e) => filterProjects(e.target.value)}
+                placeholder="Rechercher par titre…"
+              />
+              <div className="otherProjects">
+                {found.map((d) => (
+                  <button
+                    key={d.key}
+                    disabled={!saved && !loadError}
+                    onClick={() => choose(d)}
+                  >
+                    <FolderOpen />
+                    {d.book.title || "Sans titre"}
+                  </button>
+                ))}
+                {!found.length && (
+                  <p role="status">Aucun projet à ce nom dans ce navigateur.</p>
+                )}
+              </div>
+            </>
+          )}
         </Modal>
       )}
     </>

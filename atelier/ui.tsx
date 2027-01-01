@@ -15,6 +15,7 @@ export function Modal({
   useEffect(() => {
     const d = ref.current!;
     d.showModal();
+    d.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
     return () => d.close();
   }, []);
   return (
@@ -27,9 +28,9 @@ export function Modal({
       }}
     >
       <div className="dialogBody">
-        <div className="row">
+        <div className="row dialogTitle">
           <h2 className="fill">{title}</h2>
-          <button aria-label="Fermer" onClick={close}>
+          <button aria-label="Fermer" title="Fermer (Échap)" onClick={close}>
             <X />
           </button>
         </div>
@@ -256,7 +257,14 @@ export function Library({
   );
 }
 export const matches = (a: string, q: string) =>
-  a.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
+  searchKey(a).includes(searchKey(q.trim()));
+function searchKey(s: string) {
+  return s
+    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replaceAll("’", "'");
+}
 export function Avatar({ c }: { c: Card }) {
   return c.image ? (
     <img className="avatar" alt="" src={picture(c.image)} />

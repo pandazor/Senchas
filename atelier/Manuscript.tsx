@@ -1,8 +1,10 @@
 import { LibraryRoom } from "./LibraryRoom";
 import { LongWorkshop } from "./LongWorkshop";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BookOpenText,
+  BookMarked,
+  Glasses,
   Plus,
   ChevronRight,
   ChevronDown,
@@ -41,7 +43,7 @@ import {
   snapshotText,
   words,
 } from "./manuscript";
-import { Combo, Modal, Text } from "./ui";
+import { Combo, Modal, Text, matches } from "./ui";
 import { dateLabel } from "./story";
 import {
   Workshop,
@@ -184,12 +186,23 @@ export function ManuscriptTab({
   saved,
   demo,
   source,
-}: { source: string; demo: (long?: boolean) => void; saved: boolean } & Props) {
+  id,
+  select,
+  font,
+  resize,
+}: {
+  id: string;
+  select: (id: string) => void;
+  font: number;
+  resize: (px: number) => void;
+  source: string;
+  demo: (long?: boolean) => void;
+  saved: boolean;
+} & Props) {
   const m = b.manuscript,
     seq = sequence(m),
     tree = outline(m);
-  const [id, select] = useState(""),
-    [query, filter] = useState(""),
+  const [query, filter] = useState(""),
     [time, chronology] = useState(false),
     [folded, fold] = useState<string[]>([]);
   const [modal, open] = useState(source ? "sources" : ""),
@@ -209,15 +222,16 @@ export function ManuscriptTab({
     select(k);
     filter("");
     editing.current = "";
-    requestAnimationFrame(() =>
-      document
-        .querySelector(".nvNode.current")
-        ?.scrollIntoView({ block: "nearest" }),
-    );
+
     const q = m.pages.find((x) => x.id === k);
     if (q)
       fold((f) => f.filter((id) => !ancestors(m, q).some((y) => y.id === id)));
   }
+  useEffect(() => {
+    document
+      .querySelector(".nvNode.current")
+      ?.scrollIntoView({ block: "nearest" });
+  }, [p?.id, time]);
   const close = () => open("");
   const desk = { b, p, patch, change, close };
   const locked = p?.status === "Validée";
@@ -267,94 +281,116 @@ export function ManuscriptTab({
         <div className="row">
           <h2 className="fill">Manuscrit</h2>
           <button
+            title="Ajouter un tome, un chapitre ou une scène"
             aria-label="Ajouter au manuscrit"
             onClick={() => open("plan")}
           >
             <Plus />
           </button>
         </div>
-        <div>
-          <small>
-            {done} / {seq.length} validées · {count.toLocaleString("fr")} mots
-          </small>
-          <progress max={seq.length || 1} value={done} />
-        </div>
-        <div className="nvSwitch">
-          {["Lecture", "Chronologie"].map((x, i) => (
-            <button
-              key={x}
-              className="keep"
-              aria-pressed={time === !!i}
-              onClick={() => chronology(!!i)}
-            >
-              {x}
-            </button>
-          ))}
-        </div>
-        <input
-          type="search"
-          aria-label="Chercher dans le manuscrit"
-          placeholder="Titre, texte, personnage…"
-          value={query}
-          onChange={(e) => filter(e.target.value)}
-        />
-        <div className="nvList stack">
-          {list.map((x) => {
-            const chain = ancestors(m, x);
-            if (
-              query
-                ? ![x.title, x.text, ...x.cast.map((c) => c.name)]
-                    .join(" ")
-                    .toLowerCase()
-                    .includes(query.toLowerCase())
-                : !time && chain.some((h) => folded.includes(h.id))
-            )
-              return null;
-            const closed = folded.includes(x.id);
-            return (
-              <div
-                key={x.id}
-                style={{ paddingLeft: time ? 0 : chain.length * 10 }}
-                className={"nvNode " + (p?.id === x.id ? "current" : "")}
-              >
-                {!leaf(x) && (
-                  <button
-                    aria-label={(closed ? "Déplier " : "Replier ") + x.title}
-                    className="keep"
-                    onClick={() =>
-                      fold(
-                        closed
-                          ? folded.filter((k) => k !== x.id)
-                          : [...folded, x.id],
-                      )
-                    }
-                  >
-                    {closed ? <ChevronRight /> : <ChevronDown />}
-                  </button>
-                )}
+        {seq.length > 0 && (
+          <div>
+            <small>
+              {done} / {seq.length} validées · {count.toLocaleString("fr")} mots
+            </small>
+            <progress
+              aria-label="Scènes validées"
+              max={seq.length}
+              value={done}
+            />
+          </div>
+        )}
+        {tree.length ? (
+          <>
+            <div className="nvSwitch">
+              {["Lecture", "Chronologie"].map((x, i) => (
                 <button
-                  title={x.title + " · " + x.status}
-                  onClick={() => go(x.id)}
-                  aria-current={x.id === p?.id ? "true" : undefined}
+                  key={x}
+                  className="keep"
+                  aria-pressed={time === !!i}
+                  onClick={() => chronology(!!i)}
                 >
-                  {time && <small>{dateLabel(b, x.at)} · </small>}
-                  {leaf(x) ? (
-                    <>
-                      <span
-                        className={"nvDot dot" + progress.indexOf(x.status)}
-                      />
-                      {x.title}
-                    </>
-                  ) : (
-                    <strong className={x.kind === "Tome" ? "nvGold" : ""}>
-                      {x.title}
-                    </strong>
-                  )}
+                  {x}
                 </button>
-              </div>
-            );
-          })}
-        </div>
+              ))}
+            </div>
+            <input
+              type="search"
+              aria-label="Chercher dans le manuscrit"
+              placeholder="Titre, texte, personnage…"
+              value={query}
+              onChange={(e) => filter(e.target.value)}
+            />
+            <div className="nvList stack">
+              <small className="nvNoPage">Aucun résultat dans le plan.</small>
+              {list.map((x) => {
+                const chain = ancestors(m, x);
+                if (
+                  query
+                    ? !matches(
+                        [x.title, x.text, ...x.cast.map((c) => c.name)].join(
+                          " ",
+                        ),
+                        query,
+                      )
+                    : !time && chain.some((h) => folded.includes(h.id))
+                )
+                  return null;
+                const closed = folded.includes(x.id);
+                return (
+                  <div
+                    key={x.id}
+                    style={{ paddingLeft: time ? 0 : chain.length * 10 }}
+                    className={"nvNode " + (p?.id === x.id ? "current" : "")}
+                  >
+                    {!leaf(x) && (
+                      <button
+                        aria-label={
+                          (closed ? "Déplier " : "Replier ") + x.title
+                        }
+                        className="keep"
+                        onClick={() =>
+                          fold(
+                            closed
+                              ? folded.filter((k) => k !== x.id)
+                              : [...folded, x.id],
+                          )
+                        }
+                      >
+                        {closed ? <ChevronRight /> : <ChevronDown />}
+                      </button>
+                    )}
+                    <button
+                      title={x.title + " · " + x.status}
+                      onClick={() => go(x.id)}
+                      aria-current={x.id === p?.id ? "true" : undefined}
+                    >
+                      {time && <small>{dateLabel(b, x.at)} · </small>}
+                      {leaf(x) ? (
+                        <>
+                          <span
+                            className={"nvDot dot" + progress.indexOf(x.status)}
+                          />
+                          {x.title}
+                        </>
+                      ) : (
+                        <strong className={x.kind === "Tome" ? "nvGold" : ""}>
+                          {x.title}
+                        </strong>
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <p className="nvEmptyPlan">
+            Votre plan apparaîtra ici. Le bouton + permet d’ajouter un tome, un
+            chapitre ou une scène.
+          </p>
+        )}
+        <span className="nvDemoLabel">Exemples · ouvrir une copie</span>
         <button className="nvDemo" disabled={!saved} onClick={() => demo()}>
           <Library />
           Dûr en trois tomes
@@ -369,57 +405,71 @@ export function ManuscriptTab({
           if (e.key === "Escape") concentrate(false);
         }}
       >
-        {!focus && (
+        {!focus && p && (
           <div className="nvBar row wrap">
             <div className="fill">
-              <div className="eyebrow">
-                {route.map((x) => x.title).join("  /  ") || "Atelier du roman"}
+              <div
+                className="eyebrow"
+                title={route.map((x) => x.title).join(" / ")}
+              >
+                {route[0]?.title || "Atelier du roman"}
               </div>
-              <h2>{p?.title || "Manuscrit"}</h2>
+              <h2 title={route.at(-1)?.title || p.title}>
+                {route.length > 1 ? route.at(-1)?.title : p.title}
+              </h2>
             </div>
-            <select
-              aria-label="Mode d’écriture"
-              value={m.mode}
-              onChange={(e) =>
-                change((d) => (d.mode = e.target.value as Manuscript["mode"]))
-              }
-            >
-              <option value="A">A · Manuel</option>
-              <option value="B">B · Coécriture</option>
-              <option value="C">C · Premier jet</option>
-            </select>
-            <button disabled={!seq.length} onClick={() => open("bible")}>
-              Bible du roman
-            </button>
-            <button disabled={!count} onClick={() => open("reader")}>
-              Lecteur virtuel
-            </button>
-            <button onClick={() => open("sources")}>
-              <Library />
-              Sources
-            </button>
-            <button disabled={!seq.length} onClick={() => open("report")}>
-              <ScrollText />
-              Bilan
-            </button>
-            <button
-              disabled={!count}
-              className="primary"
-              onClick={() => open("read")}
-            >
-              <BookOpenText />
-              Lire et exporter
-            </button>
+            <div className="nvTools row wrap">
+              <select
+                title={
+                  {
+                    A: "Rédaction manuelle",
+                    B: "Propositions à relire scène par scène",
+                    C: "Préparer un premier jet sur plusieurs scènes",
+                  }[m.mode]
+                }
+                aria-label="Mode d’écriture"
+                value={m.mode}
+                onChange={(e) =>
+                  change((d) => (d.mode = e.target.value as Manuscript["mode"]))
+                }
+              >
+                <option value="A">A · Manuel</option>
+                <option value="B">B · Coécriture</option>
+                <option value="C">C · Premier jet</option>
+              </select>
+              <button disabled={!seq.length} onClick={() => open("bible")}>
+                <BookMarked /> Bible du roman
+              </button>
+              <button disabled={!count} onClick={() => open("reader")}>
+                <Glasses /> Lecteur virtuel
+              </button>
+              <button onClick={() => open("sources")}>
+                <Library />
+                Sources
+              </button>
+              <button disabled={!seq.length} onClick={() => open("report")}>
+                <ScrollText />
+                Bilan
+              </button>
+              <button
+                disabled={!count}
+                className="primary"
+                onClick={() => open("read")}
+              >
+                <BookOpenText />
+                Lire et exporter
+              </button>
+            </div>
           </div>
         )}
         {!p ? (
           <div className="empty nvBlank">
             <Feather />
-            <h1>Du journal au roman</h1>
+            <span className="eyebrow">Atelier du roman</span>
+            <h1>Comment commencer votre manuscrit ?</h1>
             <p>
-              Construisez un plan à partir des événements publics de votre monde
-              ou ouvrez une page blanche. Les répétitions ne modifient jamais la
-              simulation.
+              Partez d’une page blanche ou construisez votre plan à partir des
+              événements publics de votre monde.
             </p>
             <div className="row wrap">
               <button
@@ -436,12 +486,6 @@ export function ManuscriptTab({
               >
                 Commencer un roman
               </button>
-              <button disabled={!seq.length} onClick={() => open("bible")}>
-                Bible du roman
-              </button>
-              <button disabled={!count} onClick={() => open("reader")}>
-                Lecteur virtuel
-              </button>
               <button onClick={() => open("sources")}>
                 Choisir une source
               </button>
@@ -449,12 +493,13 @@ export function ManuscriptTab({
             <button
               className="nvSample"
               disabled={!saved}
-              onClick={() => demo()}
+              onClick={() => demo(true)}
             >
               <BookOpenText />
               <span>
-                <strong>Les mémoires de Dûr</strong>
-                <small>Ouvrir une copie · 3 tomes · 36 chapitres</small>
+                <strong>Explorer le roman de Dûr</strong>
+                <small>Version longue · 3 tomes · 36 chapitres</small>
+                <small>Deux avis du lecteur virtuel à découvrir sans IA</small>
               </span>
               <ChevronRight />
             </button>
@@ -476,11 +521,13 @@ export function ManuscriptTab({
                   {structure}
                   {leaf(p) && (
                     <button
+                      aria-expanded={side}
                       onClick={() => toggle(!side)}
                       title="Afficher ou masquer les coulisses"
                       aria-label="Afficher ou masquer les coulisses"
                     >
                       <FileText />
+                      <span className="sideLabel">Coulisses</span>
                     </button>
                   )}
                 </div>
@@ -505,6 +552,7 @@ export function ManuscriptTab({
                   <div className="row wrap nvToolbar">
                     <button
                       disabled={locked}
+                      title="Gras"
                       aria-label="Gras"
                       onClick={() => mark("**", "**")}
                     >
@@ -512,6 +560,7 @@ export function ManuscriptTab({
                     </button>
                     <button
                       disabled={locked}
+                      title="Italique"
                       aria-label="Italique"
                       onClick={() => mark("*", "*")}
                     >
@@ -531,6 +580,28 @@ export function ManuscriptTab({
                     >
                       ⁂
                     </button>
+                    <div
+                      className="nvFont row"
+                      role="group"
+                      aria-label="Taille d’affichage"
+                    >
+                      <button
+                        aria-label="Réduire le texte"
+                        title="Réduire le texte à l’écran"
+                        disabled={font <= 14}
+                        onClick={() => resize(font - 2)}
+                      >
+                        A−
+                      </button>
+                      <button
+                        aria-label="Agrandir le texte"
+                        title="Agrandir le texte à l’écran"
+                        disabled={font >= 30}
+                        onClick={() => resize(font + 2)}
+                      >
+                        A+
+                      </button>
+                    </div>
                     <span className="fill" />
                     <select
                       aria-label="Avancement"
@@ -564,6 +635,7 @@ export function ManuscriptTab({
                   <textarea
                     key={p.id}
                     className="nvProse"
+                    style={{ fontSize: font }}
                     aria-label="Texte de la scène"
                     ref={ref}
                     readOnly={locked}
@@ -603,6 +675,7 @@ export function ManuscriptTab({
                         {m.mode !== "A" && (
                           <button
                             className="primary"
+                            title="Préparer une proposition à relire"
                             onClick={() => open("co")}
                           >
                             <Sparkles />

@@ -250,9 +250,9 @@
   font-size: 0.81rem;
 }
 
-.dialogBody:has(.connectActions) {
+.dialogBody:has(> .connectActions) {
   gap: 12px;
-  padding-block: 20px 0;
+  padding-block: 0;
 }
 .connectActions {
   position: sticky;
@@ -265,16 +265,68 @@
 .connectActions button {
   flex-grow: 1;
 }
-@media (min-width: 650px) {
-  .dialogBody:has(.connectActions) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+dialog:has(> .dialogBody > .connectionSetup) {
+  width: min(940px, 96vw);
+  scroll-padding-bottom: 100px;
+}
+.connectionSetup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+.connectionSetup section,
+.connectionRights {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  gap: 12px;
+}
+.connectionSetup h3,
+.connectionRights h3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.04rem;
+}
+.connectionSetup h3 span,
+.connectionRights h3 span {
+  display: inline-grid;
+  place-items: center;
+  color: var(--gold);
+  background: #392f2a;
+  border: 1px solid #69503a;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 0.91rem;
+  flex-shrink: 0;
+}
+.connectionSetup button {
+  padding: 8px 11px;
+}
+.connectionSetup p {
+  font-size: 0.92rem;
+}
+.connectionSetup .testOk {
+  color: var(--teal);
+}
+.connectionRights .lanConsent {
+  margin-top: 10px;
+}
+.connectionRights small {
+  display: block;
+}
+@media (max-width: 560px) {
+  .connectionSetup section,
+  .connectionRights {
+    padding: 12px;
   }
-  .dialogBody:has(.connectActions) > * {
-    grid-column: 1 / -1;
+  .connectActions button {
+    padding: 8px;
   }
-  .dialogBody:has(.connectActions) > label:has(select),
-  .dialogBody:has(.connectActions) > label:has(select) + label {
-    grid-column: auto;
+  .connectActions {
+    gap: 5px;
   }
 }

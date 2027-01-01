@@ -189,9 +189,6 @@
   }
 }
 @media (max-width: 1380px) {
-  nav button {
-    padding-inline: 7px;
-  }
   .transport button {
     padding: 8px 10px;
   }
@@ -258,28 +255,6 @@
   }
 }
 @media (max-width: 420px) {
-  nav button {
-    font-size: 0.68rem;
-    gap: 2px;
-  }
-  nav {
-    gap: 0;
-    align-items: stretch;
-  }
-  nav button:last-child {
-    flex-grow: 1.4;
-  }
-}
-@media (max-width: 420px) {
-  nav button {
-    white-space: nowrap;
-    overflow-wrap: normal;
-    flex: auto;
-    font-size: 0.66rem;
-  }
-  nav button:last-child {
-    flex: auto;
-  }
   .situation {
     font-size: 0.87rem;
     padding: 8px 11px;

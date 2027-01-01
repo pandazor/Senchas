@@ -9,6 +9,7 @@ import { caption } from "./LibraryRoom";
 import { directions, dials, type Revision } from "./literaryModel";
 import {
   planJobs,
+  workload,
   taskIssue,
   workRequest,
   finishJob,
@@ -223,6 +224,7 @@ export function LongWorkshop({ b, p, change, close, saved, range }: Args) {
     const timer = setTimeout(produce, 450);
     return () => clearTimeout(timer);
   });
+  const estimate = workload(m, p, scope);
   const available = scopes.filter(
     (t) =>
       (t !== "passage" || hasRange) &&
@@ -236,11 +238,24 @@ export function LongWorkshop({ b, p, change, close, saved, range }: Args) {
             {m.mode === "C" ? "C · Romancier autonome" : "B · Coécriture"}
           </span>
           <small className="fill">
-            Les variantes restent hors du texte publié jusqu’à votre accord.
+            {m.mode === "C"
+              ? "Traitez plusieurs scènes, puis relisez chaque variante."
+              : "Avancez étape par étape et décidez du texte à garder."}
           </small>
           {!blocked && <ModelButton />}
         </div>
         <fieldset className="nvPile" disabled={blocked || !!job}>
+          {!job && (
+            <Combo
+              label="Étendue"
+              options={pairs(available)}
+              value={scope}
+              set={(v) => cover(v as Scope)}
+            />
+          )}
+          {!job && scope === "passage" && (
+            <p className="litProse">{p.text.slice(...range)}</p>
+          )}
           <div className="litPair">
             <Combo
               label="Travail demandé"
@@ -286,17 +301,6 @@ export function LongWorkshop({ b, p, change, close, saved, range }: Args) {
               }
             />
           </details>
-          {!job && (
-            <Combo
-              label="Étendue"
-              options={pairs(available)}
-              value={scope}
-              set={(v) => cover(v as Scope)}
-            />
-          )}
-          {!job && scope === "passage" && (
-            <p className="litProse">{p.text.slice(...range)}</p>
-          )}
           <label>
             <input
               type="checkbox"
@@ -356,25 +360,31 @@ export function LongWorkshop({ b, p, change, close, saved, range }: Args) {
           </fieldset>
         )}
         {!job ? (
-          <div className="row wrap">
+          <div className="litEstimate">
+            <div className="nvPile" aria-live="polite">
+              <strong>
+                {estimate.scenes} {estimate.scenes > 1 ? "scènes" : "scène"} ·{" "}
+                {estimate.requests}{" "}
+                {estimate.requests > 1 ? "requêtes prévues" : "requête prévue"}
+              </strong>
+              <small>
+                {estimate.requests
+                  ? "La préparation ne lance aucun envoi. Chaque variante attend votre accord."
+                  : "Vérifiez l’étendue, les scènes validées et les variantes en attente."}
+              </small>
+            </div>
             <button
               className="primary"
+              disabled={!estimate.requests}
               onClick={() => {
                 warn("");
                 change((d) => {
                   planJobs(d, p, scope, range);
-                  if (!d.studio.jobs.length)
-                    warn(
-                      "Aucune scène disponible. Vérifiez la portée, les validations et les brouillons en attente.",
-                    );
                 });
               }}
             >
               Préparer la réécriture
             </button>
-            <small>
-              Les scènes validées et les variantes en cours sont préservées.
-            </small>
           </div>
         ) : (
           <section className="nvPile nvLine">

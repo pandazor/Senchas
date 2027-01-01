@@ -182,15 +182,6 @@ hr {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
   gap: 15px;
 }
-header {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  background: var(--blue);
-  border-bottom: 1px solid var(--rule);
-  padding: 0 22px;
-  min-height: 72px;
-}
 .brand,
 .project,
 .actions,
@@ -240,21 +231,6 @@ nav,
 }
 .project svg:last-child {
   width: 14px;
-}
-nav {
-  flex: 1;
-  justify-content: center;
-  gap: 4px;
-}
-nav button {
-  padding: 10px 14px;
-  gap: 8px;
-  font-size: 0.97rem;
-}
-nav button[aria-current] {
-  background: #e5ba7717;
-  color: var(--gold);
-  border-color: #e4bb752e;
 }
 .actions {
   gap: 4px;
@@ -877,34 +853,17 @@ dialog::backdrop {
   display: none;
 }
 @media (max-width: 1250px) {
-  header {
-    gap: 5px;
-    padding: 0 12px;
-  }
   .status span,
   .export span {
     display: none;
-  }
-  nav button {
-    padding-inline: 9px;
   }
   .brand {
     padding-right: 10px;
   }
 }
 @media (max-width: 1060px) {
-  header {
-    flex-wrap: wrap;
-    min-height: auto;
-    padding: 9px 14px 6px;
-    gap: 6px;
-  }
   .actions {
     margin-left: auto;
-  }
-  nav {
-    order: 5;
-    flex-basis: 100%;
   }
   .tabs {
     gap: 16px;
@@ -977,22 +936,12 @@ dialog::backdrop {
     padding: 6px;
     margin: 0;
   }
-  nav button {
-    flex-direction: column;
-    gap: 3px;
-    font-size: 0.79rem;
-    flex: 1;
-    padding: 5px 0;
-  }
   .brand strong {
     font-size: 1.35rem;
   }
   .brand span {
     height: 27px;
     width: 27px;
-  }
-  .project {
-    max-width: 30vw;
   }
   .actions {
     gap: 0;
@@ -1009,16 +958,8 @@ dialog::backdrop {
 @media (max-width: 550px) {
   .brand strong,
   .tabs svg,
-  .project svg:first-child,
-  .status {
+  .project svg:first-child {
     display: none;
-  }
-  header {
-    padding: 7px;
-    gap: 3px;
-  }
-  .project {
-    max-width: 39vw;
   }
   .brand {
     padding-right: 6px;
@@ -1150,8 +1091,5 @@ dialog::backdrop {
 @media (max-width: 550px) {
   .status {
     display: flex;
-  }
-  .project {
-    max-width: 35vw;
   }
 }

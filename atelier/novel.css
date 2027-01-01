@@ -1,19 +1,24 @@
 .nvRoot {
   background: #101521;
+  padding: 0;
+  gap: 0;
+  border: 0;
 }
 .nvBar {
-  padding: 18px 24px;
   background: var(--blue);
   border-bottom: 1px solid var(--rule);
+  padding: 12px clamp(14px, 1.8vw, 28px);
+  gap: 9px;
 }
 .nvBar > div.fill {
   min-width: min(100%, 210px);
 }
 .nvBar h2 {
-  margin-top: 5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-top: 2px;
+  font-size: 1.33rem;
 }
 .nvBar select,
 .nvToolbar select {
@@ -21,8 +26,8 @@
   max-width: 100%;
 }
 .nvTree {
-  gap: 12px;
   padding: 20px 11px 12px;
+  gap: 10px;
 }
 .nvTree progress {
   display: block;
@@ -62,10 +67,10 @@
   justify-content: start;
   padding: 5px;
   min-height: 32px;
-  font-size: 0.85rem;
   color: var(--dim);
   line-height: 1.42;
   text-align: left;
+  font-size: 0.9rem;
 }
 .nvNode button:last-child {
   display: block;
@@ -136,20 +141,21 @@
   max-width: 940px;
   width: 100%;
   margin-inline: auto;
-  padding: 20px clamp(15px, 2.2vw, 45px);
   overflow: auto;
-  gap: 12px;
+  padding: 14px clamp(14px, 1.75vw, 32px);
+  gap: 10px;
+  border: 0;
 }
 .nvCenter > * {
   flex-shrink: 0;
 }
-.nvTitle input {
-  font-size: 1.03rem;
+.nvCenter .nvTitle input {
+  font-size: 1.07rem;
   background: transparent;
   border-color: transparent;
   padding-inline: 5px;
 }
-.nvTitle input:hover {
+.nvCenter .nvTitle input:hover {
   border-color: var(--rule);
 }
 .nvTitle button,
@@ -173,7 +179,7 @@
 }
 .nvCenter .nvProse {
   font:
-    1.17rem/1.82 Georgia,
+    1.17rem/1.73 Georgia,
     serif;
   width: 100%;
   color: #eae7e0;
@@ -181,17 +187,19 @@
   resize: none;
   flex: 1 0 230px;
   min-height: 230px;
-  padding: clamp(20px, 3vw, 60px);
   box-shadow: 0 4px 16px #0001;
   letter-spacing: 0.007em;
   tab-size: 2;
+  padding: clamp(18px, 2.1vw, 36px);
+  max-height: none;
+  field-sizing: fixed;
 }
 .nvCenter:has(.nvLine) .nvProse {
   flex-basis: 310px;
 }
 .nvProse:focus-visible {
-  outline: 1px solid #987b50;
   outline-offset: 0;
+  outline: 1px solid #d5ae6f;
 }
 .nvActions {
   padding-block: 5px;
@@ -199,9 +207,10 @@
 .nvSide {
   background: var(--blue);
   border-left: 1px solid var(--rule);
-  padding: 24px 16px;
+  padding: 16px 16px 24px;
   overflow: auto;
   font-size: 0.91rem;
+  border-top: 0;
 }
 .nvSide details {
   border: 1px solid var(--rule);
@@ -266,8 +275,8 @@ fieldset.nvPile,
   color: var(--dim);
 }
 .nvSample {
-  padding: 18px 24px;
-  gap: 17px;
+  padding: 18px 22px;
+  gap: 14px;
   margin-top: 12px;
   background: linear-gradient(110deg, #222f39, #1c2330);
   color: var(--gold);
@@ -316,38 +325,56 @@ dialog:has(.nvReader, .nvCompare) {
 .nvPrint {
   display: none;
 }
-@media (min-width: 1611px) and (max-width: 1840px) {
-  header {
-    flex-wrap: wrap;
-    min-height: auto;
-    padding: 9px 14px 6px;
-    gap: 6px;
-  }
-  header .actions {
-    margin-left: auto;
-  }
-  nav {
-    order: 5;
-    flex-basis: 100%;
-  }
+.nvBar .eyebrow {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-@media (max-width: 1180px) {
-  nav button {
-    padding-inline: 6px;
-    gap: 4px;
-    font-size: 0.85rem;
-  }
-  .nvBar {
-    padding: 10px 15px;
-  }
-  .nvBar button {
-    padding-inline: 8px;
-  }
+.nvBar .nvTools {
+  gap: 6px;
+}
+.nvTools button,
+.nvTools select {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  min-height: 36px;
+}
+.nvFont {
+  gap: 0;
+}
+.nvFont button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.nvFont button:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.nvToolbar button {
+  padding-inline: 7px;
+  min-width: 30px;
+}
+.nvDemoLabel,
+.nvEmptyPlan {
+  font-size: 0.85rem;
+  color: var(--dim);
+  margin-inline: 6px;
+}
+.nvDemoLabel {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.nvEmptyPlan {
+  flex: 1;
+}
+.nvBlank {
+  overflow: auto;
+  justify-content: safe center;
+  padding-block: 28px;
+}
+.nvBlank .row {
+  justify-content: center;
 }
 @media (max-width: 1020px) {
-  nav button svg {
-    display: none;
-  }
   .nvBody {
     display: block;
     overflow: auto;
@@ -362,51 +389,77 @@ dialog:has(.nvReader, .nvCompare) {
     flex-basis: 70dvh;
   }
 }
-@media (max-width: 780px) {
-  .nvBar button,
-  .nvBar select {
-    font-size: 0.8rem;
-    min-height: 30px;
-    padding: 5px 8px;
+@media (max-width: 1340px) {
+  .nvTools button svg {
+    display: none;
   }
+  .nvTools button,
+  .nvTools select {
+    padding: 7px 9px;
+  }
+}
+@media (min-width: 781px) and (max-width: 1160px) {
+  .nvBar .nvTools {
+    flex-basis: 100%;
+  }
+  .nvTools button,
+  .nvTools select {
+    padding: 7px;
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 780px) {
   .nvBar > div.fill {
     min-width: 100%;
-  }
-  .nvBar h2 {
-    font-size: 1.12rem;
   }
   .nvTree {
     flex: 1;
   }
-  .nvRoot .nvBar {
-    gap: 5px;
-  }
-  .nvBar .eyebrow {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
   .nvCompare {
     grid-template-columns: 1fr;
   }
-}
-@media (max-width: 740px) {
-  nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
+  .nvTools button,
+  .nvTools select {
+    padding: 6px 8px;
+    min-height: 32px;
+    font-size: 0.82rem;
   }
-  nav button,
-  nav button:last-child {
-    margin: 0;
-    line-height: 1.1;
+  .nvBar .nvTools {
+    gap: 5px;
+  }
+  .nvRoot .nvBar {
+    padding: 10px 12px;
+  }
+  .nvBar h2 {
+    font-size: 1.12rem;
+  }
+  .nvTitle .sideLabel {
+    display: none;
+  }
+  .nvCenter {
+    padding: 10px;
+  }
+  .nvCenter .nvProse {
+    min-height: 270px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nvToolbar {
+    gap: 4px;
+  }
+  .nvToolbar button {
     padding: 4px;
-    font-size: 0.76rem;
-    min-height: 25px;
-    grid-column: auto;
-    white-space: normal;
+    min-width: 28px;
+  }
+  .nvToolbar select {
+    padding: 5px 2px;
   }
 }
+.nvNoPage:not(:only-child) {
+  display: none;
+}
+
 @media print {
   body:has(.nvPrint) #app {
     display: none !important;
@@ -434,8 +487,6 @@ dialog:has(.nvReader, .nvCompare) {
   .nvPrint h1 {
     break-after: auto;
   }
-}
-@media print {
   .nvPrint > h1:first-child {
     margin: 0;
     padding-top: 35%;
