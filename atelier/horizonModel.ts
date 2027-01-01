@@ -1,3 +1,4 @@
+import { permissions, defaultPermissions } from "./scarModel";
 import { z } from "zod";
 import type { World } from "./worldModel";
 import type { Book } from "./model";
@@ -64,7 +65,8 @@ const custom = z.object({
   armed: z.boolean(),
 });
 export const era = z.object({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
+  scars: permissions.optional(),
   since: z.int().nonnegative(),
   climate: z.enum(climates),
   custom: rates,
@@ -148,7 +150,8 @@ export function enableHistory(b: Book, w: World, policy?: number) {
     dur = policy !== undefined;
   b.format = 15;
   w.era = {
-    version: 1,
+    version: 2,
+    scars: defaultPermissions(),
     since: w.tick,
     climate: "Équilibré",
     custom: { ...climateRates.Équilibré },

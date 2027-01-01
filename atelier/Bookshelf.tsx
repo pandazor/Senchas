@@ -1,3 +1,4 @@
+import { version } from "./beta";
 import { Help, Welcome, trails } from "./Help";
 import { LifeBuoy } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -250,7 +251,7 @@ export function Bookshelf({
             <div className="shelfIntro">
               <div>
                 <small className="eyebrow">
-                  Sillage · {desktop ? "Bureau" : "Web portable"} · 0.19 bêta
+                  Sillage · {desktop ? "Bureau" : "Web portable"} · {version.replace("-beta.", " bêta ")}
                 </small>
                 <h2>
                   {first

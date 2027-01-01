@@ -94,6 +94,20 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Bêta 0.20 · Les cicatrices de Dûr
+
+Chaque départ a évolué sur 1 000 ans en C, avec la graine 487 et le climat équilibré. Le mode B reste proposé à la création. Les archives ont été réouvertes à 500 et à 1 000 ans. Les résultats décrivent ces trois essais locaux, hors temps de sauvegarde et d’affichage.
+
+| Départ | Guerres | Militaires | Témoins distincts | Transmissions | Relais maximum | Tentatives de réconciliation | Moteur |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Les héritiers du dispensaire | 34 | 0 | 159 | 404 | 11 | 20 | 34,7 s |
+| La république des quais | 20 | 0 | 76 | 162 | 8 | 12 | 17,2 s |
+| Les seigneurs du marché noir | 42 | 18 | 123 | 378 | 12 | 22 | 28,1 s |
+
+La première guerre du marché noir survient en l’an 3. Le millénaire comprend 14 blessures de guerre, 3 décès liés à ces blessures et 8 retours après disparition ou captivité. Les témoins sont des personnages nommés. Le nombre de relais inclut les héritiers désignés. Le compteur de réconciliations dénombre les démarches entreprises.
+
+Pour reproduire, lancez `OUT=/chemin/vers/un/dossier/vide npm run test:millennium`. Utilisez ce même dossier avec `OUT=/chemin/vers/un/dossier/vide node atelier/inheritance.browser.mjs` après compilation pour le parcours hors ligne dans Chromium. Le script attend les trois fichiers Dur-0.sillage à Dur-2.sillage produits par le test. Voir le [guide des héritages](sillage.md#les-cicatrices-de-dûr).
+
 ### Bêta 0.19 · Observatoire
 
 Les trois livres utilisent la graine 487 et le climat équilibré. Le mode C est activé pour l’essai. À la création, B reste la valeur proposée. Chaque simulation a été sauvegardée et rechargée à 500 et 1 000 ans.

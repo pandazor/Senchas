@@ -60,6 +60,7 @@ export function chronicle(w: World) {
       e.affair?.partner,
       e.affair?.child?.who,
       e.affair?.successor,
+      ...(e.scars ?? []).flatMap((t) => [t.who, t.from, t.house]),
     ]))
       if (id) record(byActor, id, e);
     for (const id of new Set([e.plot?.id, ...(e.saga?.plots ?? [])]))

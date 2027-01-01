@@ -1,3 +1,5 @@
+import { prepareScars } from "./scars";
+import { imprints, initiativeBias } from "./scarMemory";
 import { annualSlot, historicAgenda, register } from "./horizons";
 import { citizen } from "./society";
 import { indexed } from "./indexes";
@@ -176,6 +178,7 @@ export function where(w: World, person: string, t = w.tick) {
   const p = w.people.find((x) => x.who === person);
   if (
     !p?.enabled ||
+    (w.era?.version === 2 && imprints(w, t).missing.has(person)) ||
     w.log.some(
       (e) =>
         ((e.actor === person && e.act === "Disparaître") ||
@@ -501,6 +504,8 @@ function agenda(b: Book, w: World, choices?: Incident[]) {
       e.act === "Décès"
     )
       absent.add(e.affair.subject);
+  if (w.era?.version === 2)
+    for (const id of imprints(w).missing.keys()) absent.add(id);
   for (const p of w.society.lives) if (p.protected) absent.add(p.who);
   const cast = w.people.filter(
     (p) =>
@@ -617,8 +622,10 @@ function agenda(b: Book, w: World, choices?: Incident[]) {
         const riskCost = risk
           ? sk("Prudence") + voice.Honneur - sk("Audace")
           : 0;
+        const conviction = initiativeBias(w, p.who, g.action, risk);
         const score =
           resolve +
+          conviction +
           g.importance * 5 +
           urgency +
           force +
@@ -670,6 +677,7 @@ function agenda(b: Book, w: World, choices?: Incident[]) {
           "urgence " + g.urgency + "/5",
           obligation ? "engagement · " + obligation.text : "",
           social ? "affinités " + social : "",
+          conviction ? "conviction acquise " + conviction : "",
           help + " soutien(s), " + rivals + " rival(aux)",
           abandon ? "" : "tirage " + roll + " sur 100, seuil " + chance,
           g.sacrifice ? "enjeu · " + g.sacrifice : "",
@@ -915,12 +923,26 @@ function* simulate(
       continue;
     }
     if (w.era && state && e.affair && !e.plot && !e.saga) register(w, e, state);
+    if (state && w.era?.version === 2 && e.affair) prepareScars(w, state, e);
     const modes =
       e.affair && state
         ? collectiveModes(w, state, e)
         : w.people
             .filter((p) => [e.actor, e.target].includes(p.who))
             .map((p) => p.mode || w.mode);
+    if (e.scars) {
+      modes.push(w.mode);
+      for (const p of w.people)
+        if (
+          p.mode &&
+          e.scars.some(
+            (t) =>
+              t.who === p.who ||
+              t.parties?.some((f) => f.members.includes(p.who)),
+          )
+        )
+          modes.push(p.mode);
+    }
     if (e.saga) {
       modes.push(w.mode);
       if (e.saga.plots.length)
@@ -960,7 +982,13 @@ function* simulate(
     if (untilEvent || (e.major && w.pauseMajor)) return;
     if (
       w.tick < end &&
-      (e.plot || !e.affair || e.act === "Décès" || e.affair.votes.length)
+      (e.plot ||
+        !e.affair ||
+        e.act === "Décès" ||
+        e.scars?.some((t) =>
+          ["Retour", "Disparition", "Captivité"].includes(t.status ?? ""),
+        ) ||
+        e.affair.votes.length)
     )
       choose = chooseAgenda();
   }

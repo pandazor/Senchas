@@ -1,4 +1,4 @@
-SILLAGE 0.19.0 bêta 1   •   Atelier narratif hors ligne
+SILLAGE 0.20.0 bêta 1   •   Atelier narratif hors ligne
 
 PREMIÈRE OUVERTURE
 • Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
@@ -23,6 +23,14 @@ la main. Attendez Enregistré avant de fermer l’atelier.
 Dans Aide et diagnostic, la vérification des versions sur GitHub reste
 facultative. Le téléchargement est manuel. Le fichier Guide-beta.md
 contient le parcours de test et les questions pour les premiers lecteurs.
+
+LES CICATRICES DE DÛR
+Dans Vie du monde → Observatoire → Réglages, choisissez les conséquences
+autorisées avant le premier jour. Dans Héritages, retrouvez les témoins,
+comparez leurs récits et suivez les transmissions. Familles permet de
+préparer une table ronde ou de créer un tome. Une simulation 0.19 conserve
+ses règles. Avant de créer une variante avec les héritages, exportez une
+copie du livre pour 0.19. Le livre enrichi nécessite la version 0.20.
 
 REPRENDRE UN PROJET EXISTANT
 1. Dans l’ancienne fenêtre, attendez Enregistré, cliquez sur Exporter

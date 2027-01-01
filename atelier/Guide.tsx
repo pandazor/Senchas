@@ -73,8 +73,8 @@ export const tabs = [
     title: "Vie du monde",
     icon: Orbit,
     task: "Simuler des années et des intrigues",
-    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue.",
-    keys: "familles clan héritiers générations autonomie millénaire mémoire archives",
+    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue. Dans Observatoire → Héritages, ouvrez Familles pour suivre une lignée, réunir les héritiers ou créer un tome. Les règles de protection se choisissent dans Réglages avant de simuler.",
+    keys: "familles clan héritiers générations autonomie millénaire mémoire archives guerre cicatrices héritages courants politiques",
   },
   {
     title: "Manuscrit",

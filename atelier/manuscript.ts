@@ -263,7 +263,9 @@ export function stageMeeting(p: Page, m: Meeting) {
 export function sourceEvents(w: World) {
   return visibleEvents(w, w.tick, "Publique", "").filter(
     (e) =>
-      e.kind !== "Auteur" && e.act !== "Bilan" && e.saga?.stage !== "Occasion",
+      e.kind !== "Auteur" &&
+      (e.act !== "Bilan" || (e.result === "Réussite" && e.scars?.length)) &&
+      e.saga?.stage !== "Occasion",
   );
 }
 export function stageEvent(
@@ -302,6 +304,7 @@ export function stageEvent(
       e.actor,
       e.target,
       e.affair?.delegate || "",
+      ...(e.scars ?? []).map((t) => t.who || ""),
       ...e.lines.map((x) => x.speaker),
     ]),
   )

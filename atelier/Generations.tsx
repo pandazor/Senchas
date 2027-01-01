@@ -5,38 +5,11 @@ import { Combo, NumberBox, Text } from "./ui";
 import { Scale } from "./ChangeForm";
 import { age, living, personName, snapshot } from "./society";
 import { familyRules, type Life } from "./societyModel";
-import { dayAt, profile, type World } from "./worldModel";
-import { newCard, type Book } from "./model";
+import { dayAt } from "./worldModel";
+import { promote } from "./inheritance";
+export { promote };
 import { dateLabel } from "./story";
 
-export function promote(b: Book, w: World, person: string) {
-  const s = snapshot(w),
-    l = s.lives.find((p) => p.who === person);
-  if (
-    !l ||
-    l.born === undefined ||
-    !living(l) ||
-    w.society.promotions.some((p) => p.person === person)
-  )
-    return;
-  const c = b.cards.find((c) => c.id === person) || newCard(l.name);
-  if (c.id !== person) {
-    c.id = person;
-    c.fields[1].value = l.name;
-    c.fields[2].value = l.race;
-    c.fields[3].value = String(age(w, l));
-    c.story.since = dayAt(w, l.born);
-    c.traits.Honneur = l.honor;
-    c.traits.Ambition = l.ambition;
-    c.identity.sex = l.sex;
-    c.note = [l.education, ...l.parents.map((k) => personName(s, k))].join(
-      " · ",
-    );
-    b.cards.push(c);
-  }
-  if (!w.people.some((a) => a.who === c.id)) w.people.push(profile(c.id));
-  w.society.promotions.push({ person, card: c.id, tick: w.tick });
-}
 const flags = {
   aging: "Vieillissement",
   birth: "Naissances",

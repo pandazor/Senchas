@@ -9,11 +9,11 @@ it("aucun contact par défaut, préversions triées et destination fixe", async 
   const get = vi.fn();
   expect(await updates(false, get)).toBeUndefined();
   expect(get).not.toHaveBeenCalled();
-  const tag = "v0.19.0-beta.12";
+  const tag = "v0.20.0-beta.12";
   expect(
     latest([
-      { tag_name: "v0.19.0-beta.2" },
-      { tag_name: "v0.19.0", draft: true },
+      { tag_name: "v0.20.0-beta.2" },
+      { tag_name: "v0.20.0", draft: true },
       { tag_name: tag, html_url: "https://example.net" },
       { tag_name: "v0.20.0/../bad" },
     ]),
@@ -21,8 +21,8 @@ it("aucun contact par défaut, préversions triées et destination fixe", async 
   expect(releasePage(tag)).toBe(
     "https://github.com/pandazor/Senchas/releases/tag/" + tag,
   );
-  expect(latest([{ tag_name: tag }, { tag_name: "v0.19.0" }])).toBe("v0.19.0");
-  expect(latest([{ tag_name: "v0.19.0-beta.1" }])).toBeUndefined();
+  expect(latest([{ tag_name: tag }, { tag_name: "v0.20.0" }])).toBe("v0.20.0");
+  expect(latest([{ tag_name: "v0.20.0-beta.1" }])).toBeUndefined();
   expect(releasePage("https://example.net")).toBe(
     "https://github.com/pandazor/Senchas/releases",
   );
@@ -47,7 +47,7 @@ it("diagnostic expurgé, même si le texte ou le nom du projet contient des secr
   );
   expect(data).not.toContain("privé");
   expect(data).toContain("Linux");
-  expect(data).toContain("0.19.0-beta.1");
+  expect(data).toContain("0.20.0-beta.1");
 });
 it("le calcul fractionné conserve les décisions et refuse un retour obsolète", () => {
   let b = millennial();

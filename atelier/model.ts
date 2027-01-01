@@ -818,6 +818,12 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       b.format !== 15
     )
       fail("Historique sans format 15");
+    if (
+      w.era?.version === 2
+        ? !w.era.scars
+        : w.log.some((e) => e.scars?.length) || w.pending?.scars?.length
+    )
+      fail("Règles des héritages historiques manquantes");
     if (w.era) {
       ids(w.era.supplies);
       if (

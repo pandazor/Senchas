@@ -1,3 +1,4 @@
+import { scar } from "./scarModel";
 import { era, historicalStep } from "./horizonModel";
 import { sagaSettings, crossing, move, legacy } from "./sagaModel";
 import { settings, plotStep } from "./plotModel";
@@ -150,6 +151,7 @@ const line = z.object({ speaker: key, text });
 export type Speech = z.infer<typeof line>;
 export const event = z.object({
   history: historicalStep.optional(),
+  scars: z.array(scar).optional(),
   saga: crossing.optional(),
   moves: z.array(move).optional(),
   legacies: z.array(legacy).optional(),

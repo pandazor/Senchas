@@ -1,4 +1,5 @@
 import type { World, Incident } from "./worldModel";
+import type { Scar } from "./scarModel";
 import type { Book } from "./model";
 import { appendPage, roster, stageEvent } from "./manuscript";
 import { sourceEvents } from "./manuscript";
@@ -16,9 +17,26 @@ export function trace(
     for (const prev of before.get(key) ?? []) ids.add(prev.id);
   return events.filter((e) => ids.has(e.id));
 }
-export function makeSaga(b: Book, w: World, title: string, chain: Incident[]) {
+export function makeSaga(
+  b: Book,
+  w: World,
+  title: string,
+  chain: Incident[],
+  selection?: Scar[],
+) {
+  // The desk edits a clone. Match by event id and position within that event.
+  const chosen = new Set(selection);
+  const masks =
+    selection &&
+    new Map(chain.map((e) => [e.id, e.scars?.map((t) => chosen.has(t))]));
   const ids = new Set(chain.filter((e) => !e.private).map((e) => e.id));
-  const list = sourceEvents(w).filter((e) => ids.has(e.id));
+  const list = sourceEvents(w)
+    .filter((e) => ids.has(e.id) && (!e.scars || e.result === "Réussite"))
+    .map((e) =>
+      masks && e.scars
+        ? { ...e, scars: e.scars.filter((_, i) => masks.get(e.id)?.[i]) }
+        : e,
+    );
   if (!w.era || !title.trim() || !list.length) return 0;
   const m = b.manuscript,
     people = roster(b, w);
@@ -39,7 +57,7 @@ export function makeSaga(b: Book, w: World, title: string, chain: Incident[]) {
     }
     const page = appendPage(m, "Scène", chapter.id);
     stageEvent(page, w, e, people);
-    page.text = e.what;
+    page.text = [e.what, ...(e.scars ?? []).map((t) => t.account)].join("\n\n");
   }
   w.era.stories.push({
     title: title.trim(),

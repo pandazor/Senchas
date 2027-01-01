@@ -1,4 +1,4 @@
-# Tester Sillage 0.19.0 bêta 1
+# Tester Sillage 0.20.0 bêta 1
 
 Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq téléchargements sont indépendants. Choisissez-en un seul. Cette bêta vise les ordinateurs x64. Gardez une copie séparée de vos textes.
 
@@ -36,6 +36,13 @@ Dans **Exemples**, ouvrez **Dûr · édition imparfaite**. Suivez un écart de c
 3. Dans **Causes**, donnez un titre à la saga. **Créer la saga et son tome** ajoute des scènes publiques au manuscrit. Relisez-les avant toute publication.
 4. Si vous avez reçu les trois projets calculés, décompressez leur ZIP puis importez les trois fichiers .sillage un à un dans **Mes livres**. Dans **Vie du monde → Observatoire → Comparer**, lancez **Comparer avec la bibliothèque**. Choisissez le profil Expert dans **Espaces** si vous ne voyez pas Vie du monde.
 5. Pour changer le climat sans perdre une histoire, ouvrez **Réglages** et repartez de l’origine dans une variante. Un second millénaire dans le même livre peut dépasser la limite de 192 Mio. Un nouveau départ indépendant évite de cumuler les archives.
+
+## Suivre une lignée après la guerre
+
+1. Dans **Vie du monde → Observatoire → Héritages**, choisissez le premier conflit des **Seigneurs du marché noir** et ramenez le curseur à l’an 2. Le conflit de l’an 3 doit disparaître. Revenez à **Aujourd’hui**.
+2. Choisissez un témoin, puis un de ses enfants dans **Familles**. Comparez les convictions et suivez **Voir les causes**. Enlevez le filtre de guerre pour élargir la recherche.
+3. Dans **Courants politiques**, dépliez un mouvement. Revenez à la date du traité puis avancez de plusieurs décennies. **Comparer les récits** distingue les témoignages, les versions officielles et les légendes.
+4. Dans **Familles**, vérifiez les invitations et réunissez de deux à six personnes vivantes. Essayez la question « Que vous ont raconté vos parents ? ». Créez un tome sur une copie du livre et relisez les scènes publiques.
 
 ## Un retour utile
 

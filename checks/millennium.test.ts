@@ -1,3 +1,4 @@
+import { statistics, traces } from "../atelier/inheritance";
 import { it, expect } from "vitest";
 import { createHash } from "node:crypto";
 import { appendFileSync, writeFileSync } from "node:fs";
@@ -79,6 +80,20 @@ for (const [i, title] of milestones.entries()) {
           }
         }
         const s = snapshot(w);
+        if (!classic && n === 1000) {
+          const report = statistics(w, s);
+          const ids = new Set(
+            w.log.filter((e) => e.result === "Réussite").map((e) => e.id),
+          );
+          expect(
+            traces(w).every(({ t }) => ids.has(t.root) && ids.has(t.source)),
+          ).toBe(true);
+          expect(report.destins).toBeGreaterThan(0);
+          expect(report.transmissions).toBeGreaterThan(0);
+          const result = title + " · " + JSON.stringify(report);
+          console.log(result);
+          if (env.OUT) appendFileSync(env.OUT + "/mesures.txt", result + "\n");
+        }
         const message =
           [
             title,

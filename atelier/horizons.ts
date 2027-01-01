@@ -1,3 +1,4 @@
+import { imprints, pressure as legacyPressure } from "./scarMemory";
 import { projection } from "./indexes";
 import { type World, type Incident, dayAt, event, units } from "./worldModel";
 import { type House, affair } from "./societyModel";
@@ -297,6 +298,7 @@ export function relations(
   const r = w.era!,
     rates = tuning(r),
     doc = legacy(p, year);
+  const impacts = r.version === 2 ? imprints(w) : undefined;
   const candidates = s.houses.filter((h) => h.enabled && !h.shield);
   const index = new Map(candidates.map((h, i) => [h.id, i]));
   const pairs = new Map<string, { a: House; b: House; route?: Supply }>();
@@ -406,6 +408,7 @@ export function relations(
         strain +
         economy +
         legacyRisk +
+        legacyPressure(w, a.id, b.id, year, impacts) +
         rancor +
         balance -
         deterrence -

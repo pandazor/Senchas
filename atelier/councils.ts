@@ -1,3 +1,5 @@
+import { personalVote } from "./scarMemory";
+import { wartimeLoss } from "./scars";
 import { citizen, childrenOf } from "./society";
 import { historyOf } from "./indexes";
 import { type Book, id } from "./model";
@@ -143,6 +145,7 @@ function pickVotes(
       : trait(h, "Cohésion") - 3;
     const score =
       interest +
+      personalVote(w, p.who, h.id, elapsedYears(w), risky) +
       priority -
       caution +
       (dual ? (risky ? -5 : 3) : 0) +
@@ -691,7 +694,9 @@ function yearly(w: World, s: State, h: House, year: number) {
       continue;
     if (historyOf(w).deaths.get(l.who) === year) continue;
     const natural = age(w, l) >= r.lifespan;
-    if (!natural && chance(w, members.indexOf(m) + 84) >= r.accident) continue;
+    const wound = !natural && wartimeLoss(w, l, year);
+    if (!natural && !wound && chance(w, members.indexOf(m) + 84) >= r.accident)
+      continue;
     const heir = r.inherit
       ? childrenOf(s, l.who)
           .filter((p) => living(p) && !protectedLife(w, p))
@@ -701,7 +706,10 @@ function yearly(w: World, s: State, h: House, year: number) {
     const e = annual(
       "Décès",
       "Décès de " + l.name,
-      (natural ? "Fin de vie" : "Accident") + " · " + age(w, l) + " ans",
+      (natural ? "Fin de vie" : wound ? "Blessure de guerre" : "Accident") +
+        " · " +
+        age(w, l) +
+        " ans",
       true,
     );
     e.affair!.subject = l.who;

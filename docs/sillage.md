@@ -2,7 +2,7 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.19.0 bêta 1
+## Versions bureau et Web portable 0.20.0 bêta 1
 
 Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les nouvelles simulations historiques utilisent le format 15. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
 
@@ -30,6 +30,30 @@ Dans **Mémoire**, comparez les personnages vivants et les générations passée
 8. **36.4 · Du fait au tome.** Les barres indiquent les crises et guerres par siècle. Cliquez pour examiner un pic de tension. **Causes** permet de remonter ou de suivre une branche. Choisissez le dernier fait à raconter pour inclure ses antécédents. **Créer la saga et son tome** ajoute une ébauche au manuscrit avec une scène par fait public, des chapitres par tranche de 25 ans et les références au journal. La rédaction et la relecture restent à faire. **Comparer** relit à la demande les simulations historiques enregistrées sur l’appareil.
 
 Les réglages de période se figent au démarrage. Pour essayer une autre politique, créez un nouveau livre par le sélecteur de Dûr. Pour rejouer avec d’autres paramètres, ouvrez **Réglages → Repartir de l’origine dans une variante**.
+
+### Les cicatrices de Dûr
+
+**Vie du monde → Observatoire → Héritages** ouvre l’histoire des témoins, des familles et des organisations. Pour un premier essai, choisissez **Fermer le port** dans un nouveau livre. En climat équilibré avec la graine 487 et les trois réglages en C, la première guerre militaire survient en l’an 3. Les choix de l’auteur peuvent modifier cette date.
+
+**Reprendre un livre.** Ouvrir un livre existant ne déclenche aucun recalcul. Une simulation historique de 0.19 conserve ses règles. Pour essayer les nouvelles règles, exportez d’abord une copie du livre, puis choisissez **Créer une variante avec les héritages** dans Héritages. Cette variante repart du début en B et laisse la simulation initiale intacte. Dès qu’une période avec héritages existe, le livre entier nécessite Sillage 0.20, même si le format reste 15. Pour comparer deux longs millénaires sans cumuler les archives dans un livre, préférez des projets séparés.
+
+**Décider avant de lancer.** Le climat équilibré et B sont proposés par défaut. A demande chaque décision. B présente les actes majeurs et leurs conséquences avant validation. Refuser rejette l’ensemble de la proposition. C permet la traversée autonome. Une consigne individuelle plus stricte peut encore interrompre la simulation. Avant le premier jour, ouvrez **Réglages** pour autoriser ou écarter les blessures, les disparitions et captivités, les bouleversements personnels et les décès imputables aux blessures. Les protections des personnes et des organisations restent en vigueur.
+
+#### 37 · Des personnes aux familles
+
+1. **37.1 · Destins.** Dans **Conséquences**, sélectionnez une guerre et une organisation. Les campagnes suivent des témoins nommés des différents camps et de leurs alliés. Le rôle et le conflit comptent. Un marchand risque la ruine ou peut s’enrichir. Un soignant porte secours. Une blessure de guerre peut conduire à un décès l’année suivante si les règles du peuple le permettent. Les disparus et captifs quittent les rencontres jusqu’à leur retour, possible au bilan de leur groupe après trois ans.
+2. **37.2 · Convictions.** Consultez les changements d’honneur, d’ambition, de loyauté et de patrimoine. Un souvenir influence les initiatives et les votes du témoin. Une conviction favorable au dialogue peut l’inciter à négocier, même lorsque son conseil souhaite l’affrontement.
+3. **37.3 · Transmission.** Les héritiers adultes peuvent assumer, ignorer, contester ou détourner un héritage, ou chercher la réconciliation. Ils peuvent recevoir un bien, une cause, un secret ou une tradition. Le compteur de relais suit la plus longue chaîne de transmission, y compris les héritiers désignés. Il ne mesure pas l’âge de la famille.
+4. **37.4 · Familles.** Sélectionnez une personne. Cliquez sur un parent, un partenaire ou un enfant dans l’arbre. Activez le suivi des descendants ou recherchez les conflits partagés avec un autre personnage. Un conflit commun peut aussi expliquer une solidarité.
+
+#### 38 · Des factions au roman
+
+1. **38.1 · Institutions.** Un traité peut susciter une ligue de revanche, un hôpital ou une réserve contre les pénuries. Les institutions modifient les relations entre anciens adversaires. **Encore actives** distingue leurs effets actuels de ceux qui ont expiré ou été remplacés.
+2. **38.2 · Courants politiques.** Après la paix, dépliez les cinq courants pour retrouver leurs représentants, leurs soutiens et les infiltrations connues de l’auteur. Les bilans peuvent réexaminer leurs forces à partir de douze ans. Une réforme, une scission ou un renversement dépendent des membres, de la stabilité et des interdictions du groupe.
+3. **38.3 · Comparer les récits.** Distinguez le motif caché, les versions officielles, les témoignages, la mémoire familiale et les légendes. À partir de 65 ans après le traité, l’ouverture des archives peut relancer une rivalité ou l’apaiser. Déplacez le curseur pour observer le passé sans modifier le journal. **Voir les causes** remonte les événements antérieurs.
+4. **38.4 · Exploiter les résultats.** Revenez à **Aujourd’hui**. Dans **Familles**, vérifiez les deux à six invitations avant de réunir les héritiers. Les fiches manquantes sont créées dans le livre. Les confidences familiales exigent que tous les participants partagent la mémoire concernée. Les secrets restent réservés à l’auteur. **Créer un tome de ces événements** ajoute les faits publics sélectionnés et leurs sources au manuscrit, par tranches de 25 ans. La sélection porte sur toute la liste filtrée, même si les premières lignes seulement sont dépliées. Relisez cette ébauche avant publication.
+
+Les trois projets calculés sont indépendants. Ouvrez-les dans **Mes livres**, puis utilisez **Observatoire → Comparer → Comparer avec la bibliothèque**. Voir les [résultats sur mille ans](distribution.md#essais-sur-mille-ans).
 
 ### Version Web
 
@@ -528,7 +552,7 @@ Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 17
 
 ## Développement
 
-Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/public/Sillage-0.19.0-beta.1-Web-portable.zip`.
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/public/Sillage-0.20.0-beta.1-Web-portable.zip`.
 
 Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
 

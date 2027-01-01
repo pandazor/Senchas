@@ -1,3 +1,4 @@
+import { ProposalScars } from "./InheritancePanel";
 import { Observatory } from "./Observatory";
 import { Archives } from "./Archives";
 import type { Launch } from "./Journey";
@@ -183,7 +184,7 @@ export function WorldPanel({
           Simuler 1 000 ans à Dûr
         </button>
         <small className="demoHint">
-          Chaque exemple ouvre un projet indépendant.
+          Les cicatrices de Dûr · chaque exemple ouvre un projet indépendant.
         </small>
       </Library>
       <div className="workspace world">
@@ -553,6 +554,7 @@ function Run({
                   </div>
                 )}
                 <small>{pending.why}</small>
+                {pending.scars && <ProposalScars rows={pending.scars} />}
                 {pending.saga ? (
                   <SagaDecision desk={desk} e={pending} />
                 ) : pending.plot ? (
@@ -618,6 +620,7 @@ function Run({
             {notice && <p role="status">{notice}</p>}
             {tab === "Observatoire" ? (
               <Observatory
+                open={open}
                 desk={desk}
                 locked={busy || !!pending}
                 select={select}

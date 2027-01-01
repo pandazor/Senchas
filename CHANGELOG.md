@@ -1,5 +1,12 @@
 # Versions de Sillage
 
+## 0.20.0 bêta 1 · Les cicatrices de Dûr
+
+- Les conflits laissent des témoignages et des convictions. Les destins individuels peuvent influencer les votes et les initiatives.
+- Une lignée peut assumer, ignorer, détourner ou contester son héritage, ou proposer une réconciliation. Des courants politiques se disputent l’avenir des organisations.
+- **Observatoire → Héritages** donne accès aux familles, aux récits concurrents et aux traces d’un conflit à une date choisie. On peut inviter les héritiers en vie et créer un tome à partir des événements publics retenus.
+- B et le climat équilibré restent les réglages de départ. Le mode C respecte les protections choisies. [Reprendre une simulation antérieure ou essayer une variante](docs/sillage.md#les-cicatrices-de-dûr).
+
 ## 0.19.0 bêta 1 · Les trois millénaires de Dûr
 
 - L’Observatoire retrace les effets des décisions fondatrices, des pénuries, des successions et des versions divergentes de la mémoire collective.

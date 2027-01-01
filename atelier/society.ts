@@ -1,3 +1,4 @@
+import { applyScars, memories } from "./scarMemory";
 import { type Book, type Card } from "./model";
 import {
   type World,
@@ -22,6 +23,7 @@ import {
 } from "./societyModel";
 
 export type State = {
+  absent?: Set<string>;
   houses: House[];
   lives: Life[];
   links: Pact[];
@@ -159,7 +161,7 @@ export function citizen(s: State, k: string) {
 }
 function aliveAt(s: State, who: string) {
   const l = citizen(s, who);
-  return l && living(l);
+  return l && living(l) && !s.absent?.has(who);
 }
 export function roster(s: State, h: House) {
   return h.members.filter(
@@ -430,6 +432,7 @@ export function applyAffair(s: State, e: Incident, historical = false) {
       tick: e.tick,
     });
   }
+  if (e.scars) applyScars(s, e);
   const r = h.records.find((r) => r.id === a.record);
   if (r) {
     if (e.act === "Perte") r.lost = true;
@@ -550,6 +553,9 @@ export function archiveContext(
     const groups = s.houses.filter(
       (h) =>
         h.enabled && (h.id === pov || roster(s, h).some((m) => m.who === pov)),
+    );
+    entries.push(
+      ...memories(w, s.tick, pov, new Set(groups.map((g) => g.id)), audience),
     );
     const sent = new Set<string>();
     for (let i = w.log.length - 1; i >= 0 && sent.size < 5; i--) {

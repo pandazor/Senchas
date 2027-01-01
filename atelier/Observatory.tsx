@@ -1,3 +1,7 @@
+import { Inheritance } from "./InheritancePanel";
+import { Tick } from "./Time";
+import { defaultPermissions, protectionLabels } from "./scarModel";
+import { statistics } from "./inheritance";
 import { useMemo, useState, useRef, useEffect, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -47,6 +51,7 @@ const tabs = [
   "Causes",
   "Comparer",
   "Réglages",
+  "Héritages",
 ];
 const scale = [
   "Entente",
@@ -86,7 +91,12 @@ function Bar({ n }: { n: number }) {
   );
 }
 
-type Props = { desk: Desk; locked: boolean; select: (id: string) => void };
+type Props = {
+  open: (id: string) => void;
+  desk: Desk;
+  locked: boolean;
+  select: (id: string) => void;
+};
 function Setup({ desk: { w, change }, locked, select }: Props) {
   const r = w.era!,
     [item, pick] = useState(0),
@@ -129,6 +139,30 @@ function Setup({ desk: { w, change }, locked, select }: Props) {
         </div>
       )}
       <fieldset className="storyStack" disabled={!adjustable}>
+        {r.scars && (
+          <div className="ohFocus">
+            <h3>Conséquences des conflits autorisées</h3>
+            <small>
+              Les protections individuelles restent prioritaires, même en mode
+              C. Les décès exigent aussi les blessures et la mortalité du
+              peuple.
+            </small>
+            {(
+              Object.keys(protectionLabels) as (keyof typeof protectionLabels)[]
+            ).map((k) => (
+              <Tick
+                key={k}
+                label={protectionLabels[k]}
+                value={!!r.scars?.[k]}
+                set={(v) =>
+                  update((d) => {
+                    d.scars![k] = v;
+                  })
+                }
+              />
+            ))}
+          </div>
+        )}
         <Combo
           label="Climat historique"
           value={r.climate}
@@ -381,7 +415,7 @@ function Setup({ desk: { w, change }, locked, select }: Props) {
   );
 }
 
-function totals(w: World) {
+function totals(w: World, detail = false) {
   let armed = 0,
     mediation = 0,
     wars = 0,
@@ -424,6 +458,17 @@ function totals(w: World) {
   return {
     armed,
     mediation,
+    ...(detail && w.era?.version === 2
+      ? statistics(w, snapshot(w))
+      : {
+          destins: 0,
+          transmissions: 0,
+          générations: 0,
+          réconciliations: 0,
+          actives: 0,
+          branches: 0,
+          extinctions: 0,
+        }),
     climate: w.era?.climate,
     seed: w.seed,
     years: elapsedYears(w),
@@ -456,7 +501,7 @@ function Compare({ desk: { book, w } }: { desk: Desk }) {
           const b = cursor.value.book;
           for (const x of (b?.worlds ?? []) as World[])
             if (x.era && (x.path !== w.path || x.era.title !== w.era?.title))
-              rows.push({ ...totals(x), name: worldTrack(b, x).name });
+              rows.push({ ...totals(x, true), name: worldTrack(b, x).name });
           cursor.continue();
         };
         tx.onabort = () => reject(tx.error);
@@ -472,7 +517,7 @@ function Compare({ desk: { book, w } }: { desk: Desk }) {
       set("Impossible de lire la bibliothèque.");
     }
   }
-  const all = [{ ...totals(w), name: worldTrack(book, w).name }, ...rows];
+  const all = [{ ...totals(w, true), name: worldTrack(book, w).name }, ...rows];
   return (
     <div className="storyStack">
       <p>
@@ -509,6 +554,13 @@ function Compare({ desk: { book, w } }: { desk: Desk }) {
                 ["Successions", "leaders"],
                 ["Naissances", "births"],
                 ["Déplacements", "displaced"],
+                ["Personnes touchées", "destins"],
+                ["Transmissions", "transmissions"],
+                ["Relais successifs", "générations"],
+                ["Réconciliations", "réconciliations"],
+                ["Scissions", "branches"],
+                ["Extinctions", "extinctions"],
+                ["Conséquences actives", "actives"],
               ] as const
             ).map(([label, key]) => (
               <tr key={key}>
@@ -547,7 +599,10 @@ function Causes({
     [query, search] = useState("");
   const index = useMemo(() => causalIndex(w.log), [w]);
   const facts = useMemo(
-    () => w.log.filter((e) => valid(e) && e.act !== "Bilan").reverse(),
+    () =>
+      w.log
+        .filter((e) => valid(e) && (e.act !== "Bilan" || e.scars?.length))
+        .reverse(),
     [w],
   );
   const target =
@@ -1073,6 +1128,16 @@ export function Observatory(props: Props) {
                   <p>Protection · {name(active.history.ally)}</p>
                 )}
               </div>
+              {r.version === 2 && (
+                <button
+                  onClick={() => {
+                    choose(active.id);
+                    go(7);
+                  }}
+                >
+                  Suivre les héritages de cette guerre
+                </button>
+              )}
               {battles.map((e) => (
                 <div className="ohBattle" key={e.id}>
                   {node(e)}
@@ -1143,6 +1208,47 @@ export function Observatory(props: Props) {
       )}
       {tab === 5 && <Compare desk={desk} />}
       {tab === 6 && <Setup {...props} />}
+      {tab === 7 &&
+        (r.version === 2 ? (
+          <Inheritance
+            desk={desk}
+            locked={locked}
+            jump={jump}
+            open={props.open}
+            initial={war}
+          />
+        ) : (
+          <div className="ohFocus">
+            <h3>Moteur historique 0.19</h3>
+            <p>
+              Cette simulation conserve ses règles. Rejouez le départ dans une
+              variante avec les héritages de guerre. Gardez un export pour 0.19
+              avant de modifier ce livre.
+            </p>
+            <button
+              disabled={locked}
+              onClick={() =>
+                change((v, b) => {
+                  const copy = branchWorld(
+                    b,
+                    v,
+                    0,
+                    "Héritages · " + worldTrack(b, v).name,
+                  );
+                  if (!copy.era) enableHistory(b, copy);
+                  else {
+                    copy.era.version = 2;
+                    copy.era.scars = defaultPermissions();
+                  }
+                  copy.mode = copy.plots.creation = copy.saga.director = "B";
+                  select(copy.path);
+                })
+              }
+            >
+              Créer une variante avec les héritages
+            </button>
+          </div>
+        ))}
     </section>
   );
 }
