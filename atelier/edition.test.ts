@@ -31,7 +31,7 @@ test("reprise 12 conserve les versions, impressions et travaux en attente, sans 
   old.format = 12;
   delete old.manuscript.edition;
   const migrated = bookSchema.parse(old);
-  expect(migrated).toMatchObject({ ...old, format: 13 });
+  expect(migrated).toMatchObject({ ...old, format: 14 });
   expect(migrated.manuscript.edition).toMatchObject({
     mode: "B",
     queue: [],

@@ -80,8 +80,8 @@ export const tabs = [
     title: "Manuscrit",
     icon: BookOpenText,
     task: "Écrire et relire le roman",
-    help: "Commencez un roman ou ouvrez Dûr · version longue. Sélectionnez une scène dans le plan. Le Lecteur virtuel réagit à la prose. La bible vous aide à suivre les fils du récit. Utilisez Étoffer pour enrichir une scène. Réviser ouvre le carnet, la carte de lecture et les variantes. Essayez Dûr · deuxième édition pour comparer deux lectures à l’aveugle.",
-    keys: "livre tome chapitre relecture réécriture version révision profil intention fausse piste roman comparaison conséquences PDF Markdown Word exporter coécriture",
+    help: "Commencez un roman ou ouvrez Dûr · version longue. Sélectionnez une scène dans le plan. Le Lecteur virtuel réagit à la prose. La bible vous aide à suivre les fils du récit. Utilisez Étoffer pour enrichir une scène. Réviser ouvre le carnet, la carte de lecture et les variantes. Dans Éditer et publier, comparez les extraits de Dûr · édition imparfaite ou ouvrez Publication pour exporter l’édition définitive en EPUB.",
+    keys: "livre tome chapitre relecture réécriture version révision profil intention fausse piste roman comparaison conséquences PDF Markdown Word exporter coécriture EPUB publier publication cohérence épreuve",
   },
 ] as const;
 const tools = [

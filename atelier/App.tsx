@@ -1,3 +1,4 @@
+import { pressDemo } from "./durPress";
 import { secondEdition } from "./durEdition";
 import { extendedDemo } from "./durLong";
 import { memoirsDemo } from "./memoirs";
@@ -53,8 +54,13 @@ import "./novel.css";
 import "./workspace.css";
 const longDemo = window.location.hash === "#roman-long-de-dur";
 const editionDemo = window.location.hash === "#deuxieme-edition-de-dur";
+const pressFinal = window.location.hash === "#dur-definitive";
+const pressSample = pressFinal || window.location.hash === "#dur-imparfaite";
 const openNovel =
-  editionDemo || longDemo || window.location.hash === "#roman-de-dur";
+  pressSample ||
+  editionDemo ||
+  longDemo ||
+  window.location.hash === "#roman-de-dur";
 const openHeirs = window.location.hash === "#heritiers-de-dur";
 const openMemoirs = window.location.hash === "#memoires-de-dur";
 const openShadows = window.location.hash === "#ombres-de-dur";
@@ -103,6 +109,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
   const [card, selectCard] = useState("");
+  const [thirteenth, retainThirteenth] = useState<Book>();
   const [twelfth, retainTwelfth] = useState<Book>();
   const [eleventh, retainEleventh] = useState<Book>();
   const [tenth, retainTenth] = useState<Book>();
@@ -204,6 +211,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     focus("");
     stage(undefined);
     retainEighth(undefined);
+    retainThirteenth(undefined);
     retainTwelfth(undefined);
     retainEleventh(undefined);
     retainTenth(undefined);
@@ -228,6 +236,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     popup(true);
     refresh([]);
     retainEighth(undefined);
+    retainThirteenth(undefined);
     retainTwelfth(undefined);
     retainEleventh(undefined);
     retainTenth(undefined);
@@ -236,6 +245,12 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     retainSixth(undefined);
     retain(undefined);
     backup(undefined);
+    originalProject(doc.key, 13).then(
+      (b) => {
+        if (head.current.key === doc.key) retainThirteenth(b);
+      },
+      () => retainThirteenth(undefined),
+    );
     originalProject(doc.key, 12).then(
       (b) => {
         if (head.current.key === doc.key) retainTwelfth(b);
@@ -431,11 +446,13 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
                   if (saved && !loadError) {
                     choose(
                       newDoc(
-                        long === "edition"
-                          ? secondEdition()
-                          : long
-                            ? extendedDemo()
-                            : novelDemo(),
+                        long === "final" || long === "trial"
+                          ? pressDemo(long === "final")
+                          : long === "edition"
+                            ? secondEdition()
+                            : long
+                              ? extendedDemo()
+                              : novelDemo(),
                       ),
                     );
                     go(8);
@@ -569,6 +586,16 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
             dossier, utilisez <strong>Exporter</strong> pour conserver le projet
             complet en JSON, notes privées comprises.
           </p>
+          {thirteenth && (
+            <button
+              onClick={() =>
+                download(thirteenth.title + "-original", thirteenth)
+              }
+            >
+              <Download />
+              Exporter l’original · format {thirteenth.format}
+            </button>
+          )}
           {twelfth && (
             <button
               onClick={() => download(twelfth.title + "-original", twelfth)}
@@ -726,11 +753,13 @@ if (openReceipt) {
     <App
       initial={newDoc(
         openNovel
-          ? editionDemo
-            ? secondEdition()
-            : longDemo
-              ? extendedDemo()
-              : novelDemo()
+          ? pressSample
+            ? pressDemo(pressFinal)
+            : editionDemo
+              ? secondEdition()
+              : longDemo
+                ? extendedDemo()
+                : novelDemo()
           : openMemoirs
             ? memoirsDemo()
             : openShadows

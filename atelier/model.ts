@@ -616,8 +616,9 @@ const projectBase = z.strictObject({
       z.literal(11),
       z.literal(12),
       z.literal(13),
+      z.literal(14),
     ])
-    .transform(() => 13 as const),
+    .transform(() => 14 as const),
   title: str,
   cards: z.array(cardSchema),
   links: z.array(relation),
@@ -974,7 +975,7 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
 });
 export const gameScene = (s: Scene) => sceneBase.parse(s);
 export const blank = (title: string): Book => ({
-  format: 13,
+  format: 14,
   manuscript: manuscriptSchema.parse({}),
   worlds: [],
   tracks: [mainTrack()],

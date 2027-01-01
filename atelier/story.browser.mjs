@@ -53,15 +53,15 @@ try {
   await expect(page.locator(".roomLine").first()).toBeVisible();
   await saved();
   const old = await json();
-  expect(previous ? [4, 5, 6, 7, 8, 9, 10, 11, 12] : [13]).toContain(
+  expect(previous ? [4, 5, 6, 7, 8, 9, 10, 11, 12, 13] : [14]).toContain(
     old.format,
   );
   expect(old.meetings[0].events.length).toBeGreaterThan(0);
   await copyFile(current, file);
   await page.reload();
   const migrated = await json();
-  expect(migrated.format).toBe(13);
-  expect(migrated).toMatchObject({ ...old, format: 13 });
+  expect(migrated.format).toBe(14);
+  expect(migrated).toMatchObject({ ...old, format: 14 });
   expect(migrated.cards[0].name).toBe("Le secrétaire de nuit");
   await click("Fiches");
   await click("Contexte");
@@ -80,7 +80,7 @@ try {
     );
     await page.keyboard.press("Escape");
     console.log(
-      "Reprise → 0.13 au même emplacement, projet et séance conservés, export original identique.",
+      "Reprise → 0.14 au même emplacement, projet et séance conservés, export original identique.",
     );
   }
   await click("Essai libre");
@@ -218,7 +218,7 @@ try {
     await before.reload();
     await button("Vie du monde").click();
     const upgraded = await backup();
-    expect(upgraded).toMatchObject({ ...initial, format: 13 });
+    expect(upgraded).toMatchObject({ ...initial, format: 14 });
     expect(upgraded.worlds[0].society.houses).toEqual([]);
     await button("Autoriser").click();
     await expect(before.locator(".status")).toContainText("Enregistré");

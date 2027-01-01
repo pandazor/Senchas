@@ -2,13 +2,40 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Version portable 0.13.0
+## Version portable 0.14.0
 
 Sous Windows ou Linux, extraire le ZIP puis ouvrir `Sillage/Sillage.html` dans un navigateur moderne. Le [guide fourni](../atelier/LISEZ-MOI.txt) récapitule la reprise et les essais.
 
-Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 12 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
+Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 13 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
 
-Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 13. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
+Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 14. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
+
+<a id="direction"></a>
+## Du dernier raccord au livre
+
+Ouvrir **Manuscrit → Éditer et publier**. Les huit onglets fonctionnent sur le manuscrit du projet. Les commandes de démonstration créent chacune un projet indépendant. Pour un premier essai, garder le mode **B · Accompagné** et laisser LM Studio déconnecté.
+
+- **Dûr · édition imparfaite** (`Sillage.html#dur-imparfaite`). Vingt écarts ont été insérés dans les scènes et documentés dans le registre. Comparer les deux passages concernant le reçu de Dagna, puis choisir une décision. Les alertes sont recalculées depuis les sources.
+- **Dûr · édition définitive** (`Sillage.html#dur-definitive`). Les trois tomes de démonstration réunissent 36 chapitres et 108 scènes validées. La piste du bouchon est volontairement trompeuse. La huitième caisse conserve sa fin ouverte. Dans **Publication**, choisir l’édition déjà figée pour essayer les téléchargements sans modifier l’exemple.
+
+### 29 · Relire la saga après les réécritures
+
+1. **Cohérence** rassemble les contrôles du manuscrit et les comparaisons du registre. Filtrer par famille pour examiner chronologie, personnages, apparence, connaissances, relations, objets, géographie ou intrigues. Lire les deux passages, justifier une exception ou envoyer le problème au carnet de révision. Une décision dépend des passages examinés. Si leur texte change, reprendre le contrôle.
+2. **Mémoire** reconstruit le point de vue à la date retenue, y compris les retours en arrière. Essayer « La poche » puis « Loïs Lande ». Un repère de propriété « Naissance » donne un âge en mode Année ou Jour (365 jours par an). Pour comparer deux faits, relever la même propriété pour le même sujet et la même famille sur le même parcours. Coller une citation exacte pour que Sillage signale sa disparition. Utiliser **Évolution** lors d’un changement réel, **Croyance** ou **Mensonge** pour un point de vue. **Délai minimum** compare l’écart au repère précédent en unités du récit. Les éléments implicites de la prose demandent toujours une relecture.
+3. **Intrigues** situe les introductions et résolutions dans l’ordre de lecture. Qualifier les promesses, fausses pistes et fins ouvertes. Vérifier les fils sans conclusion ou dont la résolution a été déplacée avant l’introduction.
+4. **Assistants** prépare les passages à lire et les synthèses successives de chapitre, de tome et de saga. Pour un raccord, comparer les solutions conservatrice, narrative et audacieuse dans **Réviser**. Relire le texte avant toute adoption. Un rapport reste une proposition. Toute tâche périmée ou réponse incomplète demande une vérification.
+
+**Modes et confidentialité.** A permet le travail manuel hors ligne. B, actif à la création, attend une action pour chaque demande. C peut enchaîner les requêtes après lancement explicite sur une connexion de confiance. Régler **Pause après** entre 1 et 200 requêtes (5 par défaut). Le projet reprend sa file à l’arrêt. Le service sélectionné reçoit les passages à étudier, les consignes utiles et les synthèses nécessaires. Inspecter le contenu de la requête avant d’autoriser une série. Un serveur distant peut enregistrer ou facturer ces envois. Le texte du livre peut lui-même révéler des secrets. Les variantes attendent le choix de l’auteur dans les trois modes.
+
+### 30 · Préparer la publication
+
+1. **Correction** propose sept axes de lecture et des réglages de voix. Inscrire les mots protégés un par ligne. Les suggestions locales ciblent des motifs simples. Les assistants facultatifs utilisent les axes retenus pour préparer des variantes.
+2. **Épreuve** permet d’essayer les présentations Manuscrit, Poche, Grand format, Numérique, Double page et Nuit. Sélectionner une phrase puis écrire une annotation privée ou poser un signet. Retrouver la scène depuis la note. Pour une nouvelle lecture d’ensemble, préparer une série **Lecture** dans **Assistants**.
+3. **Composition** réunit les métadonnées et les pages à inclure. Activer, ordonner et relire chaque rubrique, y compris la couverture et le sommaire. L’accroche, le synopsis et les autres textes promotionnels sont des brouillons à part. Pour une biographie assistée, renseigner explicitement les éléments à transmettre.
+4. **Publication** permet de choisir les scènes validées seules, de vérifier les alertes et de figer une édition. Une édition figée conserve la composition et les textes au moment du gel. Pour mesurer les modifications faites depuis, la comparer au manuscrit en cours. Sélectionner l’intégrale ou un tome puis exporter en EPUB, HTML, Word (DOCX), Markdown ou texte. Les illustrations sont intégrées dans l’EPUB, le HTML et l’impression. Le ZIP rassemble les cinq formats de chaque volume, l’intégrale et une notice. Pour un PDF, utiliser **Imprimer l’épreuve PDF**, désactiver les en-têtes du navigateur et choisir l’enregistrement au format PDF. Vérifier le format de page et les marges auprès de l’imprimeur.
+
+Les fichiers publics reprennent la composition choisie. Vérifier les textes et images avant diffusion. L’export **JSON** du menu principal est une sauvegarde privée complète avec les notes et brouillons. Aucune commande ne dépose le livre chez un distributeur. Pour contrôler un fichier [EPUB 3](https://www.w3.org/TR/epub-33/) hors ligne, utiliser [EPUBCheck](https://www.w3.org/publishing/epubcheck/).
+
 
 <a id="revision"></a>
 ## Réviser un roman avec ses lecteurs
@@ -472,7 +499,7 @@ Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 17
 
 ## Développement
 
-Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.13.0.zip`.
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.14.0.zip`.
 
 Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
 
@@ -486,7 +513,7 @@ Le parcours `node atelier/round.browser.mjs` vérifie les quatre interventions, 
 
 Le parcours `node atelier/session.browser.mjs` intercepte les appels réseau et vérifie la confiance temporaire, la série autonome, la relecture assistée, le retrait en cours de génération, les exports et la fin de séance.
 
-Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.13.0 au même chemin. Il compare le projet migré et son export original au JSON de départ.
+Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.14.0 au même chemin. Il compare le projet migré et son export original au JSON de départ.
 
 Le parcours `node atelier/evolution.browser.mjs` compare les trois suites du reçu, les propositions, le journal, les jauges en sens inverse, la table autonome et la reprise après rechargement.
 
@@ -497,6 +524,8 @@ Le parcours `node atelier/plots.browser.mjs` vérifie les deux réglages B et C,
 Le parcours `node atelier/society.browser.mjs` vérifie les trente ans des Héritiers, l’intervention en conseil, la promotion d’un héritier, les filtres de la carte, le rechargement et une variante. Le test de migration reprend aussi une décision suspendue des Jours incertains depuis un HTML 0.9.
 
 Le parcours `node atelier/world.browser.mjs` vérifie les trois libertés, le filtrage des propositions IA avec une API simulée, les variantes, les petits écrans et la reprise d’une ellipse de 3 650 jours auprès de huit personnages.
+
+Le parcours `node atelier/press.browser.mjs` vérifie les épreuves, les deux exemples, les raccords et les téléchargements. Pour tester la reprise, fournir le chemin absolu du HTML 0.13.0 dans `SILLAGE_PREVIOUS`. Les profils de test et le service IA simulé ne dépendent d’aucun projet personnel.
 
 Le parcours `node atelier/edition.browser.mjs` vérifie les sept vues de révision, le mode manuel, les séries, les lectures et la restauration. Pour tester la reprise d’une copie au format 12, passez le chemin du HTML 0.12.1 dans `SILLAGE_PREVIOUS`. Les essais utilisent un profil Chromium temporaire et un serveur simulé.
 

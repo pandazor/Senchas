@@ -23,7 +23,7 @@ const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'">
-<title>Sillage 0.13.0 · Atelier narratif</title>
+<title>Sillage 0.14.0 · Atelier narratif</title>
 <style>${css}</style></head>
 <body><div id="app">Ouverture de l’atelier…</div>
 <script>${js.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;

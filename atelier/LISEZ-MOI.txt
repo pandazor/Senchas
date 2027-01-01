@@ -1,4 +1,4 @@
-SILLAGE 0.13.0   •   Atelier narratif hors ligne
+SILLAGE 0.14.0   •   Atelier narratif hors ligne
 
 Windows et Linux
 Extrayez le dossier complet, puis ouvrez Sillage.html dans un navigateur
@@ -7,9 +7,9 @@ une copie de travail des intrigues de Galaxtrein, avec les révélations du jeu.
 
 Avant de changer de version ou de navigateur
 Dans l’ancienne fenêtre, cliquez sur Exporter et conservez le fichier JSON.
-Fermez cette fenêtre. Ouvrez la version 0.13.0 dans le même navigateur et au
+Fermez cette fenêtre. Ouvrez la version 0.14.0 dans le même navigateur et au
 même emplacement. Si le projet manque, ouvrez le menu du projet en haut
-à gauche puis Importer une copie. Les formats 1 à 12 sont convertis au format 13.
+à gauche puis Importer une copie. Les formats 1 à 13 sont convertis au format 14.
 Après la première sauvegarde d’un ancien projet déjà présent dans ce
 navigateur, le menu du projet permet aussi d’exporter son original.
 Gardez votre JSON sur disque pour pouvoir revenir à l’ancienne version.
@@ -20,6 +20,21 @@ Cherchez une action, par exemple « réécriture » ou « rumeur ».
 Dans le manuscrit, A− et A+ ajustent le confort de lecture à l’écran.
 Le lecteur virtuel permet de rouvrir le chapitre dans le manuscrit.
 Étoffer indique le nombre de requêtes prévues avant toute préparation.
+
+Relire la saga et publier · Manuscrit → Éditer et publier
+• Dûr · édition imparfaite contient vingt écarts à retrouver dans Cohérence.
+  Mémoire permet de vérifier un fait à une date donnée. Intrigues suit les
+  promesses, fausses pistes et fins ouvertes. Essayez Sillage.html#dur-imparfaite.
+• Correction règle les assistants et les mots protégés. Dans Épreuve,
+  sélectionnez une phrase pour l’annoter. Le mode B attend chaque demande.
+  C peut enchaîner des envois de texte sur une connexion de confiance.
+  Les nouvelles versions restent à valider dans Réviser.
+• Dûr · édition définitive contient trois tomes et une édition figée.
+  Essayez Sillage.html#dur-definitive. Les deux exemples créent des copies.
+• Contrôlez les pages dans Composition. Dans Publication, choisissez le tome
+  ou l’intégrale. Le ZIP contient les livres en EPUB, HTML, Word, Markdown
+  et texte. Pour un PDF, imprimez depuis le navigateur sans en-têtes.
+  L’export JSON du projet contient aussi les notes privées. Conservez-le.
 
 Deuxième édition · Sillage.html#deuxieme-edition-de-dur
 • Ouvrez Manuscrit → Dûr · deuxième édition → Réviser. C’est une copie.

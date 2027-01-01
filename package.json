@@ -1,13 +1,13 @@
 {
   "name": "senchas",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc -p atelier && node atelier/build.mjs",
     "test": "vitest run --config atelier/vitest.config.ts",
     "lint": "eslint atelier --quiet",
-    "test:browser": "node atelier/long.browser.mjs && node atelier/usability.browser.mjs && node atelier/edition.browser.mjs",
+    "test:browser": "node atelier/long.browser.mjs && node atelier/usability.browser.mjs && node atelier/edition.browser.mjs && node atelier/press.browser.mjs",
     "package": "npm run build && python3 atelier/package.py"
   },
   "dependencies": {

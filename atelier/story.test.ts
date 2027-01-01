@@ -41,7 +41,7 @@ test("L’ancien format se charge sans enrichir le projet avec des données d’
     parts: [],
     title: "Original",
   });
-  expect(book.format).toBe(13);
+  expect(book.format).toBe(14);
   expect(book.sources).toEqual([]);
   expect(book.feelings).toEqual([]);
 });

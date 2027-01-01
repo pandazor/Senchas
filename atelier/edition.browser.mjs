@@ -70,12 +70,12 @@ try {
     await click("Préparer la réécriture");
     await click("Fermer");
     const old = await json();
-    expect(old.format).toBe(12);
+    expect([12, 13]).toContain(old.format);
     expect(old.manuscript.studio.jobs.length).toBeGreaterThan(0);
     await copyFile(url, file);
     await page.reload();
     const migrated = await json();
-    expect(migrated).toMatchObject({ ...old, format: 13 });
+    expect(migrated).toMatchObject({ ...old, format: 14 });
     await click("Manuscrit");
     await click("Réviser");
     await click("Nouvelle remarque");
@@ -84,13 +84,15 @@ try {
     await saved();
     await page.reload();
     await page.locator("button.project").click();
-    expect(await json("Exporter l’original · format 12")).toEqual(old);
+    expect(await json("Exporter l’original · format " + old.format)).toEqual(
+      old,
+    );
     await click("Fermer");
     expect((await json()).manuscript.edition.cards[0].text).toBe(
       "La cour du dispensaire.",
     );
     console.log(
-      "Format 12 repris et original vérifié, versions, avis et file de travail conservés.",
+      `Format ${old.format} repris et original vérifié, versions, avis et file de travail conservés.`,
     );
   }
   await page.goto(url.href + "#deuxieme-edition-de-dur");

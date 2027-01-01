@@ -43,23 +43,24 @@ export function styled(s: string) {
       return { text: mark ? t.slice(mark, -mark) : t, mark };
     });
 }
-const xml = (s: string) =>
+export const xml = (s: string) =>
   s
     .replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 const enc = new TextEncoder();
-// Archive ZIP non compressée, trois entrées OOXML. Le fichier autonome fonctionne hors ligne.
-function archive(entries: Record<string, string>) {
-  const data: number[] = [],
+// Archive ZIP non compressée, entrées UTF-8 ou binaires. Le fichier autonome fonctionne hors ligne.
+export function archive(entries: Record<string, string | Uint8Array>) {
+  const data: Uint8Array[] = [],
     directory: number[] = [];
+  let size = 0;
   const ints = (...ns: number[]) =>
     ns.flatMap((n) => [n & 255, (n >>> 8) & 255]);
   const long = (n: number) => ints(n, n >>> 16);
   for (const [name, value] of Object.entries(entries)) {
     const path = enc.encode(name),
-      bytes = enc.encode(value);
+      bytes = typeof value === "string" ? enc.encode(value) : value;
     let crc = -1;
     for (const byte of bytes) {
       crc ^= byte;
@@ -78,29 +79,45 @@ function archive(entries: Record<string, string>) {
       ...ints(20),
       ...fields,
       ...ints(0, 0, 0, 0, 0),
-      ...long(data.length),
+      ...long(size),
       ...path,
     );
-    data.push(...long(0x04034b50), ...fields, ...path);
-    for (const x of bytes) data.push(x);
+    const header = new Uint8Array([...long(0x04034b50), ...fields, ...path]);
+    data.push(header, bytes);
+    size += header.length + bytes.length;
   }
   const n = Object.keys(entries).length;
-  return new Uint8Array([
-    ...data,
-    ...directory,
+  const footer = new Uint8Array([
     ...long(0x06054b50),
     ...ints(0, 0, n, n),
     ...long(directory.length),
-    ...long(data.length),
+    ...long(size),
     ...ints(0),
   ]);
+  const result = new Uint8Array(size + directory.length + footer.length);
+  let pos = 0;
+  for (const part of data) {
+    result.set(part, pos);
+    pos += part.length;
+  }
+  result.set(directory, size);
+  result.set(footer, size + directory.length);
+  return result;
 }
 export function docx(m: Manuscript, title: string) {
-  const body = blocks(m, title)
-    .map(({ level, text }) => {
+  return wordBlocks(blocks(m, title));
+}
+export function wordBlocks(input: { level: number; text: string }[]) {
+  const body = input
+    .map(({ level, text }, index) => {
       const style = level
         ? "<w:keepNext/>" +
-          (level === 2 ? "<w:pageBreakBefore/>" : "") +
+          (index &&
+          (level === 2 ||
+            level === 1 ||
+            (level === 4 && !input[index - 1].level))
+            ? "<w:pageBreakBefore/>"
+            : "") +
           '<w:spacing w:before="400" w:after="300"/><w:jc w:val="center"/><w:outlineLvl w:val="' +
           (level - 1) +
           '"/>'

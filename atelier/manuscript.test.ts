@@ -31,7 +31,7 @@ test("format 10 relu, pas de réécriture rétroactive et B par défaut", () => 
   const b = blank("Anciens récits");
   const old = { ...b, format: 10, manuscript: undefined };
   const copy = bookSchema.parse(old);
-  expect(copy.format).toBe(13);
+  expect(copy.format).toBe(14);
   expect(copy.manuscript.mode).toBe("B");
   expect(copy.manuscript.pages).toEqual([]);
   expect(bookSchema.parse(JSON.parse(JSON.stringify(copy)))).toEqual(copy);

@@ -21,6 +21,7 @@ import {
   Sparkles,
   ScrollText,
 } from "lucide-react";
+import { PressRoom } from "./PressRoom";
 import type { Props } from "./model";
 import {
   accepts,
@@ -197,7 +198,7 @@ export function ManuscriptTab({
   font: number;
   resize: (px: number) => void;
   source: string;
-  demo: (long?: boolean | "edition") => void;
+  demo: (long?: boolean | "edition" | "final" | "trial") => void;
   saved: boolean;
 } & Props) {
   const m = b.manuscript,
@@ -407,6 +408,20 @@ export function ManuscriptTab({
         >
           Dûr · deuxième édition
         </button>
+        <button
+          className="nvDemo"
+          disabled={!saved}
+          onClick={() => demo("trial")}
+        >
+          Dûr · édition imparfaite
+        </button>
+        <button
+          className="nvDemo"
+          disabled={!saved}
+          onClick={() => demo("final")}
+        >
+          Dûr · édition définitive
+        </button>
       </aside>
       <section
         className={"workspace nvRoot" + (focus ? " nvFocus" : "")}
@@ -460,6 +475,9 @@ export function ManuscriptTab({
                 }}
               >
                 Réviser
+              </button>
+              <button disabled={!seq.length} onClick={() => open("press")}>
+                Éditer et publier
               </button>
               <button onClick={() => open("sources")}>
                 <Library />
@@ -806,6 +824,17 @@ export function ManuscriptTab({
       )}
       {modal === "edition" && !!seq.length && (
         <EditionRoom {...desk} saved={saved} initial={remark} go={go} />
+      )}
+      {modal === "press" && !!seq.length && (
+        <PressRoom
+          {...desk}
+          saved={saved}
+          go={go}
+          revise={(id) => {
+            setRemark(id);
+            open("edition");
+          }}
+        />
       )}
       {modal === "plan" && (
         <Structure m={m} p={p} change={change} go={go} close={close} />
