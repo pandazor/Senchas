@@ -2,11 +2,15 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Version portable 0.14.0
+## Versions bureau et Web portable 0.17.0 bêta 1
+
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Le format interne reste 14. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+### Version Web
 
 Sous Windows ou Linux, extraire le ZIP puis ouvrir `Sillage/Sillage.html` dans un navigateur moderne. Le [guide fourni](../atelier/LISEZ-MOI.txt) récapitule la reprise et les essais.
 
-Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 13 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
+Avant la mise à jour, exporter les projets ouverts en JSON et fermer les anciennes fenêtres. Rouvrir le fichier au même endroit dans le même navigateur. Si le projet est absent, utiliser **Importer une copie**. Les formats 1 à 14 sont acceptés. La direction narrative reste inactive sur les anciens parcours. Les réglages d’autonomie et les décisions en attente sont conservés. Depuis **Vie du monde → Sagas**, cocher **Activer les sagas** pour les événements à venir.
 
 Au premier enregistrement d’un ancien projet déjà présent dans IndexedDB, Sillage conserve son original dans la même transaction que le passage au format 14. Après **Enregistré**, ouvrir le nom du projet puis **Exporter l’original**. Un import JSON crée directement une nouvelle copie. Conserver le JSON de départ hors du navigateur pour pouvoir revenir en arrière.
 

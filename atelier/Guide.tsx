@@ -89,7 +89,7 @@ const tools = [
     title: "Mes projets",
     icon: FolderOpen,
     task: "Créer, importer ou reprendre un projet",
-    help: "Ouvrez le nom du projet en haut à gauche. Exporter télécharge une sauvegarde JSON avec les notes privées. Pour diffuser seulement le texte, choisissez Lire et exporter dans Manuscrit.",
+    help: "Le bouton Sillage ouvre la bibliothèque, les copies de secours et les profils. Enregistrez une copie .sillage pour emporter les illustrations et le manuscrit. Exporter télécharge une sauvegarde JSON avec les notes privées. Pour diffuser seulement le texte, choisissez Lire et exporter dans Manuscrit.",
     keys: "sauvegarde copie fichier transfert navigateur",
   },
   {

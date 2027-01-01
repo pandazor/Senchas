@@ -1,13 +1,15 @@
 """Assemble le fichier autonome déjà compilé. Aucun accès aux projets locaux."""
 from pathlib import Path
+import json
 from zipfile import ZipFile, ZIP_DEFLATED
 
 here = Path(__file__).resolve().parent
-output = here.parent / "build" / "atelier"
-archive = output / "Sillage-0.14.0.zip"
+output = here.parent / "build" / "public"
+version = json.loads((here.parent / "package.json").read_text())["version"]
+archive = output / f"Sillage-{version}-Web-portable.zip"
 html = (output / "Sillage.html").read_bytes()
 notices = []
-for name in ("react", "react-dom", "scheduler", "lucide-react", "zod"):
+for name in ("react", "react-dom", "scheduler", "lucide-react", "zod", "fflate"):
     license_path = here.parent / "node_modules" / name / "LICENSE"
     notices.append(name + "\n" + license_path.read_text(encoding="utf-8"))
 

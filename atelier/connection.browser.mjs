@@ -39,7 +39,10 @@ const mock = createServer(async (req, res) => {
   for await (const chunk of req) text += chunk;
   const data = JSON.parse(text);
   posts.push(data);
-  const q = JSON.parse(data.messages[1].content).question;
+  const q =
+    data.messages.length === 1
+      ? ""
+      : JSON.parse(data.messages[1].content).question;
   const content =
     data.temperature === 0
       ? "1"
@@ -127,6 +130,15 @@ try {
   await click("Tester et lister les modèles");
   await expect(field("Identifiant du modèle")).toHaveValue("atelier-demo");
   await shot("connection");
+  await page.getByText(/^Modèles par usage/).click();
+  await click("Mesurer la vitesse");
+  await expect(
+    page.getByText(/caractères\/s, chargement compris/),
+  ).toBeVisible();
+  expect(posts.shift().messages).toEqual([
+    { role: "user", content: "Décris la mer en deux phrases." },
+  ]);
+  await page.getByText(/^Modèles par usage/).click();
   await click("Utiliser ce modèle");
   await field("Votre message").fill("Il manque quelque chose à l'arrivée ?");
   await click("Envoyer");

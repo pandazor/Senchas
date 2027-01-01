@@ -183,6 +183,7 @@ function Structure({
   );
 }
 export function ManuscriptTab({
+  goal = 0,
   book: b,
   edit,
   saved,
@@ -198,6 +199,7 @@ export function ManuscriptTab({
   font: number;
   resize: (px: number) => void;
   source: string;
+  goal?: number;
   demo: (long?: boolean | "edition" | "final" | "trial") => void;
   saved: boolean;
 } & Props) {
@@ -210,6 +212,7 @@ export function ManuscriptTab({
   const [modal, open] = useState(source ? "sources" : ""),
     [focus, concentrate] = useState(false),
     [side, toggle] = useState(true);
+  const [base, setBase] = useState(0);
   const [remark, setRemark] = useState("");
   const [range, setRange] = useState<[number, number]>([0, 0]);
   const ref = useRef<HTMLTextAreaElement>(null),
@@ -662,7 +665,10 @@ export function ManuscriptTab({
                     <button
                       title="Concentration"
                       aria-label="Concentration"
-                      onClick={() => concentrate(!focus)}
+                      onClick={() => {
+                        setBase(seq.reduce((n, q) => n + words(q.text), 0));
+                        concentrate(!focus);
+                      }}
                     >
                       <Focus />
                       {focus ? " Quitter" : ""}
@@ -682,6 +688,16 @@ export function ManuscriptTab({
                   />
                   <div className="row wrap nvInfo">
                     <small className="fill">
+                      {focus && goal > 0 && (
+                        <strong>
+                          Objectif ·{" "}
+                          {Math.max(
+                            0,
+                            seq.reduce((n, q) => n + words(q.text), 0) - base,
+                          )}{" "}
+                          / {goal} mots ·{" "}
+                        </strong>
+                      )}
                       {words(p.text)} mots · {index + 1} / {seq.length}
                       {locked ? " · Lecture seule" : ""}
                     </small>

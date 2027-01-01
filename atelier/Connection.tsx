@@ -3,8 +3,11 @@ import { Unplug, Radio } from "lucide-react";
 import { Modal, Text, Combo } from "./ui";
 import {
   type Connection,
+  uses,
+  type Usage,
   initialConnection,
   listModels,
+  generate,
   endpoint,
   sessionAccess,
   needsPreview,
@@ -12,6 +15,7 @@ import {
 
 export const Server = createContext<{
   cfg: Connection;
+  base?: Connection;
   set: (v: Connection) => void;
 }>({ cfg: initialConnection, set: () => {} });
 export function SessionAccess({ stop }: { stop: () => void }) {
@@ -43,7 +47,10 @@ export function ConnectionDialog({
   apply: (v: Connection) => void;
   close: () => void;
 }) {
-  const [draft, set] = useState(cfg),
+  const shared = useContext(Server);
+  const [speed, report] = useState("");
+  const [elapsed, time] = useState(0);
+  const [draft, set] = useState(shared.base ?? cfg),
     [models, fill] = useState<string[]>([]),
     [busy, wait] = useState(false),
     [status, info] = useState("");
@@ -52,6 +59,7 @@ export function ConnectionDialog({
   const change = (v: Partial<Connection>) => {
     controller.current?.abort();
     wait(false);
+    report("");
     const next = { ...draft, ...v };
     set(
       v.url !== undefined || v.model !== undefined || v.token !== undefined
@@ -59,6 +67,8 @@ export function ConnectionDialog({
         : next,
     );
     if (v.url !== undefined || v.token !== undefined) {
+      set({ ...next, routes: {}, lanGrant: undefined, preview: true });
+      time(0);
       fill([]);
       info("");
     }
@@ -70,14 +80,53 @@ export function ConnectionDialog({
   } catch (e) {
     error = (e as Error).message;
   }
+  async function benchmark() {
+    const task = new AbortController();
+    controller.current = task;
+    wait(true);
+    report("Essai en cours…");
+    try {
+      const t = performance.now();
+      const answer = await generate(
+        draft,
+        {
+          model: draft.model.trim(),
+          messages: [
+            { role: "user", content: "Décris la mer en deux phrases." },
+          ],
+          temperature: 0,
+          stream: false,
+          max_tokens: 80,
+        },
+        task.signal,
+      );
+      if (task.signal.aborted) return;
+      const ms = Math.max(1, Math.round(performance.now() - t));
+      report(
+        answer.trim()
+          ? "Réponse en " +
+              ms +
+              " ms · " +
+              Math.round((answer.length * 1000) / ms) +
+              " caractères/s, chargement compris."
+          : "Réponse vide. Vérifiez le modèle.",
+      );
+    } catch (e) {
+      if (!task.signal.aborted) report((e as Error).message);
+    } finally {
+      if (!task.signal.aborted) wait(false);
+    }
+  }
   async function test() {
     const task = new AbortController();
     controller.current = task;
     wait(true);
     info("");
     try {
+      const t = performance.now();
       const ids = await listModels(draft, task.signal);
       if (task.signal.aborted) return;
+      time(Math.max(1, Math.round(performance.now() - t)));
       fill(ids);
       if (!draft.model && ids.length) change({ model: ids[0] });
       info(
@@ -200,6 +249,51 @@ export function ConnectionDialog({
           />
         </section>
       </div>
+      <details className="shelfAI">
+        <summary>Modèles par usage · facultatif</summary>
+        <p>
+          Les usages laissés vides reprennent le modèle principal. Changer de
+          modèle demande une nouvelle vérification des envois. Les clés et les
+          choix restent limités à cette séance.
+        </p>
+        {elapsed > 0 && <small>Liste reçue en {elapsed} ms.</small>}
+        <p>
+          <small>
+            Ce test facultatif envoie uniquement « Décris la mer en deux
+            phrases. » au modèle principal avec la clé éventuelle. Un service
+            payant peut le facturer.
+          </small>
+        </p>
+        <div className="row wrap">
+          <button
+            disabled={busy || !!error || !draft.model.trim()}
+            onClick={benchmark}
+          >
+            Mesurer la vitesse
+          </button>
+          {speed && <small role="status">{speed}</small>}
+        </div>
+        <div className="shelfGrid">
+          {(Object.keys(uses) as Usage[]).map((u) => (
+            <label key={u}>
+              {uses[u]}
+              <input
+                list="routeChoices"
+                value={draft.routes?.[u] || ""}
+                placeholder={draft.model || "Modèle principal"}
+                onChange={(e) =>
+                  change({ routes: { ...draft.routes, [u]: e.target.value } })
+                }
+              />
+            </label>
+          ))}
+        </div>
+        <datalist id="routeChoices">
+          {models.map((m) => (
+            <option key={m} value={m} />
+          ))}
+        </datalist>
+      </details>
       <div className="connectionRights">
         <h3>
           <span>3</span> Autorisations de la séance

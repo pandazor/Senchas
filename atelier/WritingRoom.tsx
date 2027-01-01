@@ -1,6 +1,6 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useMemo, useContext, useEffect, useRef, useState } from "react";
 import { Server, SessionAccess } from "./Connection";
-import { generate, needsPreview } from "./inference";
+import { generate, needsPreview, routeFor, type Usage } from "./inference";
 import { ModelButton } from "./WorldAI";
 import { publicLine, speech, nameOf, nextEntry, plan, record } from "./round";
 import { lineFromModel, roundRequest } from "./roundAI";
@@ -26,8 +26,10 @@ export type Desk = {
 export const pairs = (opts: readonly string[]): [string, string][] =>
   opts.map((v) => [v, v]);
 
-export function useRequest(onError?: () => void) {
-  const { cfg } = useContext(Server);
+export function useRequest(onError?: () => void, usage: Usage = "ecriture") {
+  const state = useContext(Server),
+    base = state.base ?? state.cfg;
+  const cfg = useMemo(() => routeFor(base, usage), [base, usage]);
   const [busy, wait] = useState(false),
     [issue, warn] = useState("");
   const controller = useRef<AbortController | null>(null);
@@ -73,7 +75,9 @@ export function Preview({
   return (
     <details open={needsPreview({ ...cfg, model: payload.model })}>
       <summary>
-        Aperçu de l’envoi · {cfg.url} · {payload.model}
+        Aperçu de l’envoi · {cfg.url} · {payload.model} · ≈{" "}
+        {Math.ceil(JSON.stringify(payload.messages).length / 3)} jetons en
+        entrée
       </summary>
       <pre className="nvPrompt">
         {payload.messages.map((x) => x.content).join("\n\n")}
@@ -93,7 +97,7 @@ export function Rehearsal({ b, p, close, keep }: DialogProps) {
     [line, write] = useState(""),
     [count, setCount] = useState(1);
   const [chosen, select] = useState<Record<string, string>>({});
-  const { busy, issue, request, cancel, cfg } = useRequest();
+  const { busy, issue, request, cancel, cfg } = useRequest(undefined, "table");
   const next = plan(book, meeting, [], true);
   const task =
     next && cfg.model && b.manuscript.mode !== "A"

@@ -486,7 +486,7 @@ function Writing({
         />
       </section>
       <section>
-        <h3>Extrait pour Galaxtrein</h3>
+        <h3>Extrait pour le catalogue de jeu</h3>
         <code>{s.id}</code>
         {errors.map((e) => (
           <p role="alert" key={e}>

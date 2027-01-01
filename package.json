@@ -1,16 +1,21 @@
 {
   "name": "senchas",
-  "version": "0.14.0",
+  "version": "0.17.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc -p atelier && node atelier/build.mjs",
     "test": "vitest run --config atelier/vitest.config.ts",
     "lint": "eslint atelier --quiet",
+    "test:portable": "node atelier/portable.browser.mjs",
+    "test:stress": "vitest run checks/stress.test.ts",
+    "tauri": "tauri",
+    "desktop": "tauri build",
     "test:browser": "node atelier/long.browser.mjs && node atelier/usability.browser.mjs && node atelier/edition.browser.mjs && node atelier/press.browser.mjs",
     "package": "npm run build && python3 atelier/package.py"
   },
   "dependencies": {
+    "fflate": "^0.8.4",
     "lucide-react": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -19,6 +24,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",
+    "@tauri-apps/cli": "^2.13.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.14.0",

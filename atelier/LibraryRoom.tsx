@@ -53,7 +53,10 @@ export function LibraryRoom({
     [query, filter] = useState(""),
     [order, sort] = useState(false),
     [working, proof] = useState(false);
-  const { cfg, request, busy, cancel, issue, warn } = useRequest();
+  const { cfg, request, busy, cancel, issue, warn } = useRequest(
+    undefined,
+    "lecture",
+  );
   const lens = working ? workingCopy(m) : m;
   const ul = sequence(lens);
   const ends = ul.filter(

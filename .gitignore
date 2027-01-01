@@ -13,3 +13,8 @@ test-results/
 .vscode/
 .idea/
 __pycache__/
+
+desktop-dist/
+src-tauri/target/
+src-tauri/gen/
+release/

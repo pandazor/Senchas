@@ -1,3 +1,9 @@
+import { Bookshelf } from "./Bookshelf";
+import { prefs, startingTab, type Prefs } from "./bookshelf";
+import { desktop, fromDisk, setPending, checkpoint } from "./desktop";
+import { unpackBook, maxBytes } from "./portable";
+import { open as database } from "./storage";
+import { routeFor } from "./inference";
 import { pressDemo } from "./durPress";
 import { secondEdition } from "./durEdition";
 import { extendedDemo } from "./durLong";
@@ -7,7 +13,7 @@ import { heirsDemo } from "./heirs";
 import { WorldPanel } from "./WorldPanel";
 import { Server } from "./Connection";
 import { initialConnection } from "./inference";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Feather,
@@ -71,13 +77,44 @@ const openDays =
   window.location.hash === "#jours-incertains";
 const openReceipt =
   openNovel || openDays || window.location.hash === "#recu-de-dur";
-function App({ initial, warning }: { initial: Document; warning: string }) {
+function App({
+  initial,
+  warning,
+  welcome = false,
+}: {
+  initial: Document;
+  warning: string;
+  welcome?: boolean;
+}) {
+  const [settings, adjust] = useState(prefs);
+  const [first, begin] = useState(welcome),
+    [shelf, library] = useState(welcome);
+  const [disk, notice] = useState("");
+  const limits = useRef(settings.limits);
+  function apply(v: Prefs) {
+    limits.current = v.limits;
+    adjust(v);
+    try {
+      localStorage.setItem("sillage-prefs", JSON.stringify(v));
+    } catch {
+      notice("Préférences temporaires, stockage indisponible.");
+    }
+  }
+
   const [cfg, configure] = useState(initialConnection);
   const [doc, update] = useState(initial);
   const [loadError, setError] = useState(warning);
   const [saved, mark] = useState(!!initial.revision);
   const [tab, go] = useState(
-    openNovel ? 8 : openDays ? 7 : openReceipt ? 6 : 0,
+    openNovel
+      ? 8
+      : openDays
+        ? 7
+        : openReceipt
+          ? 6
+          : initial.revision
+            ? startingTab(initial.book, settings.tabs)
+            : 0,
   );
   const [source, fromSaga] = useState("");
   const [panel, toggle] = useState(false);
@@ -144,6 +181,55 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     mark(false);
     update({ ...doc, book: next });
   };
+  useEffect(() => {
+    if (!saved || loadError) return;
+    const interval = setInterval(() => {
+      if (head.current !== doc) return;
+      void database()
+        .then((db) =>
+          checkpoint(
+            db,
+            { ...doc, revision: version.current },
+            limits.current,
+            "",
+            false,
+          ),
+        )
+        .catch((e) => notice(String(e)));
+    }, 30000);
+    return () => clearInterval(interval);
+  }, [doc, saved, loadError]);
+  useEffect(() => {
+    if (!desktop || !saved) return;
+    let active = true,
+      reading = false;
+    const check = async () => {
+      if (reading || !active || head.current !== doc) return;
+      reading = true;
+      try {
+        const book = await fromDisk(true);
+        if (book) {
+          if (active && head.current === doc) {
+            choose(newDoc(book));
+            go(book.manuscript.pages.length ? 8 : 0);
+          } else
+            notice(
+              "Enregistrement en cours. Rouvrez le fichier via la bibliothèque.",
+            );
+        }
+      } catch (e) {
+        notice("Ouverture impossible · " + String(e));
+      } finally {
+        reading = false;
+      }
+    };
+    void check();
+    const poll = setInterval(check, 1400);
+    return () => {
+      active = false;
+      clearInterval(poll);
+    };
+  }, [doc, saved]);
   function move(undo: boolean) {
     const b = (undo ? past : future).current.pop();
     if (!b) return;
@@ -158,21 +244,41 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
   head.current = doc;
   useEffect(() => {
     if (loadError || (doc === initial && initial.revision)) return;
+    setPending(true);
     const timer = setTimeout(
       () => {
         const revision = version.current;
         version.current = crypto.randomUUID();
-        save({ ...doc, revision }, version.current).then(
-          () => {
-            if (head.current === doc) mark(true);
-          },
-          (e) => {
-            if (head.current.key === doc.key)
-              setError(
-                e.message || "Stockage indisponible. Exportez votre projet.",
+        const next = version.current;
+        save({ ...doc, revision }, next)
+          .then(async () => {
+            if (head.current !== doc) return;
+            try {
+              await checkpoint(
+                await database(),
+                { ...doc, revision: next },
+                limits.current,
               );
-          },
-        );
+              if (head.current === doc) notice("");
+            } catch (e) {
+              if (head.current === doc)
+                notice("Copie de secours à vérifier · " + String(e));
+            }
+          })
+          .then(
+            () => {
+              if (head.current === doc) {
+                setPending(false);
+                mark(true);
+              }
+            },
+            (e) => {
+              if (head.current.key === doc.key)
+                setError(
+                  e.message || "Stockage indisponible. Exportez votre projet.",
+                );
+            },
+          );
       },
       !version.current ? 0 : 160,
     );
@@ -200,6 +306,9 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
       warn("Projet invalide. " + parsed.error.issues[0]?.message);
       return;
     }
+    begin(false);
+    library(false);
+    notice("");
     version.current = d.revision;
     mark(false);
     past.current = [];
@@ -222,7 +331,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     backup(undefined);
     start("");
     fromSaga("");
-    go(0);
+    go(startingTab(parsed.data, settings.tabs));
     setError("");
     popup(false);
     toggle(false);
@@ -317,6 +426,20 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
     toggle(false);
   }
   const active = book.scenes.find((s) => s.id === scene) || book.scenes[0];
+  const activeCfg = useMemo(
+    () =>
+      routeFor(
+        cfg,
+        tab === 5
+          ? "table"
+          : tab === 7
+            ? "simulation"
+            : tab === 8
+              ? "ecriture"
+              : "dialogue",
+      ),
+    [cfg, tab],
+  );
   const data = { book, edit };
   const others = show ? docs.filter((d) => d.key !== doc.key) : [];
   const found = others.filter((d) =>
@@ -325,12 +448,17 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
   return (
     <>
       <header>
-        <div className="brand">
+        <button
+          title="Bibliothèque d’auteur"
+          aria-label="Bibliothèque d’auteur"
+          className="brand"
+          onClick={() => library(true)}
+        >
           <span>
             <Feather />
           </span>
           <strong>Sillage</strong>
-        </div>
+        </button>
         <button
           className="project subtle"
           onClick={projectMenu}
@@ -341,17 +469,20 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           <ChevronDown />
         </button>
         <nav aria-label="Espaces de travail">
-          {tabs.map(({ title: t, icon: Icon, task }, i) => (
-            <button
-              key={t}
-              title={task}
-              aria-current={tab === i ? "page" : undefined}
-              onClick={() => navigate(i)}
-            >
-              <Icon />
-              {t}
-            </button>
-          ))}
+          {tabs.map(
+            ({ title: t, icon: Icon, task }, i) =>
+              (settings.tabs.includes(i) || i === tab) && (
+                <button
+                  key={t}
+                  title={task}
+                  aria-current={tab === i ? "page" : undefined}
+                  onClick={() => navigate(i)}
+                >
+                  <Icon />
+                  {t}
+                </button>
+              ),
+          )}
         </nav>
         <div className="actions">
           <button
@@ -366,7 +497,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           </button>
           <span
             role="status"
-            title={loadError || "Enregistrement local dans ce navigateur"}
+            title={loadError || "Enregistrement local de ce projet"}
             className="status"
           >
             {saved && !loadError ? (
@@ -409,6 +540,31 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
         </div>
       </header>
       {loadError && <div role="alert">{loadError}</div>}
+      {disk && (
+        <div className="shelfNotice" role="alert">
+          {disk} · Utilisez Exporter pour garder votre copie.
+        </div>
+      )}
+      {shelf && (
+        <Bookshelf
+          first={first}
+          doc={doc}
+          revision={version.current}
+          ready={saved || !!loadError}
+          close={() => {
+            library(false);
+            begin(false);
+          }}
+          settings={settings}
+          apply={apply}
+          cfg={cfg}
+          connect={configure}
+          select={(d, tab) => {
+            choose(d);
+            if (tab !== undefined) go(tab);
+          }}
+        />
+      )}
       <button
         className="mobileToggle"
         aria-expanded={panel}
@@ -423,7 +579,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           fromSaga(path);
         }}
       >
-        <Server.Provider value={{ cfg, set: configure }}>
+        <Server.Provider value={{ cfg: activeCfg, set: configure, base: cfg }}>
           <main
             key={doc.key}
             className={panel ? "panel" : ""}
@@ -434,6 +590,7 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
           >
             {tab === 8 ? (
               <ManuscriptTab
+                goal={settings.goal}
                 id={page}
                 select={selectPage}
                 font={font}
@@ -576,15 +733,24 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
       )}
       {show && (
         <Modal title="Mes projets" close={() => popup(false)}>
+          <button
+            onClick={() => {
+              popup(false);
+              library(true);
+            }}
+          >
+            <LibraryBig />
+            Bibliothèque, sauvegardes et profils
+          </button>
           <Text
             label="Nom du projet ouvert"
             value={book.title}
             set={(v) => edit((b) => (b.title = v), "project")}
           />
           <p className="localHint">
-            Enregistrement dans ce navigateur. Avant de changer d’appareil ou de
-            dossier, utilisez <strong>Exporter</strong> pour conserver le projet
-            complet en JSON, notes privées comprises.
+            Enregistrement local. Avant de changer d’appareil ou de dossier,
+            utilisez <strong>Exporter</strong> pour conserver le projet complet
+            en JSON, notes privées comprises.
           </p>
           {thirteenth && (
             <button
@@ -693,19 +859,21 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
               Importer une copie
               <input
                 type="file"
-                accept=".json"
+                accept=".json,.sillage"
                 disabled={!saved && !loadError}
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
                   e.target.value = "";
                   if (!file) return;
                   try {
-                    const parsed = JSON.parse(await file.text());
-                    choose(newDoc(parsed));
-                  } catch {
-                    warn(
-                      "Fichier illisible. Sélectionnez un projet JSON Sillage.",
+                    if (file.size > maxBytes)
+                      throw Error("Fichier supérieur à 192 Mio.");
+                    const parsed = unpackBook(
+                      new Uint8Array(await file.arrayBuffer()),
                     );
+                    choose(newDoc(parsed));
+                  } catch (e) {
+                    warn(String(e));
                   }
                 }}
               />
@@ -735,7 +903,9 @@ function App({ initial, warning }: { initial: Document; warning: string }) {
                   </button>
                 ))}
                 {!found.length && (
-                  <p role="status">Aucun projet à ce nom dans ce navigateur.</p>
+                  <p role="status">
+                    Aucun projet à ce nom dans la bibliothèque.
+                  </p>
                 )}
               </div>
             </>
@@ -773,7 +943,14 @@ if (openReceipt) {
   );
 } else
   lastDoc().then(
-    (d) => root.render(<App initial={d ?? newDoc(sample())} warning="" />),
+    (d) =>
+      root.render(
+        <App
+          initial={d ?? newDoc(sample())}
+          welcome={!d && document.documentElement.dataset.channel === "public"}
+          warning=""
+        />,
+      ),
     () =>
       root.render(
         <App

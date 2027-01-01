@@ -1,3 +1,4 @@
+import { nativeExport } from "./desktop";
 import { RoundEvolution } from "./Evolution";
 import { useState } from "react";
 import { Download, GitBranch, BookOpen, CalendarPlus } from "lucide-react";
@@ -22,7 +23,7 @@ function saveText(title: string, body: string) {
   const link = document.createElement("a");
   link.href = url;
   link.download = title.replace(/[^\p{L}\p{N} -]/gu, "_") + ".txt";
-  link.click();
+  if (!nativeExport(link.download, body)) link.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 function Changes({

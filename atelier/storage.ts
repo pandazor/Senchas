@@ -1,12 +1,18 @@
+import { nativeExport } from "./desktop";
 import { bookSchema, id, type Book } from "./model";
-export type Document = { key: string; book: Book; revision: string };
+export type Document = {
+  key: string;
+  book: Book;
+  revision: string;
+  updated?: number;
+};
 export const newDoc = (book: Book): Document => ({
   key: id(),
   book,
   revision: "",
 });
 let db: Promise<IDBDatabase> | undefined;
-function open() {
+export function open() {
   return (db ??= new Promise((resolve, reject) => {
     const req = indexedDB.open("sillage-atelier", 1);
     req.onupgradeneeded = () => {
@@ -69,7 +75,7 @@ export async function save(doc: Document, successor: string) {
       if (prior && prior.book.format < 14) {
         tx.objectStore("meta").put(prior.book, "avant14:" + doc.key);
       }
-      store.put({ ...doc, revision: successor });
+      store.put({ ...doc, revision: successor, updated: Date.now() });
       tx.objectStore("meta").put(doc.key, "last");
     };
     tx.oncomplete = () => resolve();
@@ -94,6 +100,7 @@ export function downloadText(
 ) {
   const a = document.createElement("a");
   a.download = name.replace(/[^\p{L}0-9_. -]/gu, "_") + "." + extension;
+  if (nativeExport(a.download, text)) return;
   const type =
     extension === "json" ? "application/json" : "text/markdown;charset=utf-8";
   const url = URL.createObjectURL(new Blob([text], { type }));

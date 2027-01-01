@@ -1,3 +1,4 @@
+import { nativeExport } from "./desktop";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { downloadText } from "./storage";
@@ -18,8 +19,10 @@ import type { Desk } from "./WritingRoom";
 function saveWord(m: Manuscript, title: string) {
   const a = document.createElement("a");
   a.download = title.replace(/[^\p{L}0-9_. -]/gu, "_") + ".docx";
+  const bytes = docx(m, title);
+  if (nativeExport(a.download, bytes)) return;
   a.href = URL.createObjectURL(
-    new Blob([docx(m, title)], {
+    new Blob([bytes], {
       type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     }),
   );

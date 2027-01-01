@@ -1,18 +1,47 @@
-SILLAGE 0.14.0   •   Atelier narratif hors ligne
+SILLAGE 0.17.0 bêta 1   •   Atelier narratif hors ligne
 
-Windows et Linux
-Extrayez le dossier complet, puis ouvrez Sillage.html dans un navigateur
-récent. Aucun compte, serveur ou programme à installer. L’archive comprend
-une copie de travail des intrigues de Galaxtrein, avec les révélations du jeu.
+PREMIÈRE OUVERTURE
+• Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
+  et ouvrez Sillage.exe. Le moteur Microsoft Edge WebView2 doit être présent.
+  Les versions de test ne sont pas signées.
+• Linux x64, rendez le fichier AppImage exécutable et ouvrez-le.
+  Sur Debian, vous pouvez aussi installer le .deb avec ses dépendances.
+• Web portable, extrayez le ZIP Web, puis ouvrez Sillage/Sillage.html dans
+  un navigateur récent, hors navigation privée. Gardez ce chemin stable.
+• Cliquez sur la plume en haut à gauche pour retrouver la Bibliothèque
+  d’auteur. Mes livres permet de créer un projet ou d’ouvrir un fichier.
+  Exemples ouvre une copie indépendante à essayer sans compte ni IA.
 
-Avant de changer de version ou de navigateur
-Dans l’ancienne fenêtre, cliquez sur Exporter et conservez le fichier JSON.
-Fermez cette fenêtre. Ouvrez la version 0.14.0 dans le même navigateur et au
-même emplacement. Si le projet manque, ouvrez le menu du projet en haut
-à gauche puis Importer une copie. Les formats 1 à 13 sont convertis au format 14.
-Après la première sauvegarde d’un ancien projet déjà présent dans ce
-navigateur, le menu du projet permet aussi d’exporter son original.
-Gardez votre JSON sur disque pour pouvoir revenir à l’ancienne version.
+REPRENDRE UN PROJET EXISTANT
+1. Dans l’ancienne fenêtre, attendez Enregistré, cliquez sur Exporter
+   et gardez le JSON complet à part. Fermez la fenêtre avant la mise à jour.
+2. Sur le même navigateur et au même chemin, le projet peut revenir seul.
+   L’application de bureau a sa propre bibliothèque. Pour passer de l’une
+   à l’autre, choisissez Mes livres → Ouvrir un fichier puis votre JSON.
+3. Vérifiez le dernier texte et les annotations. Enregistrez une copie
+   .sillage sur un deuxième support. Les formats JSON 1 à 14 sont acceptés.
+   Le fichier source reste intact. Le format interne de travail est le 14.
+4. Si un projet ancien a été converti dans le même navigateur, vous pouvez
+   aussi récupérer son original depuis le menu du projet après enregistrement.
+
+SAUVEGARDES
+Les deux formats contiennent les secrets, images et notes privées. Pour
+partager un livre avec un lecteur, utilisez les exports de publication.
+Le projet courant s’enregistre localement après une modification. Dans
+Bibliothèque → Sauvegardes, nommez un point avant une réécriture, comparez
+ses passages, puis restaurez une copie. Les sauvegardes automatiques
+sont espacées de cinq minutes par défaut s’il y a eu des changements.
+Réglez la fréquence et la conservation dans ce panneau. Un changement
+de dossier sur le bureau concerne les prochaines écritures. Les anciens
+dossiers restent en place. Le fichier de travail s’appelle actuel.sillage.
+Si une alerte apparaît, exportez une copie sous un autre nom et vérifiez
+l’espace libre, le dossier et les autres fenêtres avant de continuer.
+
+ESPACES ET MODÈLES
+Espaces adapte les onglets visibles et l’objectif de mots. Expert réaffiche
+tous les outils. Intelligence artificielle permet de tester un serveur,
+de choisir le modèle principal et de le remplacer selon l’usage. La mesure
+de vitesse envoie une courte consigne de test, sans le texte de votre livre.
 
 Trouver une commande
 Le bouton Guide ou Ctrl+K (⌘K sur Mac) ouvre l’aide de l’espace actif.
@@ -210,20 +239,17 @@ et les souvenirs de chaque variante restent séparés. Le JSON d’auteur
 contient aussi les propositions refusées et leurs citations privées.
 
 Vos écrits
-L’enregistrement automatique reste dans le navigateur. Exportez régulièrement
+Sur le Web, l’enregistrement automatique reste dans le navigateur. Exportez régulièrement
 une copie JSON sur votre disque. Les images, notes et secrets y figurent.
 Une fenêtre privée peut perdre ses projets à la fermeture. Le fichier HTML
 ne reçoit jamais vos textes. Pour un roman, créez un projet vierge depuis
-le menu en haut à gauche. Pour retrouver les exemples, choisissez Copier
-l’exemple dans ce même menu.
+le menu en haut à gauche. Pour retrouver les exemples, choisissez la plume
+puis Exemples.
 
 Deux essais
-• Scènes → Un témoin embarrassant → Dialogues. Pour une copie de la première
-  version sans dialogue, cliquez sur Ajouter le dialogue du manutentionnaire.
-  Dans Aperçu, cochez la scène précédente et le droit de consultation,
-  comparez la signature au registre, puis essayez le rôle de confident.
-• Agents → Le secrétaire. Posez une question sur les bordereaux. Passez en
-  mode Confident, puis demandez « Des rumeurs ? » et « Ta source ? ».
+• Le passage du Nord → Scènes → Le dernier bac. Testez les trois choix
+  dans l’aperçu et modifiez leurs conséquences dans votre copie.
+• La dernière auberge → Agents → Mire. Demandez « Qui es-tu ? ».
   Essayez le style Militaire, puis Pirate alcoolique, avec ou sans tic.
   Les styles, tempéraments, préférences et dix traits sont indépendants.
 
@@ -236,8 +262,8 @@ Dans Carte, choisissez Géopolitique ou enregistrez vos filtres. Définissez
 les chapitres sur les liens et les fiches. Le curseur à 0 montre toute l’histoire.
 
 Table ronde
-Ouvrez Table ronde → Essayer La huitième caisse → Commencer. Vous pouvez
-aussi partir de Scènes → Réunir les personnages ou créer une rencontre
+Ouvrez Exemples → La dernière auberge. Dans Table ronde, invitez les
+personnages du projet. Vous pouvez aussi partir de Scènes ou créer une rencontre
 indépendante. Vérifiez le sujet public, les intentions et les présences.
 Une réplique avance d’un pas. Un tour laisse chacun parler au plus une fois.
 Automatique s’arrête à la limite réglée ou quand personne ne veut parler.
@@ -288,7 +314,6 @@ individuels ont un fil temporaire. Les propositions gardent leurs extraits. Les 
 modifie pas la campagne. Les droits de parole servent à tester l’histoire,
 jamais à protéger le fichier partagé contre la lecture.
 
-Sillage contient une illustration et des textes de Galaxtrein.
 Les licences des composants tiers sont regroupées dans Licences-tierces.txt.
 
 Dépôt de l’atelier et instructions de compilation

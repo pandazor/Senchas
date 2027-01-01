@@ -1,3 +1,4 @@
+import { nativeExport } from "./desktop";
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Text, Combo, Photo } from "./ui";
@@ -26,6 +27,7 @@ import { ArrowDown, ArrowUp, Bookmark, Download } from "lucide-react";
 function save(name: string, content: Uint8Array | string, ext: string) {
   const a = document.createElement("a");
   a.download = name.replace(/[^\p{L}\d_. -]/gu, "_") + "." + ext;
+  if (nativeExport(a.download, content)) return;
   a.href = URL.createObjectURL(
     new Blob(
       [typeof content === "string" ? content : new Uint8Array(content)],

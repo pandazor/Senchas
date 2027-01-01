@@ -39,7 +39,23 @@ import {
   type Turn,
 } from "./agents";
 
+export const uses = {
+  dialogue: "Conversations",
+  table: "Table ronde",
+  ecriture: "Écriture et réécriture",
+  lecture: "Analyse et lecture",
+  correction: "Correction",
+  simulation: "Simulation",
+};
+export type Usage = keyof typeof uses;
+export function routeFor(cfg: Connection, usage: Usage): Connection {
+  const model = cfg.routes?.[usage]?.trim();
+  return !model || model === cfg.model
+    ? cfg
+    : { ...cfg, model, preview: true, lanGrant: undefined };
+}
 export type Connection = {
+  routes?: Partial<Record<Usage, string>>;
   url: string;
   model: string;
   token: string;

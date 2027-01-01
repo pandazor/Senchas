@@ -63,8 +63,13 @@ export function PressRoom(props: Entry) {
   ]);
   const issues = audit(b),
     left = issues.filter(pending).length;
-  const { cfg, busy, cancel, request, warn, issue } = useRequest(() =>
-    run(false),
+  const { cfg, busy, cancel, request, warn, issue } = useRequest(
+    () => run(false),
+    x.queue[0]?.kind === "Correction"
+      ? "correction"
+      : x.queue[0]?.kind === "Lecture" || x.queue[0]?.kind === "Audit"
+        ? "lecture"
+        : "ecriture",
   );
   const head = useRef<HTMLDivElement>(null);
   const job = x.queue[0],
