@@ -1,3 +1,9 @@
+import { Notice } from "./Help";
+import { interrupted, flagPending, updates } from "./beta";
+import { Journey, type Job } from "./Journey";
+import { attach } from "./passage";
+import { millennial } from "./centuries";
+import "./beta.css";
 import { Bookshelf } from "./Bookshelf";
 import { prefs, startingTab, type Prefs } from "./bookshelf";
 import { desktop, fromDisk, setPending, checkpoint } from "./desktop";
@@ -87,6 +93,25 @@ function App({
   welcome?: boolean;
 }) {
   const [settings, adjust] = useState(prefs);
+  const [unclean] = useState(interrupted),
+    [hint, dismiss] = useState(unclean);
+  const [upgrade, recommend] = useState<string>();
+  useEffect(() => {
+    if (!settings.updates) {
+      recommend(undefined);
+      return;
+    }
+    let live = true;
+    updates(true).then(
+      (tag) => {
+        if (live) recommend(tag);
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+    };
+  }, [settings.updates]);
   const [first, begin] = useState(welcome),
     [shelf, library] = useState(welcome);
   const [disk, notice] = useState("");
@@ -162,7 +187,22 @@ function App({
   const [scene, selectScene] = useState("");
   const writing = useRef({ key: "", time: 0 });
   const book = doc.book;
+  const [job, launch] = useState<Job>();
+  const working = useRef(false);
+  useEffect(() => {
+    flagPending(!!job || !!loadError || !!disk || (!saved && doc !== initial));
+  }, [saved, job, doc, initial, loadError, disk]);
+  const [resultPath, locate] = useState("");
+  const [blocked, explain] = useState("");
+  function locked() {
+    if (!working.current) return false;
+    explain(
+      "Le calcul est en cours. Cliquez sur Examiner pour modifier ce projet.",
+    );
+    return true;
+  }
   const edit: Edit = (fn, key) => {
+    if (locked()) return;
     // La saisie dans le manuscrit ne modifie aucun objet de la simulation.
     const next = key?.startsWith("novel:")
       ? { ...doc.book, manuscript: structuredClone(doc.book.manuscript) }
@@ -200,7 +240,7 @@ function App({
     return () => clearInterval(interval);
   }, [doc, saved, loadError]);
   useEffect(() => {
-    if (!desktop || !saved) return;
+    if (!desktop || !saved || job) return;
     let active = true,
       reading = false;
     const check = async () => {
@@ -229,8 +269,9 @@ function App({
       active = false;
       clearInterval(poll);
     };
-  }, [doc, saved]);
+  }, [doc, saved, job]);
   function move(undo: boolean) {
+    if (locked()) return;
     const b = (undo ? past : future).current.pop();
     if (!b) return;
     (undo ? future : past).current.push(book);
@@ -268,7 +309,7 @@ function App({
           .then(
             () => {
               if (head.current === doc) {
-                setPending(false);
+                setPending(working.current);
                 mark(true);
               }
             },
@@ -285,15 +326,18 @@ function App({
     return () => clearTimeout(timer);
   }, [doc, initial, loadError]);
   useEffect(() => {
-    if (saved && !loadError) return;
+    if (saved && !loadError && !job) return;
     const leave = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = true;
     };
     window.addEventListener("beforeunload", leave);
     return () => window.removeEventListener("beforeunload", leave);
-  }, [saved, loadError]);
+  }, [saved, loadError, job]);
   function choose(d: Document) {
+    if (locked()) return;
+    locate("");
+    explain("");
     if (
       loadError &&
       !confirm(
@@ -452,6 +496,7 @@ function App({
           title="Bibliothèque d’auteur"
           aria-label="Bibliothèque d’auteur"
           className="brand"
+          disabled={!!job}
           onClick={() => library(true)}
         >
           <span>
@@ -461,6 +506,7 @@ function App({
         </button>
         <button
           className="project subtle"
+          disabled={!!job}
           onClick={projectMenu}
           title="Mes projets"
         >
@@ -512,7 +558,7 @@ function App({
           </span>
           <button
             className="subtle"
-            disabled={!past.current.length}
+            disabled={!!job || !past.current.length}
             title="Annuler"
             aria-label="Annuler"
             onClick={() => move(true)}
@@ -521,7 +567,7 @@ function App({
           </button>
           <button
             className="subtle"
-            disabled={!future.current.length}
+            disabled={!!job || !future.current.length}
             title="Rétablir"
             aria-label="Rétablir"
             onClick={() => move(false)}
@@ -539,6 +585,69 @@ function App({
           </button>
         </div>
       </header>
+      {hint && (
+        <div className="shelfNotice" role="status">
+          Une écriture a peut-être été interrompue. Vérifiez le dernier texte
+          dans la bibliothèque et les copies de secours.{" "}
+          <button
+            onClick={() => {
+              dismiss(false);
+              library(true);
+            }}
+            disabled={!!job}
+          >
+            Vérifier mes livres
+          </button>{" "}
+          <button onClick={() => dismiss(false)}>Ignorer</button>
+        </div>
+      )}
+      {upgrade && (
+        <div className="shelfNotice" role="status">
+          Nouvelle version disponible. <Notice tag={upgrade} />{" "}
+          <button onClick={() => recommend(undefined)}>Plus tard</button>
+        </div>
+      )}
+      {job && (
+        <Journey
+          job={job}
+          save={(slice) => {
+            const current = head.current;
+            if (current.key !== doc.key) throw Error("Autre projet");
+            const next = { ...current, book: attach(current.book, slice) };
+            const group = "passage-" + slice.path;
+            if (writing.current.key !== group) {
+              past.current.push(current.book);
+              if (past.current.length > 50) past.current.shift();
+            }
+            writing.current = { key: group, time: Date.now() };
+            future.current = [];
+            head.current = next;
+            mark(false);
+            update(next);
+          }}
+          exit={(order, error) => {
+            working.current = false;
+            launch(undefined);
+            explain(
+              error
+                ? "Calcul interrompu. Le dernier point enregistré reste disponible."
+                : order === "Arrêter"
+                  ? "Calcul arrêté. Les faits acquis ont été conservés."
+                  : "",
+            );
+            if (error && saved && head.current === doc) setPending(false);
+            if (order === "Examiner") {
+              locate(job.path);
+              navigate(7);
+            }
+          }}
+        />
+      )}
+      {blocked && (
+        <div className="shelfNotice" role="status">
+          {blocked} <button onClick={() => explain("")}>Masquer</button>
+        </div>
+      )}
       {loadError && <div role="alert">{loadError}</div>}
       {disk && (
         <div className="shelfNotice" role="alert">
@@ -548,6 +657,8 @@ function App({
       {shelf && (
         <Bookshelf
           first={first}
+          interrupted={unclean}
+          failure={!!loadError || !!disk}
           doc={doc}
           revision={version.current}
           ready={saved || !!loadError}
@@ -618,6 +729,25 @@ function App({
               />
             ) : tab === 7 ? (
               <WorldPanel
+                key={resultPath}
+                journey={{
+                  path: resultPath,
+                  busy: !!job,
+                  start: (r) => {
+                    if (locked()) return;
+                    working.current = true;
+                    locate(r.path);
+                    explain("");
+                    launch({ ...r, book });
+                  },
+                  policy:
+                    saved && !loadError && !job
+                      ? (i) => {
+                          choose(newDoc(millennial(i)));
+                          go(7);
+                        }
+                      : undefined,
+                }}
                 memoirs={
                   saved && !loadError
                     ? () => {

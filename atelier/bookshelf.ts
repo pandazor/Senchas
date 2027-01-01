@@ -6,6 +6,7 @@ import { words } from "./manuscript";
 
 const n = z.int().min(1).max(120);
 const schema = z.object({
+  updates: z.boolean().default(false),
   profile: z.string().default("Expert"),
   tabs: z.array(z.int().min(0).max(8)).min(1).default(filterTabs("Expert")),
   star: z.array(z.string()).default([]),

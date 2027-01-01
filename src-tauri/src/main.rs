@@ -72,6 +72,46 @@ async fn directory(app: AppHandle, choose: bool) -> Reply<String> {
     Ok(root(&app)?.display().to_string())
 }
 #[tauri::command]
+fn available_space(app: AppHandle) -> Reply<u64> {
+    let path = root(&app)?;
+    let dir = if path.exists() {
+        &path
+    } else {
+        path.parent().ok_or("Dossier indisponible")?
+    };
+    fs2::available_space(dir).map_err(msg)
+}
+
+#[tauri::command]
+fn release_page(tag: String) -> Reply<()> {
+    let mut url = "https://github.com/pandazor/Senchas/releases".to_string();
+    if !tag.is_empty() {
+        if tag.len() > 64
+            || !tag.starts_with('v')
+            || !tag
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || c == b'.' || c == b'-')
+        {
+            return Err("Version inconnue".into());
+        }
+        url.push_str("/tag/");
+        url.push_str(&tag);
+    }
+    #[cfg(target_os = "windows")]
+    let command = (
+        "rundll32.exe",
+        vec!["url.dll,FileProtocolHandler", &url[..]],
+    );
+    #[cfg(not(target_os = "windows"))]
+    let command = ("xdg-open", vec![&url[..]]);
+    std::process::Command::new(command.0)
+        .args(command.1)
+        .spawn()
+        .map_err(msg)?;
+    Ok(())
+}
+
+#[tauri::command]
 async fn mirror(
     app: AppHandle,
     key: String,
@@ -164,6 +204,8 @@ fn main() {
             pending,
             mirror,
             directory,
+            available_space,
+            release_page,
             read_project,
             export_file
         ])

@@ -8,13 +8,41 @@ const invalid =
 const large =
   "Ce projet dépasse 192 Mio. Conservez votre original et réduisez les images.";
 const text = new TextDecoder("utf-8", { fatal: true });
+const alphabet = new TextEncoder().encode(
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+);
+// On older WebViews, spreading large binary arrays into fromCharCode creates
+// a costly argument list for every chunk. Produce the ASCII bytes directly.
 export function encode(bytes: Uint8Array) {
+  const bytes64 = bytes as Uint8Array & { toBase64?: () => string };
+  if (bytes64.toBase64) return bytes64.toBase64();
   let data = "";
-  for (let i = 0; i < bytes.length; i += 24576)
-    data += btoa(String.fromCharCode(...bytes.subarray(i, i + 24576)));
+  const block = 49152;
+  const ascii = new Uint8Array(
+    Math.min(block / 3, Math.ceil(bytes.length / 3)) * 4,
+  );
+  for (let offset = 0; offset < bytes.length; offset += block) {
+    const end = Math.min(bytes.length, offset + block);
+    let pos = 0;
+    for (let i = offset; i < end; i += 3) {
+      const triple = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+      ascii[pos++] = alphabet[triple >>> 18];
+      ascii[pos++] = alphabet[(triple >>> 12) & 63];
+      ascii[pos++] = alphabet[(triple >>> 6) & 63];
+      ascii[pos++] = alphabet[triple & 63];
+    }
+    const remainder = (end - offset) % 3;
+    if (remainder !== 0) ascii[pos - 1] = 61;
+    if (remainder === 1) ascii[pos - 2] = 61;
+    data += text.decode(ascii.subarray(0, pos));
+  }
   return data;
 }
 export function decode(s: string) {
+  const binary = Uint8Array as typeof Uint8Array & {
+    fromBase64?: (s: string) => Uint8Array;
+  };
+  if (binary.fromBase64) return binary.fromBase64(s);
   const raw = atob(s),
     bytes = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
@@ -57,6 +85,10 @@ export function packBook(b: Book) {
   if (zip.length > maxBytes) throw Error(large);
   return zip;
 }
+function identical(a: Uint8Array, b: Uint8Array) {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
 export function unpackBook(bytes: Uint8Array): Book {
   if (bytes.byteLength > maxBytes) throw Error(large);
   let data: unknown;
@@ -82,10 +114,7 @@ export function unpackBook(bytes: Uint8Array): Book {
       });
       // Le format 1 est un ZIP canonique sans compression. Contrôler aussi les CRC et le répertoire.
       const expected = archive(files);
-      if (
-        expected.length !== bytes.length ||
-        !expected.every((v, i) => v === bytes[i])
-      )
+      if (expected.length !== bytes.length || !identical(expected, bytes))
         throw Error(invalid);
       const meta = JSON.parse(text.decode(files["manifest.json"]));
       if (meta.application !== "Sillage" || meta.version !== 1)

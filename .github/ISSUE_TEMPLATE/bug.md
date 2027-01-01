@@ -17,4 +17,6 @@ Indiquez les étapes à partir d’un exemple fourni ou d’un projet vide. Si l
 
 Ajoutez le message d’erreur après anonymisation. Précisez si le problème se reproduit après la réouverture d’une copie.
 
+Le fichier facultatif **Bibliothèque → Aide et diagnostic → Exporter le diagnostic** contient les compteurs techniques. Relisez-le avant de le joindre.
+
 Ne joignez aucun manuscrit, projet complet, journal de discussion ou secret. Masquez les noms et données personnelles des captures.

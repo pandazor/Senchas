@@ -2,9 +2,19 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.17.0 bêta 1
+## Versions bureau et Web portable 0.18.0 bêta 1
 
 Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Le format interne reste 14. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+### Observer mille ans à Dûr
+
+Dans la bibliothèque, choisissez **Premiers pas → Simuler un monde**. Dans **Vie du monde**, choisissez une première décision, puis **Simuler 1 000 ans à Dûr**. Cette commande crée un livre indépendant. Une fois dans ce livre, utilisez les commandes de temps pour avancer ou reprendre la simulation. La commande de gauche démarrerait un nouvel exemple.
+
+Le mode B demande votre avis lors des décisions majeures. A vous laisse arbitrer chaque initiative. Pour observer une histoire autonome, choisissez **Passer en C pour les trois réglages**. Le bandeau suit le calcul en cours. Les chiffres du projet ouvert reflètent le dernier point validé. Les autres espaces sont consultables en lecture seule pendant le calcul.
+
+**Pause** suspend sur place. **Examiner** revient à la simulation suspendue. **Sauvegarder** demande un point sans interrompre le calcul. **Arrêter** termine la séquence et conserve les progrès acquis. Attendez la confirmation de sauvegarde avant de quitter. Une fermeture brutale peut faire perdre les progrès depuis le dernier enregistrement.
+
+Dans **Mémoire**, comparez les personnages vivants et les générations passées. Retrouvez une succession ou une alliance par date, personne, organisation ou intrigue. Les vues d’auteur incluent les secrets. Le [guide d’essai](essai-beta.md) détaille les manipulations et le [bilan](distribution.md#essais-sur-mille-ans) compare les trois histoires.
 
 ### Version Web
 
@@ -503,7 +513,7 @@ Dans **Connexion IA**, avec une adresse IPv4 privée (10.x.x.x, 172.16.x.x à 17
 
 ## Développement
 
-Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/atelier/Sillage-0.14.0.zip`.
+Depuis la racine du dépôt, installer les dépendances avec `npm ci`, puis exécuter `npm run build`, `npm run lint` et `npm test`. Les sources de [l’atelier](../atelier) et les [exemples](../examples/galaxtrein) sont inclus. Sous Linux, `./Atelier.sh --build` reconstruit le fichier sans ouvrir le navigateur. Avec Python 3 disponible sous le nom `python3`, `npm run package` crée l’archive portable `build/public/Sillage-0.18.0-beta.1-Web-portable.zip`.
 
 Le parcours `node atelier/browser.mjs` depuis la racine utilise Chromium dans un profil temporaire. La variable `CHROMIUM` peut désigner le binaire local, et `SHOTS` un répertoire existant pour les captures. Tester à 320 pixels et sur grand écran, vérifier le rechargement, les conflits entre fenêtres, les choix et la non-divulgation du lore.
 
@@ -517,7 +527,7 @@ Le parcours `node atelier/round.browser.mjs` vérifie les quatre interventions, 
 
 Le parcours `node atelier/session.browser.mjs` intercepte les appels réseau et vérifie la confiance temporaire, la série autonome, la relecture assistée, le retrait en cours de génération, les exports et la fin de séance.
 
-Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la 0.14.0 au même chemin. Il compare le projet migré et son export original au JSON de départ.
+Le parcours `node atelier/story.browser.mjs` vérifie les contextes, biographies, liens, dates, documents, dialogues et le retour au projet. Pour reproduire la migration, définir `SILLAGE_PREVIOUS` avec le chemin absolu du HTML 0.11. Le test ouvre une copie temporaire dans un profil vierge, écrit une fiche et une séance puis charge la version de travail au même chemin. Il compare le projet migré et son export original au JSON de départ.
 
 Le parcours `node atelier/evolution.browser.mjs` compare les trois suites du reçu, les propositions, le journal, les jauges en sens inverse, la table autonome et la reprise après rechargement.
 

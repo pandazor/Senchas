@@ -132,7 +132,7 @@ try {
   }
   expect(errors).toEqual([]);
   console.log(
-    "Bibliothèque, passage 0.14, sauvegardes, restauration, fichier abîmé, 320 px et hors ligne vérifiés.",
+    "Bibliothèque, passage depuis la version antérieure si fournie, sauvegardes, restauration, fichier abîmé, 320 px et hors ligne vérifiés.",
   );
 } catch (e) {
   await shot("portable-error");

@@ -43,12 +43,50 @@ jobs:
       - run: python atelier/package.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:portable
+      - run: npm run test:beta
+      - if: runner.os == 'Linux'
+        run: npm run test:stress && npm run test:millennium
       - run: cargo test --release --locked --manifest-path src-tauri/Cargo.toml
       - run: npm run desktop -- --bundles ${{ matrix.formats }}
       - run: python tools/release.py --platform ${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         with:
           name: Sillage-${{ matrix.platform }}-x64
+          path: release/
+          if-no-files-found: error
+          retention-days: 14
+
+  brouillon:
+    needs: bureau
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Sillage-*-x64
+          path: paquets
+      - name: Vérifier les deux plateformes et préparer le brouillon hors ligne
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          dest="release/$version"
+          mkdir -p "$dest"
+          for os in linux windows; do
+            src="paquets/Sillage-$os-x64/$version"
+            (cd "$src" && sha256sum --strict -c SHA256SUMS)
+            cp "$src"/Sillage-"$version"-* "$dest/"
+          done
+          cd "$dest"
+          for suffix in Linux-x64.deb Linux-x64.AppImage Windows-x64.exe Windows-portable.zip Web-portable.zip Sources.zip Guide.md Brouillon.md; do
+            test -s "Sillage-$version-$suffix"
+          done
+          test "$(find . -type f | wc -l)" -eq 8
+          chmod +x ./*.AppImage
+          sha256sum Sillage-* > SHA256SUMS
+          sha256sum --strict -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sillage-brouillon
           path: release/
           if-no-files-found: error
           retention-days: 14

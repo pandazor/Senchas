@@ -20,6 +20,8 @@ const bridge =
 export const desktop = !!bridge;
 const invoke = <T>(cmd: string, args?: Record<string, unknown>) =>
   bridge!.core.invoke<T>(cmd, args);
+export const freeSpace = () => invoke<number>("available_space");
+export const showRelease = (tag = "") => invoke<void>("release_page", { tag });
 export const setPending = (value: boolean) => {
   if (desktop) void invoke("pending", { value });
 };

@@ -1,5 +1,14 @@
 # Versions de Sillage
 
+## 0.18.0 bêta 1 · Mille ans à Dûr
+
+- La simulation avance en arrière-plan avec une estimation de durée et des commandes pour examiner, sauvegarder ou interrompre le calcul.
+- Trois décisions de départ ouvrent trois versions indépendantes de Dûr. Le mode B reste actif par défaut. Les modes A et C sont disponibles.
+- Le volet Mémoire distingue le présent, l’histoire longue et les archives intégrales. Les originaux restent dans le projet.
+- La bibliothèque propose six parcours de démarrage, une aide au dépannage et un diagnostic exportable. La recherche de mises à jour au lancement est facultative.
+- Les archives illustrées s’ouvrent et s’enregistrent plus vite. Le format interne reste 14. Garder une copie de la version précédente et un export du projet.
+- [Guide d’essai](docs/essai-beta.md) · [Notes et limites de la bêta](docs/beta.md).
+
 ## 0.17.0 bêta 1 · bureau et Web
 
 - La bibliothèque propose cinq projets d’exemple, les favoris, les archives, la duplication et six espaces de travail personnalisables.

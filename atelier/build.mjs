@@ -8,6 +8,22 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const version = JSON.parse(
   await readFile(new URL("../package.json", import.meta.url), "utf8"),
 ).version;
+const [worker] = await build({
+  root: here,
+  configFile: false,
+  publicDir: false,
+  build: {
+    lib: {
+      entry: here + "voyage.worker.ts",
+      formats: ["iife"],
+      name: "Voyage",
+    },
+    write: false,
+    target: "es2022",
+  },
+  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+});
+const workerCode = worker.output.find((a) => a.type === "chunk").code;
 for (const channel of ["atelier", "public"]) {
   const dest = new URL("../build/" + channel + "/", import.meta.url);
   const [bundle] = await build({
@@ -25,14 +41,17 @@ for (const channel of ["atelier", "public"]) {
       write: false,
       target: "es2022",
     },
-    define: { "process.env.NODE_ENV": JSON.stringify("production") },
+    define: {
+      __SILLAGE_WORKER__: JSON.stringify(workerCode),
+      "process.env.NODE_ENV": JSON.stringify("production"),
+    },
   });
   const js = bundle.output.find((a) => a.type === "chunk").code;
   const css = bundle.output.find((a) => a.fileName.endsWith(".css")).source;
   const html = `<!doctype html>
 <html lang="fr" data-channel="${channel}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; worker-src blob:; connect-src http: https:; base-uri 'none'; form-action 'none'">
 <title>Sillage ${version} · Atelier narratif</title>
 <style>${css}</style></head>
 <body><div id="app">Ouverture de l’atelier…</div>

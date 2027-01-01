@@ -50,6 +50,10 @@ export const xml = (s: string) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 const enc = new TextEncoder();
+const crcTable = Uint32Array.from({ length: 256 }, (_, i) => {
+  for (let bit = 0; bit < 8; bit++) i = (i >>> 1) ^ (i & 1 ? 0xedb88320 : 0);
+  return i;
+});
 // Archive ZIP non compressée, entrées UTF-8 ou binaires. Le fichier autonome fonctionne hors ligne.
 export function archive(entries: Record<string, string | Uint8Array>) {
   const data: Uint8Array[] = [],
@@ -62,11 +66,8 @@ export function archive(entries: Record<string, string | Uint8Array>) {
     const path = enc.encode(name),
       bytes = typeof value === "string" ? enc.encode(value) : value;
     let crc = -1;
-    for (const byte of bytes) {
-      crc ^= byte;
-      for (let i = 0; i < 8; i++)
-        crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-    }
+    for (let i = 0; i < bytes.length; i++)
+      crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
     const fields = [
       ...ints(20, 0, 0, 0, 33),
       ...long(~crc),

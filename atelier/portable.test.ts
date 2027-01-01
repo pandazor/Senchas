@@ -3,6 +3,8 @@ import { blank, newCard } from "./model";
 import { examples } from "./showcase";
 import { pressDemo } from "./durPress";
 import {
+  encode,
+  decode,
   packBook,
   unpackBook,
   retained,
@@ -18,6 +20,23 @@ import {
 import { archive } from "./publication";
 import { unzipSync } from "fflate";
 
+it("conserve tous les octets et les bordures de bloc dans les images et transferts natifs", () => {
+  for (const size of [
+    0, 1, 2, 3, 255, 256, 24575, 24576, 24577, 49150, 49151, 49152, 49153,
+    98306,
+  ]) {
+    const binary = Uint8Array.from(
+      { length: size },
+      (_, i) => (i * 31 + 29) % 256,
+    );
+    let raw = "";
+    for (let i = 0; i < binary.length; i += 512)
+      raw += String.fromCharCode(...binary.subarray(i, i + 512));
+    const encoded = encode(binary);
+    expect(encoded === btoa(raw)).toBe(true);
+    expect(decode(encoded).every((c, i) => c === binary[i])).toBe(true);
+  }
+});
 it("conserve un projet 14 complet, notes privées, édition et images partagées", () => {
   const b = pressDemo(true);
   b.manuscript.pages[0].text = "data:image/png;base64,abcde";

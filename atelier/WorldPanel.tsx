@@ -1,3 +1,6 @@
+import { Archives } from "./Archives";
+import type { Launch } from "./Journey";
+import { milestones } from "./centuries";
 import { Sagas, SagaDecision, Director } from "./Sagas";
 import { ScrollText } from "lucide-react";
 import { Plots } from "./Plots";
@@ -8,9 +11,8 @@ import { Generations } from "./Generations";
 import { History } from "./History";
 import { Landmark, History as ClockHistory, Network } from "lucide-react";
 import { snapshot, personName, elapsedYears } from "./society";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  CirclePause,
   FastForward,
   GitBranch,
   Orbit,
@@ -84,15 +86,18 @@ export function WorldPanel({
   heirs,
   shadows,
   memoirs,
+  journey,
 }: Props & {
+  journey: Launch;
   memoirs?: () => void;
   shadows?: () => void;
   heirs?: () => void;
   open: Open;
   demo?: () => void;
 }) {
+  const [policy, setPolicy] = useState(0);
   const [query, filter] = useState(""),
-    [selected, select] = useState(""),
+    [selected, select] = useState(journey.path || ""),
     [adding, add] = useState(false);
   const w = book.worlds.find((v) => v.path === selected) || book.worlds[0];
   const choose = (k: string) => {
@@ -151,6 +156,26 @@ export function WorldPanel({
         </button>
         <button className="subtle block" disabled={!memoirs} onClick={memoirs}>
           Essayer Les mémoires de Dûr
+        </button>
+        <label className="millennium">
+          Dûr · première décision
+          <select
+            value={policy}
+            onChange={(e) => setPolicy(Number(e.target.value))}
+          >
+            {milestones.map((k, i) => (
+              <option value={i} key={k}>
+                {k}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          className="block"
+          disabled={!journey.policy}
+          onClick={() => journey.policy?.(policy)}
+        >
+          Simuler 1 000 ans à Dûr
         </button>
         <small className="demoHint">
           Chaque exemple ouvre un projet indépendant.
@@ -245,7 +270,7 @@ export function WorldPanel({
             desk={desk}
             select={choose}
             open={open}
-            adding={adding}
+            journey={journey}
             extend={
               extend
                 ? () =>
@@ -270,22 +295,22 @@ function Run({
   desk,
   select,
   open,
-  adding,
+  journey,
   extend,
 }: {
   desk: Desk;
   select: Open;
   open: Open;
-  adding: boolean;
+  journey: Launch;
   extend?: () => void;
 }) {
   const { w, book, change } = desk;
   const [tab, go] = useState("Journal"),
     [person, choose] = useState(""),
     [text, write] = useState("");
-  const [stop, play] = useState(0),
-    [seeking, seek] = useState(false),
-    [until, setUntil] = useState(w.end);
+  const [until, setUntil] = useState(w.end);
+  const play = (end: number, seek = false) =>
+    journey.start({ end, path: w.path, seek });
   const [fork, rewind] = useState<number>(),
     [name, setName] = useState("");
   const [ia, setAI] = useState<(typeof modesWorld)[number]>("Classique");
@@ -297,7 +322,7 @@ function Run({
     !live.lives.some((p) => p.who === id && p.died !== undefined);
   const total = slots(w),
     done = w.tick >= total,
-    busy = !!stop,
+    busy = journey.busy,
     pending = w.pending;
   const actor =
     w.people.find((p) => p.who === person && alive(p.who)) ||
@@ -308,51 +333,13 @@ function Run({
     info("");
     go("Journal");
     if (next && n > 1536) {
-      seek(true);
-      play(total);
+      play(total, true);
       return;
     }
     change((d, b) => advance(b, d, n, next));
   };
-  useEffect(() => {
-    if (!stop) return;
-    if (pending || w.tick >= stop || adding) {
-      play(0);
-      return;
-    }
-    const timer = setTimeout(
-      () =>
-        change((d, b) => {
-          const count = Math.min(
-            stop - d.tick,
-            d.society.houses.length
-              ? d.plots.enabled
-                ? d.saga.enabled
-                  ? 3650
-                  : 1536
-                : 512
-              : Math.min(
-                  3072,
-                  Math.max(units(d), Math.ceil((stop - d.tick) / 6)),
-                ),
-          );
-          advance(b, d, count, seeking);
-          if (
-            (seeking && d.log.length > w.log.length) ||
-            d.pending ||
-            d.tick >= stop ||
-            (d.pauseMajor &&
-              d.log.at(-1)?.major &&
-              d.log.at(-1)?.tick === d.tick - 1)
-          )
-            play(0);
-        }, "passage-" + w.path),
-      130,
-    );
-    return () => clearTimeout(timer);
-  });
   function split(tick: number) {
-    play(0);
+    if (busy) return;
     rewind(tick);
     setName(paths.name + " · Variante " + book.worlds.length);
   }
@@ -431,6 +418,7 @@ function Run({
           <section className="wControl storyStack">
             <div className="row wrap">
               <h2 className="fill">
+                {busy ? "Dernier point validé · " : ""}
                 {stamp(book, w)}
                 {w.society.generations
                   ? " · " + elapsedYears(w) + " ans écoulés"
@@ -495,7 +483,6 @@ function Run({
                   disabled={busy || !!pending || done}
                   onClick={() => {
                     go("Journal");
-                    seek(false);
                     play(
                       Math.min(
                         total,
@@ -525,10 +512,7 @@ function Run({
                 Prochain événement
               </button>
               {busy ? (
-                <button className="primary" onClick={() => play(0)}>
-                  <CirclePause />
-                  Pause
-                </button>
+                <small>Calcul en cours · commandes en haut de la fenêtre</small>
               ) : (
                 <button
                   className="primary"
@@ -536,7 +520,6 @@ function Run({
                   onClick={() => {
                     go("Journal");
                     info("");
-                    seek(false);
                     play(range);
                   }}
                 >
@@ -604,6 +587,7 @@ function Run({
                   ["Histoire", ClockHistory],
                   ["Intrigues", Drama],
                   ["Sagas", ScrollText],
+                  ["Mémoire", BookOpen],
                 ] as const
               ).map(([k, Icon]) => (
                 <button
@@ -614,7 +598,8 @@ function Run({
                     k !== "Journal" &&
                     k !== "Histoire" &&
                     k !== "Intrigues" &&
-                    k !== "Sagas"
+                    k !== "Sagas" &&
+                    k !== "Mémoire"
                   }
                   onClick={() => go(String(k))}
                 >
@@ -624,7 +609,9 @@ function Run({
               ))}
             </div>
             {notice && <p role="status">{notice}</p>}
-            {tab === "Sagas" ? (
+            {tab === "Mémoire" ? (
+              <Archives desk={desk} />
+            ) : tab === "Sagas" ? (
               <Sagas
                 desk={desk}
                 locked={busy || !!pending}
@@ -685,6 +672,29 @@ function Run({
                 {policies[w.mode]}{" "}
                 <small>Les protections individuelles restent actives.</small>
               </p>
+              {w.saga.enabled && w.plots.enabled && (
+                <button
+                  disabled={busy || !!pending}
+                  title="Appliquer le même mode aux participants, aux créations et à la direction narrative"
+                  onClick={() =>
+                    change((d) => {
+                      const mode =
+                        d.mode === "C" &&
+                        d.plots.creation === "C" &&
+                        d.saga.director === "C"
+                          ? "B"
+                          : "C";
+                      d.mode = d.plots.creation = d.saga.director = mode;
+                    })
+                  }
+                >
+                  {w.mode === "C" &&
+                  w.plots.creation === "C" &&
+                  w.saga.director === "C"
+                    ? "Revenir au mode B partout"
+                    : "Passer en C pour les trois réglages"}
+                </button>
+              )}
               {w.plots.enabled && (
                 <Creation desk={desk} locked={busy || !!pending} />
               )}
@@ -1009,19 +1019,21 @@ function Journal({
           <p>
             {w.log.length
               ? "Élargis les filtres pour retrouver les autres événements."
-              : w.source === "dur" && slots(w) === 109500
-                ? "Sept caisses reçues, huit expédiées. Parmi les sept pièces, un testament circule déjà. Ouvre Sagas pour suivre les transmissions. Pour parcourir les trois siècles sans arrêt, règle la liberté, la création et la direction sur C."
-                : w.society.generations &&
-                    w.source === "dur" &&
-                    slots(w) === 36500
-                  ? "Huit caisses ont quitté le quai. Dagna n’en a signé que sept. Dans cent ans, qui aura intérêt à ce que le reçu existe encore ? Suis les projets des six organisations dans Intrigues. Pour laisser passer le siècle sans arbitrage, choisis C pour les participants et pour la création de personnages."
-                  : w.society.generations && w.source === "dur"
-                    ? "Dagna a signé pour sept caisses. Nélo en a expédié huit. Sur trente ans, six organisations vont se disputer la preuve. À qui Dagna confiera-t-elle le reçu ? Ouvre Organisations pour préparer les conseils et Histoire pour suivre les héritiers. Le mode B te laisse arbitrer les grands choix."
-                    : w.society.houses.length > 0
-                      ? "Les mandats des organisations sont prêts. Avance le temps pour réunir les conseils. Le mode B suspend le récit aux décisions majeures. Retrouve la carte et les variantes dans Histoire."
-                      : w.source === "dur"
-                        ? "Nélo a promis à Dagna de retrouver la huitième caisse avant la fin du jour 14. Huit personnes se croisent entre le quai, la douane, le dispensaire et la taverne. La suite dépend de leurs initiatives."
-                        : "Les personnages suivent leur routine. Prépare leurs objectifs ou avance jusqu’à leur prochaine rencontre."}
+              : w.source === "dur" && slots(w) === 365000
+                ? "La huitième caisse manque toujours. Observez ce que la première décision du dispensaire change au fil des générations. B suspend le temps pour les arbitrages. Pour une traversée autonome, passez les trois réglages en C. Mémoire donne accès à toutes les archives."
+                : w.source === "dur" && slots(w) === 109500
+                  ? "Sept caisses reçues, huit expédiées. Parmi les sept pièces, un testament circule déjà. Ouvre Sagas pour suivre les transmissions. Pour parcourir les trois siècles sans arrêt, règle la liberté, la création et la direction sur C."
+                  : w.society.generations &&
+                      w.source === "dur" &&
+                      slots(w) === 36500
+                    ? "Huit caisses ont quitté le quai. Dagna n’en a signé que sept. Dans cent ans, qui aura intérêt à ce que le reçu existe encore ? Suis les projets des six organisations dans Intrigues. Pour laisser passer le siècle sans arbitrage, choisis C pour les participants et pour la création de personnages."
+                    : w.society.generations && w.source === "dur"
+                      ? "Dagna a signé pour sept caisses. Nélo en a expédié huit. Sur trente ans, six organisations vont se disputer la preuve. À qui Dagna confiera-t-elle le reçu ? Ouvre Organisations pour préparer les conseils et Histoire pour suivre les héritiers. Le mode B te laisse arbitrer les grands choix."
+                      : w.society.houses.length > 0
+                        ? "Les mandats des organisations sont prêts. Avance le temps pour réunir les conseils. Le mode B suspend le récit aux décisions majeures. Retrouve la carte et les variantes dans Histoire."
+                        : w.source === "dur"
+                          ? "Nélo a promis à Dagna de retrouver la huitième caisse avant la fin du jour 14. Huit personnes se croisent entre le quai, la douane, le dispensaire et la taverne. La suite dépend de leurs initiatives."
+                          : "Les personnages suivent leur routine. Prépare leurs objectifs ou avance jusqu’à leur prochaine rencontre."}
           </p>
         </div>
       )}

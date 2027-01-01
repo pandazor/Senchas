@@ -1,3 +1,4 @@
+import { historyOf } from "./indexes";
 import { type World, type Incident, dayAt, slots, event } from "./worldModel";
 import { type Relic, type Move, type Legacy, move } from "./sagaModel";
 import { valid, snapshot, living, personName } from "./society";
@@ -9,7 +10,7 @@ export function objectsAt(w: World, until = w.tick) {
       .filter((r) => r.since <= until)
       .map((r) => [r.id, structuredClone(r)]),
   );
-  for (const e of w.log) {
+  for (const e of historyOf(w, until).moves) {
     if (e.tick >= until) break;
     if (!e.moves || !valid(e)) continue;
     for (const m of e.moves) {
@@ -140,7 +141,11 @@ export function transfer(
   );
   w.tick++;
 }
-export function inherit(w: World, e: Incident) {
+export function inherit(
+  w: World,
+  e: Incident,
+  state?: ReturnType<typeof snapshot>,
+) {
   const from = e.affair?.subject || "";
   if (!from || e.act !== "Décès" || !valid(e) || !w.saga.enabled) return;
   const to = e.affair!.partner,
@@ -149,23 +154,15 @@ export function inherit(w: World, e: Incident) {
     );
   if (objects.length)
     e.moves = objects.map((r) => movement(w, r, "Héritage", to, "", from));
-  const s = snapshot(w),
+  const s = state ?? snapshot(w),
     heir = s.lives.find((p) => p.who === to);
-  const prior = w.log.flatMap(
+  const prior = historyOf(w).legacies.flatMap(
     (x) =>
       x.legacies
         ?.filter((l) => l.to === from && l.choice !== "Refuser")
         .map((l) => ({ l, x })) || [],
   );
-  const plan = w.log
-    .slice()
-    .reverse()
-    .find(
-      (x) =>
-        x.kind !== "Auteur" &&
-        x.plot?.holder === from &&
-        x.plot.knows.includes(from),
-    );
+  const plan = historyOf(w).plans.get(from);
   const list: Legacy[] = [];
   function pass(
     subject: string,

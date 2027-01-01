@@ -1,6 +1,8 @@
+import { citizen } from "./society";
+import { indexed } from "./indexes";
 import { sagaAgenda, concludeSaga } from "./sagas";
 import { inherit } from "./relics";
-import { plotAgenda, concludePlot, intervention } from "./plots";
+import { plotAgenda, concludePlot, intervention, cadence } from "./plots";
 import { snapshot, applyAffair } from "./society";
 import { collectiveAgenda, collectiveModes, conclude } from "./councils";
 import { localLines } from "./worldDialogue";
@@ -320,9 +322,14 @@ function progress(b: Book, w: World, e: Incident) {
     delta,
   });
 }
-function commit(b: Book, w: World, e: Incident) {
+function commit(
+  b: Book,
+  w: World,
+  e: Incident,
+  state?: ReturnType<typeof snapshot>,
+) {
   if (e.kind !== "Auteur" || e.result !== "Refus") {
-    inherit(w, e);
+    inherit(w, e, state);
     if (e.saga) concludeSaga(b, w, e);
     else if (e.plot) concludePlot(b, w, e);
     else if (e.affair) conclude(b, w, e);
@@ -824,38 +831,80 @@ function agenda(b: Book, w: World, choices?: Incident[]) {
     return e;
   };
 }
+function nextReview(w: World, groups: number) {
+  const year = w.society.yearDays,
+    next = w.tick + 1;
+  const window = groups * 2 + 2,
+    day = next % year;
+  if (
+    day <= window ||
+    day >= year - 1 - window ||
+    w.log.at(-1)?.saga?.stage === "Occasion"
+  )
+    return next;
+  function due(period: number, index: number) {
+    return (
+      next + ((Math.min(index, period - 1) - (next % period) + period) % period)
+    );
+  }
+  return Math.min(
+    due(Math.max(1, Math.min(7, Math.floor(year / 12))), 0),
+    next + year - 1 - window - day,
+    w.plots.enabled ? due(cadence(w), 2) : Infinity,
+    w.saga.enabled ? due(Math.max(2, Math.round(year / 4)), 13) : Infinity,
+  );
+}
 export function advance(b: Book, w: World, count: number, untilEvent = false) {
+  voyage(b, w, count, untilEvent)();
+}
+export function voyage(
+  b: Book,
+  w: World,
+  count: number,
+  untilEvent = false,
+  quantum = Infinity,
+) {
+  const steps = simulate(b, w, count, untilEvent, quantum);
+  const cache = new Map();
+  return () => indexed(w, () => steps.next(), cache);
+}
+function* simulate(
+  b: Book,
+  w: World,
+  count: number,
+  untilEvent: boolean,
+  quantum: number,
+) {
+  let checkpoint = w.tick + quantum;
   const end = Math.min(slots(w), w.tick + count);
   if (w.pending || w.tick >= end) return;
   const state =
     w.society.houses.length || w.plots.enabled ? snapshot(w) : undefined;
-  const journal = new Map<string, Incident[]>();
-  function append(e: Incident) {
-    const k = e.affair?.house;
-    if (!k) return;
-    if (!journal.has(k)) journal.set(k, []);
-    journal.get(k)!.push(e);
-  }
-  for (const e of w.log) append(e);
   const chooseAgenda = () =>
-    state &&
-    w.people.every((p) =>
-      state.lives.some((l) => l.who === p.who && l.died !== undefined),
-    )
-      ? () => undefined
+    state && w.people.every((p) => citizen(state, p.who)?.died !== undefined)
+      ? undefined
       : agenda(b, w);
   let choose = chooseAgenda();
   while (w.tick < end) {
+    if (w.tick >= checkpoint) {
+      yield state;
+      checkpoint = w.tick + quantum;
+    }
     const e =
       (state &&
         (sagaAgenda(b, w, state, where) ||
           plotAgenda(b, w, state) ||
           (w.society.houses.length
-            ? collectiveAgenda(b, w, state, journal)
+            ? collectiveAgenda(b, w, state)
             : undefined))) ||
-      choose();
+      choose?.();
     if (!e) {
-      w.tick++;
+      // Only skip dates when every individual agenda is exhausted. Date calendars,
+      // directed events and sub-day schedules still run one tick at a time.
+      w.tick =
+        !choose && state && w.clock === "Jour" && units(w) === 1
+          ? Math.min(end, nextReview(w, state.houses.length))
+          : w.tick + 1;
       continue;
     }
     const modes =
@@ -898,8 +947,7 @@ export function advance(b: Book, w: World, count: number, untilEvent = false) {
       w.pending = e;
       return;
     }
-    commit(b, w, e);
-    append(e);
+    commit(b, w, e, state);
     if (state && e.affair) applyAffair(state, e);
     if (untilEvent || (e.major && w.pauseMajor)) return;
     if (

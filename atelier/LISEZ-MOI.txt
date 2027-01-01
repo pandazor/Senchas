@@ -1,4 +1,4 @@
-SILLAGE 0.17.0 bêta 1   •   Atelier narratif hors ligne
+SILLAGE 0.18.0 bêta 1   •   Atelier narratif hors ligne
 
 PREMIÈRE OUVERTURE
 • Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
@@ -11,6 +11,16 @@ PREMIÈRE OUVERTURE
 • Cliquez sur la plume en haut à gauche pour retrouver la Bibliothèque
   d’auteur. Mes livres permet de créer un projet ou d’ouvrir un fichier.
   Exemples ouvre une copie indépendante à essayer sans compte ni IA.
+
+DÛR SUR MILLE ANS
+Dans Bibliothèque → Premiers pas, choisissez Simuler un monde. Ouvrez
+Dûr sur 1 000 ans dans Vie du monde. B laisse les décisions majeures à
+l’auteur. Pour une traversée autonome, passez les trois réglages en C.
+Vous pouvez lire d’autres espaces pendant le calcul. Examiner vous rend
+la main. Attendez Enregistré avant de fermer l’atelier.
+Dans Aide et diagnostic, la vérification des versions sur GitHub reste
+facultative. Le téléchargement est manuel. Le fichier Guide-beta.md
+contient le parcours de test et les questions pour les premiers lecteurs.
 
 REPRENDRE UN PROJET EXISTANT
 1. Dans l’ancienne fenêtre, attendez Enregistré, cliquez sur Exporter

@@ -21,19 +21,26 @@ Le ZIP Windows transporte le programme. Les projets sont conservés dans le prof
 1. Dans l’ancienne version, attendre **Enregistré** puis cliquer sur **Exporter**. Garder ce JSON d’auteur dans un dossier distinct et fermer l’ancienne fenêtre.
 2. Sur le Web, rouvrir le fichier HTML au même endroit dans le même navigateur et le même profil. Si le livre est déjà présent, continuer directement. Le bureau possède sa propre bibliothèque.
 3. Pour transférer le projet, cliquer sur la plume en haut à gauche, puis **Mes livres → Ouvrir un fichier**. Choisir le JSON ou le fichier `.sillage`. L’original reste intact. Le bureau accepte également un chemin de projet au démarrage.
-4. Vérifier le texte le plus récent, les annotations et la dernière édition. Sauvegarder une copie `.sillage` sur un autre support. Pour revenir à 0.14, utiliser le JSON d’origine dans une copie séparée.
+4. Vérifier le texte le plus récent, les annotations et la dernière édition. Sauvegarder une copie `.sillage` sur un autre support. Pour revenir à la version précédente, utiliser le JSON d’origine dans une copie séparée.
 
 Un fichier `.sillage` est une archive ZIP structurée avec manifeste, projet et images. Sillage contrôle son intégrité et son format. Ne pas la recompresser avec un autre outil. La limite est de 192 Mio par fichier et 5 000 images distinctes extraites. Le projet JSON ou `.sillage` comprend les notes privées et les secrets. Partager les formats de publication avec les lecteurs. Les réglages de l’interface, la connexion IA et les autres points de restauration restent sur la machine.
 
 ![Première ouverture avec choix de profil, import et exemples](bibliotheque.png)
 
-## Les cinq entrées de la bibliothèque
+## Les six entrées de la bibliothèque
 
 - **Mes livres** permet de continuer, chercher, mettre en favori, dupliquer, archiver et désarchiver. Le statut résume le stade du manuscrit. Archiver conserve le projet.
 - **Exemples** ouvre une copie indépendante. Explorer les deux éditions de Dûr, la succession du **Trône de cendre**, les personnages de **La dernière auberge** ou les trois choix du **Passage du Nord**.
 - **Sauvegardes** permet de nommer un point avant une réécriture, comparer les textes et titres des passages et **Restaurer une copie**. Une copie contient aussi les autres données du projet.
 - **Espaces** règle les onglets et l’objectif de mots pour la séance de concentration. Les profils Romancier, Créateur d’univers, Scénariste de jeux, Expérimentateur et Historien donnent accès aux outils utiles pour démarrer. Expert réaffiche tous les onglets.
 - **Intelligence artificielle** donne accès à la connexion et aux modèles par usage. Le guide de l’atelier s’ouvre aussi avec **Ctrl+K**.
+- **Aide et diagnostic** réunit la version, les compteurs du projet, le stockage et les indications de reprise. Le fichier technique à partager exclut le texte, les noms de livres, les clés, les adresses et les chemins. La place libre dépend des informations fournies par le système.
+
+Le volet **Premiers pas** se trouve dans la bibliothèque. [Essayer les six activités](essai-beta.md).
+
+### Mises à jour
+
+Par défaut, le programme ne recherche aucune version en ligne. **Vérifier maintenant** interroge GitHub une fois. **Vérifier au lancement, y compris les bêtas** active les contrôles au démarrage. Décochez cette option pour revenir au fonctionnement manuel. Un avis propose la page de téléchargement. L’installation reste manuelle. Si le dépôt est privé, indisponible ou inaccessible, le contrôle peut échouer. L’atelier reste utilisable.
 
 ## Protéger ses textes
 
@@ -81,29 +88,35 @@ Le HTML de développement `build/atelier/Sillage.html` conserve le catalogue du 
 | Windows x64 | `npm run desktop -- --bundles nsis` | `python tools/release.py --platform windows` |
 | Web seul | Déjà construit | `python tools/release.py --platform web` |
 
-Les sorties vont dans `release/`. Vérifier les fichiers avec `sha256sum -c SHA256SUMS` depuis ce dossier ou comparer `Get-FileHash -Algorithm SHA256` avec l’empreinte publiée. Les empreintes détectent les écarts avec les fichiers de référence.
+Les sorties vont dans `release/<version>/`. Vérifier les fichiers avec `sha256sum -c SHA256SUMS` depuis ce dossier ou comparer `Get-FileHash -Algorithm SHA256` avec l’empreinte publiée. Les empreintes détectent les écarts avec les fichiers de référence.
 
-Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenche manuellement ou sur un tag de version. Il construit des artefacts par plateforme et ne publie aucune release. Avant de diffuser, contrôler chaque installation dans un profil vierge, l’ouverture d’un projet existant, la reprise après fermeture, la connexion IA sur le matériel cible et le retour à l’ancienne version. Joindre les guides, licences et sources correspondant à la version distribuée.
+Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenche manuellement ou sur un tag de version. Il construit les deux plateformes, contrôle les empreintes et rassemble les cinq téléchargements, les sources et les deux guides dans l’artefact `Sillage-brouillon`. Ses permissions restent en lecture. La publication sur GitHub demande une action distincte.
 
+## Essais sur mille ans
 
-## Bilan de la bêta 1
+Les trois livres partent du même univers et de la même graine. Seule la politique initiale change. Les trois réglages d’autonomie sont en C pour aller au bout sans intervention. Les exemples interactifs démarrent en B.
 
-La reprise a été vérifiée sur une copie de test de **Dûr · édition définitive**. Dans un profil Chromium isolé, Sillage 0.14.0 a enregistré une épreuve avec signet. Après le changement de version au même emplacement, le JSON exporté a été comparé au contenu d’origine. La copie de bureau a ensuite été ouverte depuis son fichier `.sillage`, fermée et relancée sans argument. Le fichier de travail obtenu lors de ces deux lancements était identique octet pour octet à l’archive importée.
+| Première décision | 300 ans | 1 000 ans | Faits | Personnes en vie / recensées | Groupes actifs | Successions | Alliances | Guerres |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Former les soignants | 2,96 s | 15,22 s | 44 851 | 366 / 2 645 | 30 | 2 072 | 103 | 0 |
+| Unir les quais | 4,04 s | 16,95 s | 44 851 | 366 / 2 645 | 30 | 2 072 | 104 | 0 |
+| Fermer le port | 2,86 s | 14,33 s | 41 520 | 336 / 2 321 | 29 | 1 831 | 93 | 0 |
 
-![Retour dans Manuscrit après redémarrage de l’AppImage de test](reprise-dur.png)
+Mesures locales du moteur seul, avec 365 000 jours simulés. Le temps de sérialisation, le rendu et le chargement du projet s’ajoutent dans l’application. Les deux premières politiques donnent des populations très proches. Aucune guerre n’est apparue dans ces essais. Un monde plus conflictuel reste à étudier avant de conclure sur l’équilibrage.
 
-| Vérification locale | Résultat |
-|---|---|
-| Compilation, TypeScript, ESLint, 162 tests unitaires | Réussis |
-| Chromium, 16 parcours historiques et 1 parcours Web portable | Réussis, y compris les migrations, un fichier tronqué, le conflit entre fenêtres et l’API simulée |
-| Tests Rust | 2 réussis, avec écriture partielle simulant un disque plein et protection contre la modification externe |
-| AppImage x64 | Ouverture sur écran virtuel sous Debian 12 dans un conteneur de test, extraction au lancement |
-| DEB et paquets Windows | Contenu et empreintes contrôlés. Installation sur machines cibles à tester. Compilation Windows croisée depuis Linux, sans signature |
-| Projet de charge | 500 000 mots, 2 000 fiches, 500 PNG distincts et 10 000 événements. Archive de 29 753 270 octets. Environ 4,1 secondes par opération de lecture ou écriture dans le test local |
-| Organisations | 100 organisations actives sur une courte période |
-| Chronique familiale | 1 000 ans avec sauvegarde et reprise à 500 ans. 2 670 faits observés |
-| Sagas de Dûr | Parcours de 300 ans validé. Un essai supplémentaire au pas journalier en mode C a dépassé le budget de dix minutes. À 750 ans, le journal atteignait 28 682 faits. Les mille ans avec toutes les intrigues de Dûr restent à valider |
+Pour reproduire, exécuter `npm run test:millennium`. Le test vérifie les dates et recharge chaque archive à 500 et 1 000 ans. Sur le premier scénario, il compare les actions, dates, résultats, motifs et scores des 12 645 premiers faits avec la référence 0.17. Pour conserver les trois projets, définir `OUT` avec le chemin d’un dossier vide avant la commande. Prévoir au moins 300 Mio pour les archives seules.
 
-Ces mesures concernent des scénarios distincts. La charge dépend du nombre d’actions, des images et des intrigues simultanées. Les longs traitements peuvent momentanément bloquer la saisie. Préférer des étapes courtes et des points de restauration pour les simulations denses.
+## Vérifications de la bêta 0.18
 
-À vérifier avant la diffusion générale sur des postes réels, particulièrement sous Windows, avec un serveur LM Studio et avec le workflow GitHub Actions. Aucun projet personnel n’a servi à ces essais.
+- Les parcours Chromium couvrent le passage de 0.17 à 0.18, la lecture hors ligne, l’interruption et la reprise, le diagnostic et une réponse simulée du service de versions.
+- La reprise d’une épreuve de Dûr avec signet a été vérifiée au redémarrage de l’AppImage dans un profil de test sous Debian 12, avec extraction au lancement.
+- Le test de charge associe 500 000 mots, 2 000 fiches, 500 PNG et 10 000 événements. L’archive de 29 753 270 octets a demandé 732 ms à l’export et 769 ms à la lecture sur le poste de test. L’écriture physique et les copies de sécurité dépendent du stockage.
+- Les tests Rust couvrent l’écriture interrompue et les modifications externes. Le programme conserve les points validés. Un arrêt brutal peut perdre les progrès en cours depuis le dernier enregistrement.
+- Les paquets Windows ont été compilés depuis Linux, sans signature. Le lancement sur Windows, l’installation du DEB sur machine cible, les mises à niveau, le contrôle des versions en ligne, le workflow distant et la connexion réelle à LM Studio restent à vérifier.
+
+## Avant la mise en ligne
+
+1. Faire relire le [brouillon](beta.md) et effectuer le [parcours de test](essai-beta.md). Vérifier sur chaque système une installation vierge, la reprise, la désinstallation et le retour à l’ancienne version.
+2. Préserver le guide illustré de `main` et ses captures lors du rapprochement des branches. Actualiser les anciennes instructions d’installation et de connexion.
+3. Vérifier la visibilité du dépôt et son historique. Le dépôt de développement contient des intrigues du jeu. Diffuser seulement les paquets publics et leurs sources contrôlées. Une archive de sources filtrée ne retire aucun fichier de l’historique Git.
+4. Recompiler depuis les sources de la version retenue. Contrôler les licences, la version, les huit empreintes et les deux modes hors ligne et connecté. Réserver la création du tag et la publication de la préversion à la validation finale.

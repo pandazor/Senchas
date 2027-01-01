@@ -137,16 +137,40 @@ export function age(w: World, p: Life, t = w.tick) {
     )
   );
 }
+// Appending children is the only structural change to a reconstructed population.
+const offspring = new WeakMap<State, Map<string, Life[]>>();
+function remember(map: Map<string, Life[]>, l: Life) {
+  for (const k of new Set(l.parents)) {
+    if (!map.has(k)) map.set(k, []);
+    map.get(k)!.push(l);
+  }
+}
+export function childrenOf(s: State, k: string) {
+  const map = offspring.get(s);
+  return map
+    ? (map.get(k) ?? [])
+    : s.lives.filter((x) => x.parents.includes(k));
+}
+const census = new WeakMap<State, Map<string, Life>>();
+export function citizen(s: State, k: string) {
+  return census.has(s)
+    ? census.get(s)!.get(k)
+    : s.lives.find((l) => l.who === k);
+}
+function aliveAt(s: State, who: string) {
+  const l = citizen(s, who);
+  return l && living(l);
+}
 export function roster(s: State, h: House) {
   return h.members.filter(
     (m) =>
       (m.start ?? -Infinity) <= s.at &&
       (m.end ?? Infinity) >= s.at &&
-      s.lives.some((l) => l.who === m.who && living(l)),
+      aliveAt(s, m.who),
   );
 }
 export const personName = (s: State, k: string, book?: Book) =>
-  s.lives.find((p) => p.who === k)?.name ||
+  citizen(s, k)?.name ||
   s.houses.find((h) => h.id === k)?.name ||
   book?.cards.find((c) => c.id === k)?.name ||
   "Sans titulaire";
@@ -198,9 +222,7 @@ export function weight(h: House, l: Life, m: Member, years: number) {
   }
 }
 export function heirs(w: World, s: State, h: House, exclude = "") {
-  const children = s.lives
-    .filter((p) => p.parents.includes(exclude))
-    .map((p) => p.who);
+  const children = childrenOf(s, exclude).map((p) => p.who);
   function score(l: Life) {
     const m = h.members.find((m) => m.who === l.who)!;
     const family = ["Héréditaire", "Patriarcat", "Matriarcat"].includes(
@@ -288,11 +310,14 @@ export function applyAffair(s: State, e: Incident) {
           h.members.push({ ...m, privileged: false });
     }
   }
-  const l = s.lives.find((l) => l.who === a.subject),
-    p = s.lives.find((l) => l.who === a.partner);
+  const l = citizen(s, a.subject),
+    p = citizen(s, a.partner);
   if (a.child) {
     const child = structuredClone(a.child);
     s.lives.push(child);
+    census.get(s)?.set(child.who, child);
+    const families = offspring.get(s);
+    if (families) remember(families, child);
     const kin = {
       ...member(child.who),
       role:
@@ -307,12 +332,12 @@ export function applyAffair(s: State, e: Incident) {
     if (e.act === "Décès") {
       l.died = e.tick;
       h.population = Math.max(0, h.population - 1);
-      const heir = s.lives.find((q) => q.who === a.partner);
+      const heir = citizen(s, a.partner);
       if (heir) {
         heir.wealth += l.wealth;
         l.wealth = 0;
       }
-      const widow = s.lives.find((q) => q.who === l.partner);
+      const widow = citizen(s, l.partner);
       if (widow) widow.partner = "";
       l.partner = "";
       for (const g of s.houses) {
@@ -382,6 +407,10 @@ export function snapshot(w: World, t = w.tick): State {
     at,
     tick: through,
   };
+  const families = new Map<string, Life[]>();
+  for (const l of lives) remember(families, l);
+  offspring.set(s, families);
+  census.set(s, new Map(lives.map((l) => [l.who, l])));
   for (const e of w.log) if (e.tick < through && e.affair) applyAffair(s, e);
   for (const h of s.houses)
     h.records = h.records.filter((r) => r.since <= through);

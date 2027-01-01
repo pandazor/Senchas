@@ -1,3 +1,5 @@
+import { citizen, childrenOf } from "./society";
+import { historyOf, projection } from "./indexes";
 import { objectsAt } from "./relics";
 import { personalPressures, leak, investigation, naming } from "./plotHooks";
 import { type Book } from "./model";
@@ -24,10 +26,10 @@ export type Dossier = { id: string; plan: Plan; events: Turn[]; last: Turn };
 export const ongoing = (d: Dossier) =>
   ["Active", "Dormante"].includes(d.last.plot.status);
 // The journal is the only persistent plot state. A fork has no knowledge of future events.
-export function dossiers(w: World, through = w.tick) {
-  const all = new Map<string, Dossier>();
-  for (const e of w.log) {
-    if (e.tick >= through || !e.plot || e.kind === "Auteur") continue;
+const plans = projection(
+  () => new Map<string, Dossier>(),
+  (all, e) => {
+    if (!e.plot || e.kind === "Auteur") return;
     const p = e.plot;
     if (p.start)
       all.set(p.id, { id: p.id, plan: p.start, events: [], last: e as Turn });
@@ -36,8 +38,10 @@ export function dossiers(w: World, through = w.tick) {
       d.events.push(e as Turn);
       d.last = e as Turn;
     }
-  }
-  return [...all.values()];
+  },
+);
+export function dossiers(w: World, through = w.tick) {
+  return [...plans(w, through).values()];
 }
 export function plotView(d: Dossier, observer: string) {
   return d.events.flatMap((e) => {
@@ -63,7 +67,7 @@ export function period(w: World) {
     ? units(w)
     : (w.clock === "Date" ? 365 : w.society.yearDays) * units(w);
 }
-function cadence(w: World) {
+export function cadence(w: World) {
   if (w.clock === "Chapitre" && w.plots.density !== "Personnalisé") return 2;
   const days = {
     Paisible: 145,
@@ -146,12 +150,11 @@ function available(w: World, s: State, k: string) {
     return false;
   const h = s.houses.find((h) => h.id === k);
   if (h) return h.enabled && !h.shield && h.since <= w.tick;
-  const l = s.lives.find((p) => p.who === k);
+  const l = citizen(s, k);
   if (l && (!living(l) || l.protected || age(w, l) < rule(w, l).adult))
     return false;
   if (!w.people.some((p) => p.who === k)) return !!l;
-  if (w.log.some((e) => e.actor === k && valid(e) && e.act === "Disparaître"))
-    return false;
+  if (historyOf(w).missing.has(k)) return false;
   if (l) return living(l) && !l.protected && age(w, l) >= rule(w, l).adult;
   return w.people.some((p) => p.who === k);
 }
@@ -160,6 +163,23 @@ function contact(w: World, s: State, h: House) {
     available(w, s, k),
   );
 }
+const grievances = projection(
+  () => ({
+    deaths: new Map<string, Incident>(),
+    conflicts: new Map<string, Incident>(),
+  }),
+  ({ deaths, conflicts }, e) => {
+    if (valid(e) && e.act === "Décès" && e.affair?.partner)
+      deaths.set(e.affair.partner, e);
+    if (
+      !e.plot &&
+      e.kind !== "Auteur" &&
+      (e.result === "Refus" || e.result === "Échec")
+    )
+      for (const k of [e.actor, e.target])
+        if (k && witness(e, k)) conflicts.set(k, e);
+  },
+);
 function witness(e: Incident, id: string) {
   if (!e.private) return true;
   if (e.plot) return e.plot.knows.includes(id);
@@ -169,14 +189,7 @@ function witness(e: Incident, id: string) {
 }
 function trigger(w: World, s: State, d: Drive, holder: string) {
   if (w.saga.enabled) {
-    const inherited = latest(
-      w,
-      (e) =>
-        !!e.legacies?.some(
-          (l) =>
-            l.to === holder && l.choice !== "Refuser" && l.choice !== "Oubli",
-        ),
-    );
+    const inherited = historyOf(w).transmitted.get(holder);
     const l = inherited?.legacies?.find(
       (l) => l.to === holder && l.choice !== "Refuser",
     );
@@ -214,8 +227,7 @@ function trigger(w: World, s: State, d: Drive, holder: string) {
   const g = w.people
     .find((p) => p.who === holder)
     ?.goals.find(
-      (g) =>
-        (g.since ?? -Infinity) <= s.at && !w.log.some((e) => e.goal === g.id),
+      (g) => (g.since ?? -Infinity) <= s.at && !historyOf(w).goals.has(g.id),
     );
   return g ? { cause: "Objectif en suspens · " + g.title } : undefined;
 }
@@ -230,8 +242,8 @@ function impulses(w: World, s: State, ds: Dossier[]) {
       (e) =>
         valid(e) &&
         !e.plot &&
-        w.tick - e.tick < period(w) * 2 &&
         e.affair?.other === h.id &&
+        w.tick - e.tick < period(w) * 2 &&
         witness(e, h.id) &&
         ["Embargo", "Guerre", "Espionnage"].includes(e.act),
       period(w) * 2,
@@ -266,19 +278,7 @@ function impulses(w: World, s: State, ds: Dossier[]) {
         .map((p) => p.who),
     ]),
   ];
-  const deaths = new Map<string, Incident>(),
-    conflicts = new Map<string, Incident>();
-  for (const e of w.log) {
-    if (valid(e) && e.act === "Décès" && e.affair?.partner)
-      deaths.set(e.affair.partner, e);
-    if (
-      !e.plot &&
-      e.kind !== "Auteur" &&
-      (e.result === "Refus" || e.result === "Échec")
-    )
-      for (const k of [e.actor, e.target])
-        if (k && witness(e, k)) conflicts.set(k, e);
-  }
+  const { deaths, conflicts } = grievances(w);
   for (const k of agents) {
     if (!available(w, s, k)) continue;
     const death = deaths.get(k),
@@ -355,7 +355,7 @@ function launch(b: Book, w: World, s: State, ds: Dossier[], counter?: Dossier) {
           !roster(s, h).some((m) => m.who === r.holder),
       );
       if (!house) continue;
-      const l = s.lives.find((p) => p.who === r.holder);
+      const l = citizen(s, r.holder);
       const purpose =
         l && l.honor >= 4
           ? "Protection"
@@ -424,7 +424,7 @@ function launch(b: Book, w: World, s: State, ds: Dossier[], counter?: Dossier) {
     if (!seed && !opts.drives.includes(d)) continue;
     if (
       !counter &&
-      w.log.some(
+      historyOf(w).vetoes.some(
         (e) =>
           e.kind === "Auteur" &&
           e.plot?.start?.owner === d.owner &&
@@ -529,6 +529,16 @@ export function stepCost(p: Plan, t: Step) {
         : 4
       : 2;
 }
+const decisions = projection(
+  () => new Map<string, Incident[]>(),
+  (map, e) => {
+    if (e.saga?.stage === "Décision" && e.kind !== "Auteur")
+      for (const id of new Set(e.saga.plots)) {
+        if (!map.has(id)) map.set(id, []);
+        map.get(id)!.push(e);
+      }
+  },
+);
 function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
   const p = d.plan,
     prev = d.last.plot;
@@ -549,9 +559,14 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
     knows: [prev.holder, ...(house ? [house.id] : [])],
   };
   const effects: Incident[] = [];
-  if (w.saga.enabled)
-    for (let i = w.log.length - 1; i >= 0 && w.log[i].tick > d.last.tick; i--) {
-      const e = w.log[i];
+  if (w.saga.enabled) {
+    const recent = decisions(w).get(d.id) ?? [];
+    for (
+      let i = recent.length - 1;
+      i >= 0 && recent[i].tick > d.last.tick;
+      i--
+    ) {
+      const e = recent[i];
       if (
         e.saga?.stage !== "Décision" ||
         e.kind === "Auteur" ||
@@ -561,6 +576,7 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
       effects.push(e);
       t.risk = norm(t.risk + (e.saga.risk[e.saga.plots.indexOf(d.id)] || 0));
     }
+  }
   const next = (act: string, what: string, why: string, major = false) => {
     const e = make(w, p, t, act, what, why, d.last.id, major);
     if (effects.length) e.causes = effects.map((k) => k.id);
@@ -607,15 +623,12 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
       : "";
   if (missing || replacement) {
     if (!p.inherit) return end("Le projet ne se transmet pas.");
-    const death = latest(
-      w,
-      (e) => e.act === "Décès" && valid(e) && e.affair?.subject === t.holder,
-    );
+    const death = historyOf(w).obituaries.get(t.holder);
     const successor = [
       replacement,
       death?.affair?.partner,
       ...(house ? heirs(w, s, house, t.holder).map((l) => l.who) : []),
-      ...s.lives.filter((l) => l.parents.includes(t.holder)).map((l) => l.who),
+      ...childrenOf(s, t.holder).map((l) => l.who),
     ].find((k) => k && k !== p.target && k !== t.holder && available(w, s, k));
     if (!successor) {
       if (prev.status !== "Dormante")
@@ -626,7 +639,7 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
     }
     t.holder = successor;
     t.knows = [successor, ...(house ? [house.id] : [])];
-    const heir = s.lives.find((l) => l.who === successor);
+    const heir = citizen(s, successor);
     if (heir && !rule(w, heir).inherit)
       return end("Cette lignée ne transmet pas ses obligations.");
     const inheritance =
@@ -678,6 +691,7 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
           [e.affair?.house, e.affair?.other].some(
             (k) => k && [p.owner, p.target].includes(k),
           ),
+        w.tick - d.last.tick,
       );
     if (!discovery) {
       if (w.tick - d.last.tick >= period(w) * 50)
@@ -741,13 +755,13 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
     );
     const expert = friends.find(
       (k) =>
-        s.lives.find((l) => l.who === k)?.education.includes(p.skill) ||
+        citizen(s, k)?.education.includes(p.skill) ||
         house?.members
           .find((m) => m.who === k)
           ?.role.toLocaleLowerCase()
           .includes(p.skill),
     );
-    const refused = w.log.some(
+    const refused = historyOf(w).vetoes.some(
       (e) => e.plot?.id === t.id && e.kind === "Auteur" && e.plot.hire,
     );
     if (
@@ -758,7 +772,7 @@ function nextStep(w: World, s: State, ds: Dossier[], d: Dossier) {
       !p.counter &&
       !refused &&
       w.plots.creation !== "A" &&
-      w.log.filter((e) => valid(e) && e.plot?.hire).length < w.plots.maxHires
+      historyOf(w).hires < w.plots.maxHires
     ) {
       const first = [
         "Lys",
@@ -970,7 +984,7 @@ export function plotAgenda(b: Book, w: World, s: State) {
   s.tick = w.tick;
   const ds = dossiers(w),
     active = ds.filter(ongoing);
-  const blocked = w.log.filter((e) => e.plot && e.kind === "Auteur");
+  const blocked = historyOf(w).vetoes;
   const limit = w.plots.cap;
   const due = active
     .filter((d) => d.last.plot.due <= w.tick)
@@ -1015,9 +1029,7 @@ export function concludePlot(b: Book, w: World, e: Incident) {
   const rows = trackOf(b, { path: w.path }).rows;
   const agents = b.cards.filter((c) => c.agent);
   recordAside(b, w, e, "Une demande de service");
-  const plan =
-    t.start ||
-    w.log.find((v) => v.plot?.id === t.id && v.plot.start)?.plot?.start;
+  const plan = t.start || plans(w).get(t.id)?.plan;
   const other =
     t.defector || e.target || (plan?.counter ? undefined : plan?.target);
   if (e.target && agents.some((c) => c.id === e.target) && e.lines.length)

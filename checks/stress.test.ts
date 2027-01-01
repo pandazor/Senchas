@@ -41,8 +41,7 @@ function thumbnail(id: number) {
     ]).toString("base64")
   );
 }
-import { stdout } from "node:process";
-const log = (...args: unknown[]) => stdout.write(args.join(" ") + "\n");
+const log = (...args: unknown[]) => console.log(...args);
 it("roman, fiches, illustrations et chronologie dans une même archive", () => {
   const b = blank("Les îles d’Öst · 北海 · ليل");
   for (let i = 0; i < 100; i++) {

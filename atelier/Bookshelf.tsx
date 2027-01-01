@@ -1,3 +1,5 @@
+import { Help, Welcome, trails } from "./Help";
+import { LifeBuoy } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Archive,
@@ -61,6 +63,7 @@ const sections = [
   "Sauvegardes",
   "Espaces",
   "Intelligence artificielle",
+  "Aide et diagnostic",
 ];
 const labels = [
   "Intervalle (min)",
@@ -69,7 +72,14 @@ const labels = [
   "Semaines",
   "Mois",
 ];
-const icons = [Library, BookOpen, Clock3, SlidersHorizontal, Sparkles];
+const icons = [
+  Library,
+  BookOpen,
+  Clock3,
+  SlidersHorizontal,
+  Sparkles,
+  LifeBuoy,
+];
 const showDate = (v: number) =>
   v
     ? new Date(v).toLocaleString("fr-FR", {
@@ -88,7 +98,11 @@ export function Bookshelf({
   cfg,
   connect,
   first,
+  failure,
+  interrupted,
 }: {
+  failure: boolean;
+  interrupted: boolean;
   doc: Document;
   ready: boolean;
   revision: string;
@@ -198,12 +212,45 @@ export function Bookshelf({
             {message}
           </div>
         )}
+        {section === 5 && (
+          <Help
+            book={book}
+            connected={!!cfg.model}
+            auto={settings.updates}
+            toggle={(updates) => apply({ ...settings, updates })}
+            interrupted={interrupted}
+            dir={dir}
+            recover={() => goto(2)}
+            failure={failure}
+          />
+        )}
+        {section === 0 && (
+          <Welcome
+            ready={ok}
+            open={(i) => {
+              const [title, , tab] = trails[i];
+              if (tab === -1) {
+                goto(1);
+                return;
+              }
+              const profile = [
+                "Romancier",
+                "Créateur d’univers",
+                "Expérimentateur",
+                "Expérimentateur",
+                "Scénariste de jeux",
+              ][i];
+              apply({ ...settings, profile, tabs: filterTabs(profile) });
+              create(blank(name.trim() || title), tab);
+            }}
+          />
+        )}
         {section === 0 && (
           <>
             <div className="shelfIntro">
               <div>
                 <small className="eyebrow">
-                  Sillage · {desktop ? "Bureau" : "Web portable"} · 0.17 bêta
+                  Sillage · {desktop ? "Bureau" : "Web portable"} · 0.18 bêta
                 </small>
                 <h2>
                   {first

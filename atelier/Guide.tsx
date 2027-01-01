@@ -73,8 +73,8 @@ export const tabs = [
     title: "Vie du monde",
     icon: Orbit,
     task: "Simuler des années et des intrigues",
-    help: "Démarrez une simulation ou un exemple de Dûr. Avancez par petites étapes en mode B. Examinez les décisions en attente, puis suivez les intrigues et leurs croisements dans les sagas.",
-    keys: "familles clan héritiers générations autonomie",
+    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue.",
+    keys: "familles clan héritiers générations autonomie millénaire mémoire archives",
   },
   {
     title: "Manuscrit",

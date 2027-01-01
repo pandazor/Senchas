@@ -1,3 +1,5 @@
+import { citizen, childrenOf } from "./society";
+import { historyOf } from "./indexes";
 import { type Book, id } from "./model";
 import { type World, type Incident, units, dayAt, event } from "./worldModel";
 import {
@@ -106,7 +108,7 @@ function pickVotes(
     "Absorption",
   ].includes(g.act);
   for (const m of roster(s, h)) {
-    const p = s.lives.find((l) => l.who === m.who)!;
+    const p = citizen(s, m.who)!;
     if (
       age(w, p) < rule(w, p).adult ||
       protectedLife(w, p) ||
@@ -134,14 +136,7 @@ function pickVotes(
     const informed =
       w.signals.some(
         (x) => x.from === m.who && x.at <= s.at && x.certainty >= 3,
-      ) ||
-      w.log.some(
-        (e) =>
-          e.news &&
-          e.result === "Réussite" &&
-          e.target === m.who &&
-          e.news.certainty >= 3,
-      );
+      ) || historyOf(w).informed.has(m.who);
     const caution = risky && informed ? 2 : 0;
     const priority = risky
       ? trait(h, "Agressivité") - trait(h, "Honneur")
@@ -395,7 +390,7 @@ function proposal(
     ["Espionnage", "Insurrection", "Vol", "Falsification"].includes(act);
   const members = roster(s, h);
   const qualified = members.filter((m) => {
-    const l = s.lives.find((p) => p.who === m.who)!;
+    const l = citizen(s, m.who)!;
     return (
       !protectedLife(w, l) &&
       age(w, l) >= rule(w, l).adult &&
@@ -416,9 +411,9 @@ function proposal(
   });
   const adults = (org: House) =>
     roster(s, org)
-      .map((m) => s.lives.find((l) => l.who === m.who)!)
+      .map((m) => citizen(s, m.who)!)
       .filter((l) => age(w, l) >= rule(w, l).adult && !protectedLife(w, l));
-  const authority = s.lives.find((p) => p.who === delegate);
+  const authority = citizen(s, delegate);
   if (
     major &&
     authority &&
@@ -505,12 +500,7 @@ function proposal(
   if (act === "Scission") {
     const defectors = members
       .filter(
-        (m) =>
-          m.who !== h.leader &&
-          !protectedLife(
-            w,
-            s.lives.find((p) => p.who === m.who)!,
-          ),
+        (m) => m.who !== h.leader && !protectedLife(w, citizen(s, m.who)!),
       )
       .sort((a, b) => a.loyalty - b.loyalty);
     if (!defectors.length || s.houses.length >= 30) return;
@@ -613,15 +603,7 @@ function proposal(
   a.outcome = note;
   const parent = g.after
     ? w.log.find((e) => e.affair?.mandate === g.after)
-    : w.log
-        .slice()
-        .reverse()
-        .find(
-          (e) =>
-            e.affair &&
-            valid(e) &&
-            [e.affair.house, e.affair.other].includes(h.id),
-        );
+    : historyOf(w).parents.get(h.id);
   const reason = [
     h.system === "Personnalisé" ? h.custom : h.system,
     "priorité " + g.importance + "/5",
@@ -660,8 +642,7 @@ function kin(s: State, l: Life, r: Life) {
   function ancestors(p: Life) {
     const known = new Set([p.who]);
     for (const k of known)
-      for (const id of s.lives.find((l) => l.who === k)?.parents || [])
-        known.add(id);
+      for (const id of citizen(s, k)?.parents || []) known.add(id);
     return known;
   }
   const right = ancestors(r);
@@ -695,7 +676,7 @@ function yearly(w: World, s: State, h: House, year: number) {
     });
   };
   for (const m of w.society.generations ? members : []) {
-    const l = s.lives.find((p) => p.who === m.who)!,
+    const l = citizen(s, m.who)!,
       r = rule(w, l);
     if (
       protectedLife(w, l) ||
@@ -708,23 +689,12 @@ function yearly(w: World, s: State, h: House, year: number) {
       s.houses.some((g) => g.shield && g.members.some((x) => x.who === l.who))
     )
       continue;
-    if (
-      w.log.some(
-        (e) =>
-          e.affair?.year === year &&
-          e.affair.subject === l.who &&
-          e.act === "Décès",
-      )
-    )
-      continue;
+    if (historyOf(w).deaths.get(l.who) === year) continue;
     const natural = age(w, l) >= r.lifespan;
     if (!natural && chance(w, members.indexOf(m) + 84) >= r.accident) continue;
     const heir = r.inherit
-      ? s.lives
-          .filter(
-            (p) =>
-              living(p) && p.parents.includes(l.who) && !protectedLife(w, p),
-          )
+      ? childrenOf(s, l.who)
+          .filter((p) => living(p) && !protectedLife(w, p))
           .sort((a, b) => age(w, b) - age(w, a))[0] ||
         heirs(w, s, h, l.who).find((p) => !protectedLife(w, p))
       : undefined;
@@ -790,20 +760,16 @@ function initiative(w: World, s: State, h: House) {
   const other =
     targets.find((o) => war && [war.from, war.to].includes(o.id)) ||
     targets[chance(w, 334) % targets.length];
-  const count = w.log.filter(
-    (e) => e.affair?.house === h.id && e.act !== "Bilan",
-  ).length;
+  const count = historyOf(w).houses.get(h.id)?.count || 0;
   const roll = chance(w, 114 + count);
   const members = roster(s, h);
   const build = (title: string, act: Act, target = false) =>
     planOf(title, act, target ? other?.id : "");
   if (w.society.generations && h.family && members.length) {
     const adults = members
-      .map((m) => s.lives.find((l) => l.who === m.who)!)
+      .map((m) => citizen(s, m.who)!)
       .filter((l) => age(w, l) >= rule(w, l).adult && !protectedLife(w, l));
-    const parent = adults.find(
-      (p) => s.lives.filter((x) => x.parents.includes(p.who)).length < 2,
-    );
+    const parent = adults.find((p) => childrenOf(s, p.who).length < 2);
     if (parent && members.length < 16) {
       const r = rule(w, parent);
       if (roll < r.fertility) {
@@ -870,12 +836,7 @@ function initiative(w: World, s: State, h: House) {
     : build("Former une nouvelle équipe", "Mission");
 }
 // At most one proposal per period. Only a dated decision can change the replay.
-export function collectiveAgenda(
-  b: Book,
-  w: World,
-  s: State,
-  journal?: Map<string, Incident[]>,
-) {
+export function collectiveAgenda(b: Book, w: World, s: State) {
   const yearlyClock = w.clock === "Année";
   const duration = yearlyClock
     ? units(w)
@@ -906,31 +867,18 @@ export function collectiveAgenda(
     .slice(day % groups.length)
     .concat(groups.slice(0, day % groups.length));
   for (const h of queue) {
-    const past = journal
-      ? journal.get(h.id) || []
-      : w.log.filter((e) => e.affair?.house === h.id);
-    const annual =
-      year > 0 &&
-      !past.some(
-        (e) =>
-          e.affair?.year === year && ["Bilan", "Extinction"].includes(e.act),
-      );
+    const past = historyOf(w).houses.get(h.id);
+    const annual = year > 0 && !past?.years.has(year);
     if (annual) {
       const e = yearly(w, s, h, year);
       if (e) return e;
     }
-    const previous = past.at(-1);
-    if (previous && w.tick - previous.tick < stride * step) continue;
+    if (past && w.tick - past.last < stride * step) continue;
     if (
       !h.leader &&
       h.members.length &&
       heirs(w, s, h).length &&
-      !past.some(
-        (e) =>
-          e.act === "Succession" &&
-          e.result !== "Réussite" &&
-          day - Math.floor(e.tick / step) < duration,
-      )
+      (!past || day - Math.floor(past.failed / step) >= duration)
     ) {
       const next = proposal(
         b,
@@ -949,16 +897,14 @@ export function collectiveAgenda(
       year > 0 &&
       day % duration === 0 &&
       !h.shield &&
-      !past.some(
-        (e) => e.affair?.child && w.tick - e.tick < duration * step * 8,
-      )
+      (!past || w.tick - past.child >= duration * step * 8)
     ) {
       const members = roster(s, h);
       if (
         members.length &&
         members.length <= 3 &&
         members.every((m) => {
-          const p = s.lives.find((l) => l.who === m.who)!;
+          const p = citizen(s, m.who)!;
           return !p.immortal && age(w, p) >= rule(w, p).lifespan * 0.65;
         })
       ) {
@@ -976,7 +922,7 @@ export function collectiveAgenda(
         (g) =>
           g.title.trim() &&
           (g.since ?? -Infinity) <= s.at &&
-          !past.some((e) => e.affair?.mandate === g.id),
+          !past?.mandates.has(g.id),
       )
       .sort((a, b) => b.importance - a.importance);
     for (const g of list) {

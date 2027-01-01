@@ -1,3 +1,5 @@
+import { citizen } from "./society";
+import { historyOf, projection } from "./indexes";
 import { affair } from "./societyModel";
 import { type Book } from "./model";
 import { event, slots, dayAt, type Incident, type World } from "./worldModel";
@@ -19,7 +21,7 @@ import { createChange, trackOf, relate } from "./evolution";
 type Locate = (w: World, id: string) => string;
 const pairKey = (a: string, b: string) => [a, b].sort().join(":");
 function capable(w: World, s: State, id: string) {
-  const p = s.lives.find((l) => l.who === id),
+  const p = citizen(s, id),
     a = w.people.find((x) => x.who === id);
   return (
     !w.plots.protected.includes(id) &&
@@ -27,12 +29,12 @@ function capable(w: World, s: State, id: string) {
     (p
       ? living(p) && !p.protected && !p.frozen && age(w, p) >= rule(w, p).adult
       : !!a) &&
-    !w.log.some((e) => e.actor === id && valid(e) && e.act === "Disparaître")
+    !historyOf(w).missing.has(id)
   );
 }
 function contact(s: State, a: string, b: string) {
-  const left = s.lives.find((l) => l.who === a),
-    right = s.lives.find((l) => l.who === b);
+  const left = citizen(s, a),
+    right = citizen(s, b);
   if (
     left &&
     right &&
@@ -51,6 +53,22 @@ function contact(s: State, a: string, b: string) {
     return "Maison commune";
   return "";
 }
+const encounters = projection(
+  () => ({
+    prev: new Set<string>(),
+    contacts: new Map<string, Incident>(),
+    used: new Map<string, number>(),
+  }),
+  ({ prev, contacts, used }, e) => {
+    if (e.saga?.plots.length === 2) {
+      prev.add(pairKey(e.saga.plots[0], e.saga.plots[1]));
+      used.set(e.actor, e.tick);
+      used.set(e.target, e.tick);
+    }
+    if (valid(e) && e.target && (e.lines.length || e.kind === "Rencontre"))
+      contacts.set(pairKey(e.actor, e.target), e);
+  },
+);
 export function matchesFor(
   b: Book,
   w: World,
@@ -60,18 +78,7 @@ export function matchesFor(
 ) {
   const active = ds.filter(ongoing);
   if (active.length < 2) return [];
-  const prev = new Set<string>(),
-    contacts = new Map<string, Incident>(),
-    used = new Map<string, number>();
-  for (const e of w.log) {
-    if (e.saga?.plots.length === 2) {
-      prev.add(pairKey(e.saga.plots[0], e.saga.plots[1]));
-      used.set(e.actor, e.tick);
-      used.set(e.target, e.tick);
-    }
-    if (valid(e) && e.target && (e.lines.length || e.kind === "Rencontre"))
-      contacts.set(pairKey(e.actor, e.target), e);
-  }
+  const { prev, contacts, used } = encounters(w);
   const objects = objectsAt(w);
   const pairs = [];
   for (const [i, x] of active.entries())
@@ -153,7 +160,7 @@ export function matchesFor(
       )
         reasons.push("Confidence");
       if (
-        w.log.some((e) =>
+        historyOf(w).legacies.some((e) =>
           e.legacies?.some(
             (l) =>
               l.debts > 0 &&
@@ -288,7 +295,7 @@ function response(b: Book, w: World, s: State, e: Incident, where: Locate) {
     (o) => o.id === z.object && !o.destroyed && !o.lost,
   );
   function resolve(id: string, d: Dossier, peer: string) {
-    const l = s.lives.find((p) => p.who === id),
+    const l = citizen(s, id),
       h = s.houses.find((p) => p.id === d.plan.house);
     const loyalty = h?.members.find((m) => m.who === id)?.loyalty ?? 3;
     const trust =

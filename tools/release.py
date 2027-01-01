@@ -1,5 +1,6 @@
 """Réunit les sorties de Tauri et du Web d'une même version. Pas de publication."""
 import argparse
+from public_source import public_source
 import hashlib
 import json
 from pathlib import Path
@@ -7,11 +8,11 @@ import shutil
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent.parent
-dest = root / "release"
-dest.mkdir(exist_ok=True)
 version = json.loads((root / "package.json").read_text(encoding="utf-8"))["version"]
 if json.loads((root / "src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"] != version:
     raise ValueError("Versions Web et Tauri différentes")
+dest = root / "release" / version
+dest.mkdir(exist_ok=True, parents=True)
 prefix = f"Sillage-{version}-"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--platform", choices=["all", "linux", "windows", "web"], default="all")
@@ -30,6 +31,9 @@ def add(source, label):
 web = root / "build/public" / (prefix + "Web-portable.zip")
 if args.platform != "windows":
     add(web, "Web-portable.zip")
+    files.append(public_source(root, dest, prefix))
+    add(root / "docs" / "essai-beta.md", "Guide.md")
+    add(root / "docs" / "beta.md", "Brouillon.md")
 if args.platform in ["linux", "all"]:
     bundle = target / "release/bundle"
     add(bundle / f"deb/Sillage_{version}_amd64.deb", "Linux-x64.deb")
@@ -45,7 +49,7 @@ if args.platform in ["windows", "all"]:
         loader = release / "WebView2Loader.dll"
         if loader.exists() or b"webview2loader.dll" in (release / "sillage.exe").read_bytes().lower():
             out.write(loader, "Sillage/WebView2Loader.dll")
-        for item in ["LISEZ-MOI.txt", "LICENSE", "Licences-tierces.txt"]:
+        for item in ["Guide-beta.md", "LISEZ-MOI.txt", "LICENSE", "Licences-tierces.txt"]:
             out.writestr("Sillage/" + item, guides.read("Sillage/" + item))
     files.append(portable)
 with (dest / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as sums:

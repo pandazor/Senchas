@@ -1,15 +1,21 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Essayer Sillage 0.17.0 bêta 1
+## Essayer Sillage 0.18.0 bêta 1
 
-**[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Nouveautés](CHANGELOG.md)
+**[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Essais de 5 à 45 minutes](docs/essai-beta.md) · [Nouveautés](CHANGELOG.md)
 
 La version bureau est prévue pour Windows x64 (installateur et ZIP) et Linux x64 (AppImage et DEB). Le ZIP Web portable conserve l’accès dans un navigateur. Les deux éditions utilisent les mêmes fichiers de projet. La bibliothèque du navigateur et celle du bureau sont indépendantes. Avant de passer de l’une à l’autre, utilisez **Exporter** puis **Bibliothèque d’auteur → Mes livres → Ouvrir un fichier** avec votre JSON.
 
-[Guide d’utilisation illustré](https://github.com/pandazor/Senchas/blob/main/README.md) · [Connexion à LM Studio](https://github.com/pandazor/Senchas/blob/main/docs/connexion-ia.md)
+[Guide d’utilisation](docs/sillage.md) · [Connexion à LM Studio](docs/distribution.md#ia-facultative) · [Notes de bêta](docs/beta.md)
 
 Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent cinq exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+
+### Un millénaire à Dûr
+
+Ouvrez la bibliothèque avec la plume, puis **Premiers pas → Simuler un monde**. Choisissez une politique de départ dans **Vie du monde**. Le mode B vous consulte pour les décisions majeures. A reste disponible pour arbitrer chaque initiative. En C, les personnages, les organisations et les intrigues peuvent évoluer seuls. Chaque essai ouvre une copie indépendante.
+
+Pendant le calcul, les autres onglets restent consultables. **Sauvegarder** conserve l’avancement. **Examiner** suspend la simulation pour reprendre la main. Le volet **Mémoire** donne accès aux faits du présent et aux archives. [Mesures et limites](docs/distribution.md#essais-sur-mille-ans).
 
 ### Ouvrir un exemplaire portable
 
@@ -32,13 +38,15 @@ npm run build
 
 Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
 
-Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.17.0-beta.1-Web-portable.zip`.
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.18.0-beta.1-Web-portable.zip`.
 
 Pour le bureau, suivez les [étapes de construction Tauri](docs/distribution.md#compilation). La commande de développement qui ouvre le HTML existant garde son emplacement.
 
 ### Vérifier l’atelier
 
-- Après compilation, `npm run test:portable` contrôle les sauvegardes, la restauration, un fichier tronqué et le démarrage hors ligne. La variable `SILLAGE_PREVIOUS` peut pointer vers le HTML 0.14.0 pour exercer la reprise.
+- Après compilation, `npm run test:portable` contrôle les sauvegardes, la restauration, un fichier tronqué et le démarrage hors ligne. La variable `SILLAGE_PREVIOUS` peut pointer vers le HTML 0.17.0 bêta 1 pour exercer la reprise.
+- `npm run test:beta` contrôle le guide, le diagnostic, la vérification des versions simulée et la reprise de Dûr.
+- `npm run test:millennium` simule trois histoires en mode C. Pour garder les trois fichiers finaux, donner à la variable d’environnement `OUT` le chemin d’un dossier vide existant.
 - `npm run test:stress` exerce le chargement de gros livres et la simulation longue séparément.
 
 - `npm run lint` analyse le code et `npm test` lance les tests unitaires.
