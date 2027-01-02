@@ -75,7 +75,7 @@ export function embody(b: Book, w: World, who: string) {
     throw Error("Impossible d’ouvrir la cour.");
   w.play = { founder: who, since: w.tick, auto: false, home: home.id };
   w.mode = w.plots.creation = w.saga.director = "B";
-  b.format = 19;
+  if (b.format < 19) b.format = 19;
 }
 // Each start gets an independent book. No extra population is spliced into a recorded past.
 export function lifeBook(source: Book, index: number, o: Origin) {
@@ -262,7 +262,8 @@ export function chapters(w: World, id: string) {
   const details = list
     .filter(
       (e) =>
-        e.lived && valid(e) && (!e.lived.auto || e.major || e.target === id),
+        valid(e) &&
+        (e.echo || (e.lived && (!e.lived.auto || e.major || e.target === id))),
     )
     .map(line);
   const death = list.find((e) => e.act === "Décès" && e.affair?.subject === id);

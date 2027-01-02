@@ -1,3 +1,4 @@
+import { heritage, echo } from "./heritageModel";
 import { roles, lived } from "./incarnationModel";
 import { courtEvent } from "./courtModel";
 import { dynasty, dyn } from "./dynastyModel";
@@ -154,6 +155,7 @@ const news = z.object({
 const line = z.object({ speaker: key, text });
 export type Speech = z.infer<typeof line>;
 export const event = z.object({
+  echo: echo.optional(),
   lived: lived.optional(),
   history: historicalStep.optional(),
   dyn: dyn.optional(),
@@ -213,6 +215,7 @@ export const event = z.object({
 });
 export type Incident = z.infer<typeof event>;
 export const worldSchema = z.object({
+  heritage: heritage.optional(),
   play: roles.optional(),
   dynasty: dynasty.optional(),
   era: era.optional(),
@@ -239,6 +242,9 @@ export const worldSchema = z.object({
 });
 export type World = z.infer<typeof worldSchema>;
 
+export const yearLength = (w: World) =>
+  units(w) *
+  (w.clock === "Année" ? 1 : w.clock === "Date" ? 365 : w.society.yearDays);
 export function units(w: World) {
   if (w.clock === "Année" && w.society?.annualSteps === 64) return 64;
   return w.pace === "Détaillé" ? 24 : w.pace === "Quotidien" ? 4 : 1;

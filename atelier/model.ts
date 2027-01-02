@@ -1,5 +1,6 @@
+import { checkHeritage } from "./heritageModel";
 import { manuscriptSchema } from "./manuscriptModel";
-import { worldSchema, slots } from "./worldModel";
+import { worldSchema, slots, yearLength } from "./worldModel";
 import { z } from "zod";
 export const id = () => crypto.randomUUID() as string;
 export const intents = {
@@ -622,19 +623,22 @@ const projectBase = z.strictObject({
       z.literal(17),
       z.literal(18),
       z.literal(19),
+      z.literal(20),
     ])
     .transform((n) =>
-      n === 19
-        ? (19 as const)
-        : n === 18
-          ? (18 as const)
-          : n === 17
-            ? (17 as const)
-            : n === 16
-              ? (16 as const)
-              : n === 15
-                ? (15 as const)
-                : (14 as const),
+      n === 20
+        ? (20 as const)
+        : n === 19
+          ? (19 as const)
+          : n === 18
+            ? (18 as const)
+            : n === 17
+              ? (17 as const)
+              : n === 16
+                ? (16 as const)
+                : n === 15
+                  ? (15 as const)
+                  : (14 as const),
     ),
   variant: z
     .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
@@ -867,6 +871,7 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       (b.format < 18 || from < w.dynasty!.since || from > w.tick)
     )
       fail("Activation de la cour incompatible avec ce livre");
+    checkHeritage(w, b.format, fail, yearLength(w));
     const campaign = w.play;
     if (
       campaign &&
@@ -1032,6 +1037,7 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
     if (
       w.pending &&
       !w.pending.affair &&
+      !w.pending.echo &&
       !w.pending.lived &&
       !w.pending.plot &&
       !w.pending.saga &&

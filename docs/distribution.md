@@ -98,6 +98,15 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.25 · Les héritages de Dûr
+
+[Décisions, legs et variantes](sillage.md#les-héritages-de-dûr). Le format 20 conserve les origines, les transmissions et les choix en attente. L’activation crée une copie.
+
+- `npm run test:heritage` joue les trois parcours en C, rouvre chaque livre après 500 ans et vérifie le choix initial après 1 000 ans. Définissez `OUT` sur un répertoire existant et vide pour conserver les six archives.
+- Après `npm run build`, lancez `npm run test:heritage:browser` avec Chromium. La variable `CHROMIUM` peut préciser le chemin de son exécutable. Utilisez un autre dossier pour les captures dans `OUT`.
+- Pour contrôler une bibliothèque, utilisez des copies .sillage dans un dossier isolé. Définissez `RESUME_FOLDER` sur ce dossier, puis `PLAY=1` et `HERITAGE=1` avant `npx --no-install vitest run checks/resume.test.ts`. Cette vérification compare les journaux antérieurs après réouverture et, sur les mondes compatibles, simule une incarnation avec héritages.
+- Les archives de test restent dans le dossier local de développement, hors des téléchargements.
+
 ### Développement 0.24 · Les mille vies de Dûr
 
 [Incarnation, transmission et reprise](sillage.md#les-mille-vies-de-dûr). Le format 19 est réservé aux livres contenant une incarnation. Les commandes `npm run test:lives` et `npm run test:lives:browser` vérifient les trois départs et le relais. Pour tester une migration sans changer les originaux, définissez `RESUME_FOLDER` sur un répertoire de copies et `PLAY=1` avant la commande de reprise ci-dessous. Les exemples de simulation longue ne font pas partie des paquets publics.

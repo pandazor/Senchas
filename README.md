@@ -1,7 +1,7 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Sillage 0.24.0 bêta 1 · développement
+## Sillage 0.25.0 bêta 1 · développement
 
 **[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Essais de 5 à 45 minutes](docs/essai-beta.md) · [Nouveautés](CHANGELOG.md)
 
@@ -10,6 +10,10 @@ La version bureau est prévue pour Windows x64 (installateur et ZIP) et Linux x6
 [Guide d’utilisation](docs/sillage.md) · [Connexion à LM Studio](docs/distribution.md#ia-facultative) · [Notes de bêta](docs/beta.md)
 
 Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent cinq exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+
+### Les héritages de Dûr
+
+Ouvrez **Incarnation → Les héritages de Dûr**. Iris, Noé et Alix ont chacun mille ans devant leur famille. Prenez la première décision en B, puis laissez les descendants choisir en C avec le relais automatique. Ouvrez **Les traces du passé → Coulisses de l’auteur** pour suivre une promesse, un nom ou un secret. [Déposer un legs et essayer un autre avenir](docs/sillage.md#les-héritages-de-dûr).
 
 ### Les mille vies de Dûr
 
@@ -64,7 +68,7 @@ npm run build
 
 Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
 
-Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.24.0-beta.1-Web-portable.zip`.
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.25.0-beta.1-Web-portable.zip`.
 
 Pour le bureau, suivez les [étapes de construction Tauri](docs/distribution.md#compilation). La commande de développement qui ouvre le HTML existant garde son emplacement.
 

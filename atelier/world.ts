@@ -1,3 +1,6 @@
+import { familyTurn, rememberAct, quayChildren } from "./heritage";
+import { memory } from "./familyMemory";
+import { contract } from "./dynasty";
 import { dynastyAgenda, prepare, bindPromise } from "./dynasty";
 import { caseSlot, feudAgenda, beginCase } from "./feuds";
 import { prepareScars } from "./scars";
@@ -5,6 +8,8 @@ import { imprints, initiativeBias } from "./scarMemory";
 import { annualSlot, historicAgenda, register } from "./horizons";
 import { citizen } from "./society";
 import {
+  yearLength,
+  ledgerOfLife,
   personalTurn,
   relayOptions,
   takeOver,
@@ -121,6 +126,18 @@ export function arbitrationBook(
     !w.log.some((e) => e.tick === tick && (e.dyn?.claims?.length || e.court))
   )
     throw Error("Décision introuvable");
+  const next = forkAt(b, w, tick, title);
+  const copy = next.worlds.find((t) => t.path === path)!;
+  const s = snapshot(copy);
+  const pending = dynastyAgenda(next, copy, s);
+  if (pending) {
+    if (copy.era) register(copy, pending, s);
+    copy.pending = pending;
+  }
+  return next;
+}
+function forkAt(b: Book, w: World, tick: number, title: string) {
+  const path = w.path;
   const copy = pastWorld(w, tick);
   copy.mode = copy.plots.creation = copy.saga.director = "B";
   const ids = new Set(copy.log.map((e) => e.id));
@@ -138,12 +155,14 @@ export function arbitrationBook(
     ),
     meetings: b.meetings.filter((m) => !later.has(m.id)),
   };
-  const s = snapshot(copy);
-  const pending = dynastyAgenda(next, copy, s);
-  if (pending) {
-    if (copy.era) register(copy, pending, s);
-    copy.pending = pending;
-  }
+  return next;
+}
+export function beforeTrace(b: Book, path: string, tick: number) {
+  const w = b.worlds.find((t) => t.path === path);
+  if (!w?.heritage || !w.log.some((e) => e.tick === tick && e.echo))
+    throw Error("Trace absente");
+  const next = forkAt(b, w, tick, b.title + " · Autre choix");
+  next.worlds.find((t) => t.path === path)!.play!.auto = false;
   return next;
 }
 function pastWorld(w: World, tick: number) {
@@ -183,6 +202,7 @@ function pastWorld(w: World, tick: number) {
     else copy.era.stories = copy.era.stories.filter((t) => t.at <= copy.tick);
   }
   if (copy.dynasty && copy.dynasty.since > copy.tick) delete copy.dynasty;
+  if (copy.heritage && copy.heritage.since > copy.tick) delete copy.heritage;
   if (copy.play && copy.play.since > copy.tick) delete copy.play;
   if (copy.dynasty?.court !== undefined && copy.dynasty.court > copy.tick)
     delete copy.dynasty.court;
@@ -394,11 +414,22 @@ function commit(
   state?: ReturnType<typeof snapshot>,
 ) {
   if (e.kind !== "Auteur" || e.result !== "Refus") {
+    if (w.heritage) {
+      if (e.lived || e.court || e.dyn) rememberAct(w, state ?? snapshot(w), e);
+      if (e.dyn?.claims?.length) {
+        const decisions = memory(w).byHolder;
+        for (const claimant of e.dyn.claims) {
+          const decision = decisions.get(claimant.id);
+          if (decision && decision.echo.family)
+            e.causes = [...new Set([...(e.causes ?? []), decision.id])];
+        }
+      }
+    }
     inherit(w, e, state);
     if (e.saga) concludeSaga(b, w, e);
     else if (e.plot) concludePlot(b, w, e);
     else if (e.affair) conclude(b, w, e);
-    else if (!e.lived) progress(b, w, e);
+    else if (!e.lived && !e.echo) progress(b, w, e);
   }
   w.log.push(e);
   w.tick++;
@@ -428,6 +459,7 @@ export function decide(b: Book, w: World, yes: boolean) {
     commit(b, w, {
       ...e,
       kind: "Auteur",
+      private: e.echo ? true : e.private,
       result: "Refus",
       why: "Veto de l’auteur · " + e.why,
       news: undefined,
@@ -974,6 +1006,65 @@ function* simulate(
         if (untilEvent) return;
         continue;
       }
+      if (w.heritage) {
+        const prev = w.log.at(-1),
+          first = w.log[0];
+        if (
+          w.heritage.story === 2 &&
+          first?.echo?.choice === 2 &&
+          first.kind !== "Auteur" &&
+          first.result === "Réussite" &&
+          w.tick >= 1 &&
+          w.tick <= 3
+        ) {
+          const adoption = contract(b, w, state, {
+            kind: "Adoption",
+            who: "alix",
+            to: quayChildren[w.tick - 1],
+            form: "Familiale",
+            home: "maison-anonyme",
+            other: "quais",
+          });
+          if (adoption) {
+            adoption.causes = [first.id];
+            if (w.mode !== "C") {
+              w.pending = adoption;
+              return;
+            }
+            commit(b, w, adoption, state);
+            applyAffair(state, adoption, true);
+            if (untilEvent) return;
+            continue;
+          }
+        }
+        // Revisit old clauses on relevant changes and at calendar boundaries only.
+        if (
+          !prev ||
+          w.tick % yearLength(w) === 0 ||
+          (prev.tick === w.tick - 1 &&
+            (prev.echo ||
+              prev.dyn ||
+              prev.lived ||
+              prev.affair?.child ||
+              ["Extinction", "Décès", "Succession"].includes(prev.act) ||
+              prev.history?.stage === "Guerre" ||
+              prev.court?.stage === "Guerre" ||
+              prev.kind === "Rencontre"))
+        ) {
+          const inherited = familyTurn(w, state);
+          if (inherited) {
+            const mine = inherited.actor === ledgerOfLife(w).active;
+            if (w.mode === "A" || (w.mode === "B" && mine && inherited.major)) {
+              w.pending = inherited;
+              return;
+            }
+            commit(b, w, inherited, state);
+            applyAffair(state, inherited, true);
+            if (untilEvent && mine) return;
+            continue;
+          }
+        }
+      }
       if (turn) {
         if (w.mode === "A" || (w.mode === "B" && turn.major)) {
           w.pending = turn;
@@ -1001,7 +1092,13 @@ function* simulate(
       // directed events and sub-day schedules still run one tick at a time.
       w.tick =
         !choose && state && w.clock === "Jour" && units(w) === 1
-          ? Math.min(end, nextReview(w, state.houses.length))
+          ? Math.min(
+              end,
+              nextReview(w, state.houses.length),
+              w.heritage
+                ? (Math.floor(w.tick / yearLength(w)) + 1) * yearLength(w)
+                : Infinity,
+            )
           : w.tick + 1;
       continue;
     }

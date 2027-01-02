@@ -1,3 +1,4 @@
+import { memory as ancestralMemory } from "./familyMemory";
 import type { World, Incident } from "./worldModel";
 import { member, type House, type Life } from "./societyModel";
 import { law, type Law, type Deed, type Claim } from "./dynastyModel";
@@ -285,6 +286,9 @@ export function rank(
       people.add(id);
       strangers.add(id);
     }
+  const publicNames = w.heritage
+    ? ancestralMemory(w, s.tick).people
+    : undefined;
   const out: Claim[] = [];
   for (const id of people) {
     const p = citizen(s, id);
@@ -334,9 +338,13 @@ export function rank(
                 : id === heir
                   ? 65
                   : 45;
+    const name = publicNames?.get(id);
     const support = norm(
       Math.round(
-        (m?.loyalty ?? 2) * 11 + (m?.influence ?? 15) * 0.4 + back.length * 4,
+        ((name?.family ?? 50) - 50) * 0.35 +
+          (m?.loyalty ?? 2) * 11 +
+          (m?.influence ?? 15) * 0.4 +
+          back.length * 4,
       ),
     );
     const army = norm(
@@ -348,7 +356,11 @@ export function rank(
     );
     const money = norm(p.wealth),
       ambition = p.ambition * 20,
-      popularity = norm(12 * p.honor + Math.floor(support * 0.4));
+      popularity = norm(
+        12 * p.honor +
+          Math.floor(support * 0.4) +
+          Math.trunc(((name?.local ?? 50) - 50) / 3),
+      );
     const merit = popularity + army + money;
     const family = direct
       ? 4000000

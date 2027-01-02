@@ -285,6 +285,50 @@ function connect(s: State, l: Pact) {
   s.links.push(l);
 }
 export function applyAffair(s: State, e: Incident, historical = false) {
+  if (e.echo && valid(e) && e.echo.stage !== "Perte") {
+    const a = e.echo,
+      person = citizen(s, a.holder),
+      h = s.houses.find((x) => x.id === a.home && x.enabled && !x.shield);
+    if (person) person.wealth = Math.max(0, person.wealth + a.money);
+    if (a.stage === "Fondation" && a.subject) {
+      const pupil = citizen(s, a.subject);
+      if (pupil && e.act === "Fonder une école")
+        pupil.education =
+          "Élève de l’école de " + (person?.name || "la famille");
+      if (pupil && e.act === "Financer un artisan") pupil.wealth += 5;
+    }
+    if (h) {
+      if (a.stage === "Fondation" && e.act === "Fonder une branche" && a.name) {
+        const branch = house(e.id, a.name, "Famille");
+        branch.leader = a.holder;
+        branch.since = e.tick;
+        branch.members.push(member(a.holder));
+        branch.population = 1;
+        branch.stock = {
+          Richesse: 0,
+          Influence: 0,
+          Stabilité: 50,
+          Réputation: 50,
+        };
+        s.houses.push(branch);
+        connect(s, {
+          from: h.id,
+          to: branch.id,
+          kind: "Branche",
+          hidden: false,
+          witnesses: [a.holder],
+          tick: e.tick,
+        });
+      }
+      const m = h.members.find((x) => x.who === a.holder);
+      if (m) m.influence = norm(m.influence + a.influence);
+      adjust(h, {
+        Réputation: Math.trunc(a.local / 2),
+        Stabilité: Math.trunc(a.family / 2),
+        Influence: Math.trunc(a.institution / 2),
+      });
+    }
+  }
   if (e.lived && valid(e)) {
     const d = e.lived,
       p = citizen(s, e.actor),
@@ -572,7 +616,7 @@ export function snapshot(w: World, t = w.tick): State {
   offspring.set(s, families);
   census.set(s, new Map(lives.map((l) => [l.who, l])));
   for (const e of w.log)
-    if (e.tick < through && (e.affair || e.lived))
+    if (e.tick < through && (e.affair || e.lived || e.echo))
       applyAffair(s, e, !!w.era && e.tick >= w.era.since);
   for (const h of s.houses)
     h.records = h.records.filter((r) => r.since <= through);

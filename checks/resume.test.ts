@@ -2,6 +2,7 @@ import { it, expect } from "vitest";
 import { packBook, unpackBook } from "../atelier/portable";
 import { shift } from "../atelier/worldModel";
 import { enable, openCourt } from "../atelier/dynasty";
+import { inheritanceBook } from "../atelier/inheritanceBook";
 import { lifeBook } from "../atelier/lifetimes";
 import { person, eligibleLives } from "../atelier/incarnation";
 import { voyage, decide } from "../atelier/world";
@@ -46,7 +47,10 @@ for (const [i, f] of files.entries()) {
       if (env.PLAY && w?.society.generations && !w.pending && !w.play) {
         const first = eligibleLives(w)[0];
         if (first) {
-          const game = lifeBook(again, 0, { who: first.who }),
+          const original = lifeBook(again, 0, { who: first.who }),
+            game = env.HERITAGE
+              ? inheritanceBook(original, original.worlds[0].path)
+              : original,
             path = game.worlds[0];
           const go = voyage(game, path, 365, false, 48);
           while (!go().done) {}

@@ -3,7 +3,8 @@ import { interrupted, flagPending, updates } from "./beta";
 import { Incarnation } from "./Incarnation";
 import { Journey, type Job, type Launch } from "./Journey";
 import { attach } from "./passage";
-import { arbitrationBook } from "./world";
+import { inheritanceBook } from "./inheritanceBook";
+import { beforeTrace, arbitrationBook } from "./world";
 import { crowns, crownWars } from "./crowns";
 import { millennial } from "./centuries";
 import "./beta.css";
@@ -974,6 +975,26 @@ function App({
           >
             {tab === 9 ? (
               <Incarnation
+                fork={(path, tick) => {
+                  const point =
+                    tick === undefined
+                      ? "Avant les héritages"
+                      : "Avant la variante d’un héritage";
+                  safeguard(point, (at) => {
+                    const next =
+                      tick === undefined
+                        ? inheritanceBook(book, path)
+                        : beforeTrace(book, path, tick);
+                    choose(
+                      newDoc({
+                        ...next,
+                        variant: { key: doc.key, title: book.title, point, at },
+                      }),
+                    );
+                    locate(path);
+                    go(9);
+                  });
+                }}
                 {...data}
                 busy={!!job || !!guard}
                 start={runJourney}

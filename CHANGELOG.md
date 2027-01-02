@@ -1,6 +1,13 @@
 # Versions de Sillage
 
-## 0.24.0 bêta 1 · En développement
+## 0.25.0 bêta 1 · En développement
+
+- **Incarnation** accueille les héritages de Dûr. Trois dilemmes ouvrent trois parcours de 1 000 ans en climat équilibré. Le mode B est présélectionné. Le relais automatique en C reste facultatif.
+- Le journal relie les actes, les récits transmis, les legs conditionnels, les réputations et les réponses des descendants. Un héritier peut perpétuer la tradition, la rompre ou publier les faits.
+- **Les traces du passé** sépare les connaissances du personnage du dossier de l’auteur et ouvre une variante avant une décision.
+- La lecture des anciens projets conserve leur format. L’activation sur une copie au format 20 préserve les décisions antérieures.
+
+## 0.24.0 bêta 1 · Les mille vies de Dûr
 
 - Le nouvel espace Incarnation permet de jouer un personnage, de sa jeunesse à son décès, et de transmettre le récit à un proche. L’héritage des biens et le choix de la prochaine vie sont indépendants.
 - Iris, Noé et Alix ouvrent trois parcours de mille ans sous un climat équilibré. Le mode B attend les choix importants. Le mode C propose un relais automatique facultatif.

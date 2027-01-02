@@ -1,3 +1,4 @@
+import { memory as ancestralMemory } from "./familyMemory";
 import { ledger, pair as housePair } from "./lineage";
 import { casePressure, caseKey, affairs } from "./feuds";
 import { imprints, pressure as legacyPressure } from "./scarMemory";
@@ -311,6 +312,20 @@ export function relations(
       k = key(from, to);
     if (a && b && a !== b && !pairs.has(k)) pairs.set(k, { a, b, route });
   }
+  const obligations = new Map<string, Incident>();
+  if (w.heritage)
+    for (const e of ancestralMemory(w, s.tick).reacted.values()) {
+      const mark = e.echo;
+      if (
+        !mark.other ||
+        mark.home === mark.other ||
+        year - elapsedYears(w, e.tick) >= 25 ||
+        e.tick >= s.tick
+      )
+        continue;
+      add(mark.home, mark.other);
+      obligations.set(key(mark.home, mark.other), e);
+    }
   const disputes = w.dynasty ? ledger(s).relations : undefined;
   for (const entry of disputes?.values() ?? [])
     if (
@@ -412,7 +427,17 @@ export function relations(
               ? -12
               : 10
         : 0;
+      const promise = obligations.get(k);
+      const response = promise?.echo;
+      const debt = response
+        ? response.choice === 0
+          ? -10 * response.sign
+          : response.choice === 1
+            ? 8
+            : -4
+        : 0;
       const base =
+        debt +
         8 -
         exhausted +
         rivalry +
@@ -490,6 +515,8 @@ export function relations(
         prev,
         past,
         family,
+        promise,
+        debt,
         crisisOfHouse,
         unadjusted: pressure,
         grievance: angry ? grievance : undefined,
@@ -1035,6 +1062,18 @@ export function historicAgenda(w: World, s: State) {
   } else if (past?.feud && ["Mobilisation", "Guerre"].includes(info.stage)) {
     info.feud = past.feud;
     info.motive = past.motive;
+  }
+  if (
+    choice.promise &&
+    !choice.truce &&
+    !old &&
+    ["Crise", "Mobilisation", "Guerre", "Médiation", "Échanges"].includes(
+      info.stage,
+    )
+  ) {
+    reasons.push(choice.promise);
+    info.motive +=
+      " · Mémoire familiale " + (choice.debt > 0 ? "+" : "") + choice.debt;
   }
   const causes = [
     ...new Set(

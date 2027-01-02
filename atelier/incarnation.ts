@@ -1,3 +1,4 @@
+import { recordOf } from "./familyMemory";
 import type { Book } from "./model";
 import {
   type World,
@@ -5,6 +6,7 @@ import {
   event,
   dayAt,
   units,
+  yearLength,
   slots,
 } from "./worldModel";
 import type { Life } from "./societyModel";
@@ -57,6 +59,34 @@ const lives = projection(
     since: 0,
   }),
   (v, e) => {
+    if (e.echo && valid(e)) {
+      const v1 = entry(v.people, e.echo.holder);
+      if (
+        e.kind === "Transmission" &&
+        e.echo.stage === "Fondation" &&
+        e.echo.subject &&
+        e.echo.subject === e.target
+      ) {
+        const q = entry(v.people, e.target);
+        if (e.act === "Fonder une école") q.skills = norm(q.skills + 8);
+        q.ties.set(
+          e.actor,
+          Math.max(
+            -100,
+            Math.min(100, (q.ties.get(e.actor) ?? 0) + e.echo.sign * 12),
+          ),
+        );
+      }
+      v1.skills = norm(v1.skills + e.echo.skill);
+      v1.reputation = norm(v1.reputation + e.echo.esteem);
+      v1.influence = norm(v1.influence + e.echo.influence);
+      if (
+        e.echo.stage === "Fondation" &&
+        e.echo.choice === 0 &&
+        e.echo.tradition === "Solidarité"
+      )
+        for (const ward of e.echo.benefit ?? []) v1.wards.add(ward);
+    }
     const a = e.lived;
     if (!a) return;
     const p = entry(v.people, e.actor);
@@ -114,9 +144,7 @@ export const person = (w: World, s = snapshot(w)) =>
   citizen(s, ledgerOfLife(w).active)!;
 export const storyOf = (w: World, id: string) =>
   lives(w).people.get(id) ?? initial();
-export const yearLength = (w: World) =>
-  units(w) *
-  (w.clock === "Année" ? 1 : w.clock === "Date" ? 365 : w.society.yearDays);
+export { yearLength } from "./worldModel";
 export function phase(w: World, p: Life) {
   const a = age(w, p),
     r = rule(w, p);
@@ -534,6 +562,27 @@ function plan(
       break;
     default:
       return;
+  }
+  if (w.heritage) {
+    const r = recordOf(w, me),
+      t = r.customs;
+    if (v === "Étudier" && t.has("Études")) data.skills += 3;
+    if (v === "Travailler")
+      data.money +=
+        (t.has("Commerce") ? 2 : 0) + Math.trunc((r.local - 50) / 10);
+    if (v === "Se reposer" && t.has("Médecine")) data.health += 8;
+    if (v === "Commander" || v === "S’engager")
+      data.influence +=
+        (t.has("Armée") ? 3 : 0) + Math.trunc((r.institution - 50) / 8);
+    if (
+      (v === "Enquêter" && t.has("Méfiance")) ||
+      (v === "Espionner" && t.has("Clandestinité"))
+    )
+      data.skills += 3;
+    if (v === "Former" || v === "Faire un don")
+      data.bond +=
+        (t.has("Solidarité") ? 4 : 0) + Math.trunc((r.family - 50) / 10);
+    if (v === "Rembourser" && t.has("Honneur")) data.reputation += 5;
   }
   if (data.detail && !message && v !== "Voyager") text += " " + data.detail;
   return event.parse({

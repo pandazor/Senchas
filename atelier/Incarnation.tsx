@@ -1,3 +1,7 @@
+import { FamilyPanel, Choices, TraceTree, type Fork } from "./FamilyTraces";
+import { heirsOfDur } from "./inheritanceBook";
+import { openings } from "./heritage";
+import { advance } from "./world";
 import { useState, useEffect, useRef, useMemo, useContext } from "react";
 import {
   ArrowRight,
@@ -67,6 +71,7 @@ import "./incarnation.css";
 
 type View = Props &
   Pick<Launch, "busy" | "start"> & {
+    fork: Fork;
     open: (b: Book) => void;
     author: (i: number) => void;
   };
@@ -76,6 +81,7 @@ const years = (w: World, t = w.tick) =>
   "An " +
   (elapsedYears(w, Math.min(t, slots(w) - 1)) + 1).toLocaleString("fr-FR");
 function Origins({ book, open }: { book: Book; open: View["open"] }) {
+  const [heritages, toggle] = useState(false);
   const [index, pick] = useState(book.worlds.findIndex((w) => !w.play)),
     w = book.worlds[index];
   const livingPeople = useMemo(() => (w ? eligibleLives(w) : []), [w]);
@@ -122,14 +128,23 @@ function Origins({ book, open }: { book: Book; open: View["open"] }) {
     <>
       <div className="lvHeading">
         <div className="lvKicker">Incarnation · Trois destins</div>
-        <h1>Les mille vies de Dûr</h1>
+        <h1>{heritages ? "Les héritages de Dûr" : "Les mille vies de Dûr"}</h1>
         <p>
-          Choisissez une première vie. À sa fin, vous pourrez reprendre le récit
-          avec un proche, même si la couronne lui échappe.
+          {heritages
+            ? "Choisissez le geste dont vos descendants se souviendront. Suivez sa trace à travers les générations."
+            : "Choisissez une première vie. À sa fin, vous pourrez reprendre le récit avec un proche, même si la couronne lui échappe."}
         </p>
       </div>
+      <div className="heBooks" role="group" aria-label="Récit de départ">
+        <button aria-pressed={!heritages} onClick={() => toggle(false)}>
+          <Compass /> Les mille vies de Dûr
+        </button>
+        <button aria-pressed={heritages} onClick={() => toggle(true)}>
+          <GitBranch /> Les héritages de Dûr
+        </button>
+      </div>
       <div className="lvTales">
-        {tales.map(({ title, name, hook }, i) => {
+        {(heritages ? openings : tales).map(({ title, name, hook }, i) => {
           const Icon = stories[i];
           return (
             <div className={"lvTale lvT" + i} key={name}>
@@ -141,7 +156,14 @@ function Origins({ book, open }: { book: Book; open: View["open"] }) {
               </div>
               <h2>{title}</h2>
               <p>{hook}</p>
-              <button onClick={() => open(livesOfDur(i))}>
+              <button
+                onClick={() => {
+                  if (!heritages) return open(livesOfDur(i));
+                  const b = heirsOfDur(i);
+                  advance(b, b.worlds[0], 1);
+                  open(b);
+                }}
+              >
                 Incarner {name}
                 <ArrowRight />
               </button>
@@ -869,8 +891,14 @@ function Dashboard({
   edit,
   start,
   author,
+  fork,
   w,
-}: { w: World } & Pick<View, "book" | "edit" | "start" | "author">) {
+}: { w: World } & Pick<View, "book" | "edit" | "start" | "author" | "fork">) {
+  const [tree, display] = useState(false);
+  function show(to: boolean) {
+    display(to);
+    document.querySelector(".lvSpace")?.scrollTo(0, 0);
+  }
   const s = useMemo(() => snapshot(w), [w]),
     p = person(w, s);
   const chain = ledgerOfLife(w),
@@ -921,6 +949,8 @@ function Dashboard({
     ["Influence", String(influence ?? st.influence), Flag],
     ["Réputation", st.reputation + "/100", Users],
   ] as const;
+  if (tree && w.heritage)
+    return <TraceTree {...{ w, s, fork }} back={() => show(false)} />;
   return (
     <div key={p.who}>
       <div className="lvHead">
@@ -980,6 +1010,7 @@ function Dashboard({
               {known ? (
                 <>
                   <h2>{act.act}</h2>
+                  <Choices {...{ w, change }} />
                   <p>{act.what}</p>
                   {act.lines[0] && <p>« {act.lines[0].text} »</p>}
                   {act.lived?.auto && <small>{act.why}</small>}
@@ -1002,6 +1033,14 @@ function Dashboard({
                   Examiner en tant qu’auteur
                 </button>
               )}
+            </div>
+          ) : w.heritage?.story !== undefined && !w.tick ? (
+            <div className="lvBox lvDecision">
+              <h2>{openings[w.heritage.story].title}</h2>
+              <p>{openings[w.heritage.story].hook}</p>
+              <button onClick={() => change((b, d) => advance(b, d, 1))}>
+                Examiner le choix fondateur
+              </button>
             </div>
           ) : st.until > w.tick ? (
             <div className="lvBox">
@@ -1030,6 +1069,7 @@ function Dashboard({
         </div>
         <div className="lvStack">
           {!dead && !finished && <Controls {...{ w, start, change }} />}
+          <FamilyPanel {...{ w, s, change, fork }} show={() => show(true)} />
           <div className="lvBox">
             <h2>
               <Users /> Mon entourage

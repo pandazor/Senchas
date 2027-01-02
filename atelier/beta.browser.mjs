@@ -16,7 +16,7 @@ await page.route(/^https?:/, (route) => {
   requests.push(route.request().url());
   return route.fulfill({
     headers: { "Access-Control-Allow-Origin": "*" },
-    json: [{ tag_name: "v0.24.0-beta.2", html_url: "https://example.net" }],
+    json: [{ tag_name: "v0.25.0-beta.2", html_url: "https://example.net" }],
   });
 });
 const button = (name) => page.getByRole("button", { name, exact: true });
@@ -50,10 +50,10 @@ try {
   await click("Exporter le diagnostic");
   const diag = await readFile(await (await download).path(), "utf8");
   expect(diag).not.toContain("Simuler un monde");
-  expect(diag).toContain("0.24.0");
+  expect(diag).toContain("0.25.0");
   expect(requests).toEqual([]);
   await click("Vérifier maintenant");
-  await expect(button("Télécharger v0.24.0-beta.2")).toBeVisible();
+  await expect(button("Télécharger v0.25.0-beta.2")).toBeVisible();
   expect(requests).toHaveLength(1);
   await click("Fermer");
   await click("Essayer Les héritiers de Dûr");

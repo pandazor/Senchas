@@ -88,8 +88,8 @@ export const tabs = [
     title: "Incarnation",
     icon: Fingerprint,
     task: "Vivre et transmettre une histoire",
-    help: "Commencez une vie sur une copie de votre livre ou essayez une des trois familles de Dûr. Une action proposée attend votre accord. En B, la routine suit son cours. En C, cochez le relais automatique pour traverser les générations. À votre décès, vous pouvez choisir un autre personnage indépendamment du titre.",
-    keys: "mille vies rôle jeu héritiers incarnation succession relais mémoire journal",
+    help: "Commencez une vie sur une copie de votre livre ou essayez une des trois familles de Dûr. Une action proposée attend votre accord. En B, la routine suit son cours. En C, cochez le relais automatique pour traverser les générations. À votre décès, vous pouvez choisir un autre personnage indépendamment du titre. Dans Les héritages de Dûr, déposez une lettre sous scellés. Ouvrez Les traces du passé puis Coulisses de l’auteur pour découvrir le récit reçu par chaque génération et rejouer un choix sur une variante.",
+    keys: "mille vies rôle jeu héritiers incarnation succession relais mémoire journal héritages lettre testament nom transmission traditions traces archives",
   },
 ] as const;
 const tools = [

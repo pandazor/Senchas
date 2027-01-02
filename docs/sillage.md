@@ -2,9 +2,57 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.24.0 bêta 1
+## Versions bureau et Web portable 0.25.0 bêta 1
 
 Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Les héritages de Dûr
+
+Ouvrez **Incarnation** en profil **Interprète** ou **Expert**. Si une vie est ouverte, cliquez sur **Autre départ**. Choisissez **Les héritages de Dûr**, puis un personnage. Chaque départ ouvre un nouveau livre en **B**, sous un climat **Équilibré**. Le jeu fonctionne hors ligne.
+
+**Reprendre un livre.** Ouvrez la bibliothèque avec la plume, puis **Mes livres**. Si nécessaire, choisissez **Ouvrir un fichier** pour importer une archive. Pour commencer avec un personnage d’un ancien monde, créez d’abord une incarnation sur une copie. Dans une vie existante, terminez la décision en attente, puis choisissez **Activer les héritages sur une copie**. La nouvelle copie requiert le format 20 et Sillage 0.25. Le journal antérieur reste identique. Seuls les nouveaux actes alimentent la transmission. Un monde arrivé au terme du calendrier reçoit cent ans supplémentaires si le calendrier le permet.
+
+### 47.1 · Un acte fondateur
+
+Choisissez une réponse puis **Confirmer**. Les effets affichés permettent de comparer plusieurs intentions avant de trancher. **Refuser** annule la proposition entière. Dans **Le poids du nom → Un acte fondateur**, un adulte peut aussi raconter une vie sauvée, une grâce ou une trahison, verser cinq pièces à un artisan ou financer une école pour huit pièces. Indiquez la personne concernée et, si vous le souhaitez, une preuve. Les soins, la formation, certaines décisions de cour et les engagements familiaux peuvent également laisser une trace.
+
+### 47.2 · Le récit transmis
+
+Une trace conserve son origine, ses témoins, ses bénéficiaires, ses victimes éventuelles et le récit transmis. Une archive peut préserver une version exacte, un objet peut se perdre et une tradition orale devenir une légende. Un secret peut rester scellé sur plusieurs générations. Ces distinctions portent sur ce que sait le personnage. Le fichier du livre contient le dossier intégral de l’auteur.
+
+### 47.3 · Les traditions
+
+Au décès, le récit passe de préférence à un enfant admissible, adoption comprise. Un petit-enfant peut représenter un parent décédé. Un élève peut recevoir une tradition de son mentor si la famille ne prend pas le relais. Ce dernier recours exclut les plis et les secrets. Il ne confère aucun titre. Le numéro de génération dans l’arbre compte les transmissions depuis l’origine G0.
+
+À l’ouverture, **Honorer l’héritage** entretient la tradition, **Rompre la tradition** retire son effet et **Rendre les faits publics** partage le récit. En B, le personnage incarné choisit. Les autres personnes réagissent selon leur caractère. Selon la tradition, les études, le travail, le repos, le commandement, les enquêtes, l’espionnage, les dons ou le remboursement des dettes peuvent en bénéficier.
+
+### 47.4 · Les dernières volontés
+
+Dans **Mes dernières volontés**, choisissez la nature du legs, le support, un éventuel premier dépositaire, la génération minimale, un délai et la condition d’ouverture. Écrivez le texte, préparez le dépôt et confirmez. Pour un legs conditionnel, le dépôt retire cinq pièces à un adulte. Le bénéficiaire ne les reçoit qu’en honorant ce legs. Le texte libre raconte la volonté. Les champs du formulaire déterminent les effets simulés.
+
+### 48.1 · L’ouverture
+
+Le délai court depuis le dépôt. La génération, le délai et la condition doivent tous être satisfaits. Choisissez **Délai** pour une simple attente. Les autres conditions concernent la majorité, la direction de la maison, le mariage, la ruine, une naissance, une guerre, une rencontre, une enquête fructueuse, une extinction ou une succession. Un pli peut rester fermé ou disparaître faute de dépositaire. Un héritage réglé ne paie plus de seconde récompense à la réouverture.
+
+### 48.2 · Le poids du nom
+
+Les quatre jauges suivent la personne, sa famille, son quartier et les institutions. Elles peuvent évoluer en sens contraire. Les soutiens à la succession tiennent compte de la réputation familiale. Une dette entre maisons peut peser sur leurs relations pendant vingt-cinq ans. Une trêve continue de s’appliquer.
+
+**Mon nom et ma lignée** permet de renier son nom, de choisir celui du conjoint, de revendiquer un ascendant, de réhabiliter sa famille, de révéler un crime ou de porter un nom usurpé. **Fonder une branche** crée une maison reliée à la précédente. Le nom d’usage laisse intact le registre des parentés.
+
+### 48.3 · Les traces du passé
+
+Le regard **Personnage** donne accès aux actes laissés ou reçus et aux révélations publiques. Dans **Coulisses de l’auteur**, recherchez un nom ou un objet, choisissez un acte d’origine et comparez la preuve aux récits successifs. Les conséquences politiques liées au choix figurent sous la transmission. **Rejouer avant cet acte** ouvre une variante en B. La suite de l’original reste disponible. Au début d’une variante, **Examiner le choix fondateur** permet de reprendre la première décision.
+
+### 48.4 · Trois parcours sur mille ans
+
+| Départ | Première décision | Première occasion de réponse |
+|---|---|---|
+| Iris · Le serment de la couronne | Désobéir pour sauver Soren, tenir la porte ou négocier un passage | G2 |
+| Noé · Le crime de nos pères | Publier, brûler, monnayer les dépositions ou négocier le retour de Lyra | G3 |
+| Alix · La dette des quais | Accueillir les enfants, les confier au contremaître, demander trois adoptions ou repartir | G2 |
+
+Les trois décisions ont aussi un délai minimal de 35 ans. Pour observer le millénaire, confirmez le choix initial, réglez **Autonomie** sur **C**, cochez **Relais automatique au décès**, puis **Jusqu’à la fin**. Laissez cette case vide pour choisir vous-même la prochaine vie. Les adoptions d’Alix passent chacune par leur propre décision. Un refuge seul ne donne pas de droits de succession.
 
 ## Les mille vies de Dûr
 
