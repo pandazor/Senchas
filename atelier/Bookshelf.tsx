@@ -1,3 +1,7 @@
+import { Cortex } from "./Cortex";
+import { grandSiecle } from "./grandSiecle";
+import { freedoms } from "./model";
+import { Orbit, Sun } from "lucide-react";
 import { version } from "./beta";
 import { Help, Welcome, trails } from "./Help";
 import { LifeBuoy } from "lucide-react";
@@ -65,6 +69,7 @@ const sections = [
   "Espaces",
   "Intelligence artificielle",
   "Aide et diagnostic",
+  "Cortex",
 ];
 const labels = [
   "Intervalle (min)",
@@ -80,6 +85,7 @@ const icons = [
   SlidersHorizontal,
   Sparkles,
   LifeBuoy,
+  Orbit,
 ];
 const showDate = (v: number) =>
   v
@@ -138,6 +144,7 @@ export function Bookshelf({
           : "Expert",
     ),
     [compare, inspect] = useState<Book>();
+  const [angle, choose] = useState<(typeof freedoms)[number]>("Interprétation");
   const ok = ready && !busy;
   function report(e: unknown) {
     notify(e instanceof Error ? e.message : String(e));
@@ -217,6 +224,17 @@ export function Bookshelf({
           <div role="alert" className="shelfNotice">
             {message}
           </div>
+        )}
+        {section === 6 && (
+          <Cortex
+            key={doc.key}
+            active={section === 6}
+            docKey={doc.key}
+            cfg={cfg}
+            connect={() => setup(true)}
+            create={create}
+            ok={ok}
+          />
         )}
         {section === 5 && (
           <Help
@@ -514,6 +532,54 @@ export function Bookshelf({
               Mes livres.
             </p>
             <div className="shelfGrid">
+              <article className="siecle">
+                <Sun aria-hidden="true" />
+                <div>
+                  <small>1643 – 1723 · Prologue en 1638</small>
+                  <h3>Dans l’ombre du Roi-Soleil</h3>
+                  <p>
+                    Louis XIV et le Grand Siècle · 42 figures historiques, 4
+                    témoins fictifs et 8 rencontres.
+                  </p>
+                  <small>
+                    {angle === "Documentaire"
+                      ? "Les personnages lisent des synthèses sourcées."
+                      : angle === "Uchronie"
+                        ? "Imaginez une autre histoire dans une copie indépendante."
+                        : "Les voix et rencontres sont imaginées à partir de repères datés."}
+                  </small>
+                </div>
+                <div className="doors">
+                  <select
+                    aria-label="Lecture du Grand Siècle"
+                    value={angle}
+                    onChange={(e) =>
+                      choose(freedoms[e.currentTarget.selectedIndex])
+                    }
+                  >
+                    {freedoms.map((f) => (
+                      <option key={f}>{f}</option>
+                    ))}
+                  </select>
+                  <button
+                    disabled={!ok}
+                    className="primary"
+                    onClick={() =>
+                      run(async () => create(grandSiecle(angle), 5))
+                    }
+                  >
+                    Ouvrir les rencontres
+                  </button>
+                  <button
+                    disabled={!ok}
+                    onClick={() =>
+                      run(async () => create(grandSiecle(angle), 0))
+                    }
+                  >
+                    Jouer les trois quêtes
+                  </button>
+                </div>
+              </article>
               {examples.map((v, i) => (
                 <button
                   key={v.title}
@@ -883,17 +949,17 @@ export function Bookshelf({
               ouvert. Les autres modèles demandent leur propre validation.
               Vérifiez les données avant l’envoi.
             </small>
-            {configure && (
-              <ConnectionDialog
-                cfg={cfg}
-                apply={(v) => {
-                  connect(v);
-                  setup(false);
-                }}
-                close={() => setup(false)}
-              />
-            )}
           </>
+        )}
+        {configure && (
+          <ConnectionDialog
+            cfg={cfg}
+            apply={(v) => {
+              connect(v);
+              setup(false);
+            }}
+            close={() => setup(false)}
+          />
         )}
       </div>
     </Modal>

@@ -1,0 +1,18 @@
+# Chapitre 1 — Une enveloppe de trop
+@source Correspondance du port, chapitre 1
+@relation Lou | Malo | Sœur
+@mémoire Malo | J’ai vu la barque de Lou quitter le port.
+@secret Lou | Le sceau a été recollé.
+@rumeur Malo | On dit que la garnison manque de vivres.
+★★ lettre | La lettre du gouverneur
+Lou hésite au pied du phare. Le dernier bateau détache ses amarres.
+@choix Remettre le pli à Malo -> quai
+@conséquence Malo court au quai.
+@choix Brûler le pli
+@conséquence Il ne reste que la cire.
+@choix Attendre la prochaine marée
+@conséquence Le capitaine appareille sans message.
+★ quai | Un pas sur le pont
+Malo saisit la dernière aussière.
+@choix Sauter à bord
+@conséquence Le gouverneur aura sa réponse.

@@ -1,7 +1,7 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Sillage 0.26.0 bêta 1 · développement
+## Sillage 0.27.0 bêta 1 · développement
 
 **[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Essais de 5 à 45 minutes](docs/essai-beta.md) · [Nouveautés](CHANGELOG.md)
 
@@ -9,7 +9,13 @@ La version bureau est prévue pour Windows x64 (installateur et ZIP) et Linux x6
 
 [Guide d’utilisation](docs/sillage.md) · [Connexion à LM Studio](docs/distribution.md#ia-facultative) · [Notes de bêta](docs/beta.md)
 
-Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent six exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent sept exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+
+### De la Cour de France à votre propre récit
+
+Ouvrez **Exemples → Dans l’ombre du Roi-Soleil**. Explorez huit rencontres et trois quêtes, de la Fronde à la majorité de Louis XV. Pour partir de votre propre texte, ouvrez **Cortex → Essayer la lettre → Lire les annotations hors ligne**. La création ouvre une copie indépendante.
+
+[Guide du Grand Siècle et de Cortex](docs/cortex.md) · [Instructions pour une IA](sillage-ai/START-HERE.md) · [Skill](sillage-ai/SKILL.md) · [Schéma](sillage-ai/schema.json)
 
 ### Écrire une quête et vérifier ses embranchements
 
@@ -74,12 +80,13 @@ npm run build
 
 Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
 
-Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.26.0-beta.1-Web-portable.zip`.
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.27.0-beta.1-Web-portable.zip`.
 
 Pour le bureau, suivez les [étapes de construction Tauri](docs/distribution.md#compilation). La commande de développement qui ouvre le HTML existant garde son emplacement.
 
 ### Vérifier l’atelier
 
+- Après compilation, `npm run test:cortex` contrôle les rencontres, un parcours secret, le kit IA et les trois modes dans Chromium avec une API simulée.
 - Après compilation, `npm run test:quests` exerce le passage, le phare et une quête vierge sur la version publique. Définissez `SHOTS` sur un répertoire existant pour y enregistrer les captures et les deux exemples au format `.sillage`.
 
 - `npm run test:lives` vérifie les trois millénaires, réouvre chaque livre à 500 et 1 000 ans et contrôle les relais. Définissez `OUT` pour enregistrer ces six archives. Après compilation, `npm run test:lives:browser` teste le jeu et la reprise hors ligne.

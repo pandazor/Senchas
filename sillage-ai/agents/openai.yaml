@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sillage · Cortex"
+  short_description: "Préparer un projet Sillage à partir d’un récit"
+  default_prompt: "Utilise $sillage-ai pour transformer mon texte et mes passages étoilés en un projet importable dans Cortex."

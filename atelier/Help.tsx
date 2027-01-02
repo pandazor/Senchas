@@ -246,7 +246,7 @@ export const trails = [
   ],
   [
     "Explorer une œuvre",
-    "Choisissez une des six démonstrations. Chaque ouverture crée une copie modifiable.",
+    "Choisissez une démonstration. Chaque ouverture crée une copie modifiable.",
     -1,
   ],
 ] as const;
@@ -275,9 +275,7 @@ export function Welcome({
       </div>
       <p>{trails[path][1]}</p>
       <button className="primary" disabled={!ready} onClick={() => open(path)}>
-        {path === 5
-          ? "Voir les six exemples"
-          : "Démarrer dans un nouveau projet"}{" "}
+        {path === 5 ? "Voir les exemples" : "Démarrer dans un nouveau projet"}{" "}
         <ArrowRight />
       </button>
     </details>

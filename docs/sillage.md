@@ -2,9 +2,13 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Guide illustré des quêtes](quetes.md)
 
-## Versions bureau et Web portable 0.26.0 bêta 1
+## Versions bureau et Web portable 0.27.0 bêta 1
 
 Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Le format 19 apporte l’incarnation, le 20 les héritages et le 21 les campagnes et les fins explicites. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Le Grand Siècle et Cortex
+
+Depuis la plume **Bibliothèque d’auteur**, ouvrez **Exemples → Dans l’ombre du Roi-Soleil**, puis **La nuit de Vaux**. Avec **Cortex**, essayez la lettre du gouverneur ou analysez votre propre texte en neuf passes. Le guide exportable contient les instructions, les exemples et le schéma pour un assistant externe. [Parcours complet et limites](cortex.md).
 
 ## Les quêtes et les campagnes
 

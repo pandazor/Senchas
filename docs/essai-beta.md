@@ -1,4 +1,4 @@
-# Tester Sillage 0.26.0 bêta 1
+# Tester Sillage 0.27.0 bêta 1
 
 Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq téléchargements sont indépendants. Choisissez-en un seul. Cette bêta vise les ordinateurs x64. Gardez une copie séparée de vos textes.
 
@@ -8,6 +8,12 @@ Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq t
 2. Sous Linux, rendez l’AppImage exécutable dans les propriétés du fichier. Sur Debian, vous pouvez aussi utiliser le gestionnaire de paquets pour installer le DEB. Pour le ZIP Web, extrayez le dossier puis ouvrez Sillage.html dans un navigateur récent hors navigation privée.
 3. Dans la bibliothèque, ouvrez **Premiers pas**. Choisissez **Explorer une œuvre**, puis **Les mémoires de Dûr**. Changez une phrase, attendez **Enregistré**, fermez et relancez. Retrouvez-vous la phrase ?
 4. La plume en haut à gauche rouvre la bibliothèque. **Guide** ou **Ctrl + K** permet de retrouver une fonction.
+
+## 5 minutes à la cour de Louis XIV
+
+1. Dans **Exemples**, ouvrez **Dans l’ombre du Roi-Soleil** en documentaire. Choisissez **La nuit de Vaux** puis **Une réplique**. La source citée doit être disponible en août 1661.
+2. Revenez aux exemples et choisissez **Jouer les trois quêtes**. Dans **Aperçu**, cousez la poche en secret. Suivez les lettres puis aidez Madeleine pendant le grand hiver.
+3. Dans **Cortex**, choisissez **A · Manuel → Essayer la lettre → Lire les annotations hors ligne**. Vérifiez les deux quêtes proposées. Le [guide](cortex.md) explique aussi la connexion à une IA et la reprise d’une analyse.
 
 ## 10 minutes pour retrouver la clef
 

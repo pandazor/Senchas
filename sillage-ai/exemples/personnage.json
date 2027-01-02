@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "titre": "Le port",
+  "calendrier": "Chapitre",
+  "personnages": [
+    {
+      "id": "lou",
+      "nom": "Lou",
+      "role": "Messagère",
+      "alias": [
+        "La Mouette"
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ]
+}

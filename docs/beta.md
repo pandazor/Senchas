@@ -1,6 +1,8 @@
-# Sillage 0.26.0 bêta 1 · Campagnes et quêtes
+# Sillage 0.27.0 bêta 1 · Le Grand Siècle et Cortex
 
-Bienvenue dans la première bêta de Sillage destinée aux testeurs. Vous pouvez écrire un roman, explorer les relations d’un univers, essayer les voix de personnages et faire évoluer leurs familles pendant mille ans. L’atelier fonctionne hors ligne avec six exemples et six parcours de démarrage.
+Bienvenue dans la première bêta de Sillage destinée aux testeurs. Vous pouvez écrire un roman, explorer les relations d’un univers, essayer les voix de personnages et faire évoluer leurs familles pendant mille ans. L’atelier fonctionne hors ligne avec sept exemples et six parcours de démarrage.
+
+**Nouveauté** · Découvrez [Dans l’ombre du Roi-Soleil et le lecteur Cortex](cortex.md). Utilisez la version 0.27 pour éditer les parcours datés des personnages.
 
 ## Fichiers prévus pour la distribution
 
@@ -8,11 +10,11 @@ Cette version est en cours de test local. Les noms ci-dessous servent à identif
 
 | Usage | Fichier |
 |---|---|
-| Installer sous Windows x64 | Sillage-0.26.0-beta.1-Windows-x64.exe |
-| Essayer sous Windows x64 sans installateur | Sillage-0.26.0-beta.1-Windows-portable.zip |
-| Essayer sous Linux x64 | Sillage-0.26.0-beta.1-Linux-x64.AppImage |
-| Installer sous Debian ou une distribution compatible | Sillage-0.26.0-beta.1-Linux-x64.deb |
-| Utiliser le navigateur | Sillage-0.26.0-beta.1-Web-portable.zip |
+| Installer sous Windows x64 | Sillage-0.27.0-beta.1-Windows-x64.exe |
+| Essayer sous Windows x64 sans installateur | Sillage-0.27.0-beta.1-Windows-portable.zip |
+| Essayer sous Linux x64 | Sillage-0.27.0-beta.1-Linux-x64.AppImage |
+| Installer sous Debian ou une distribution compatible | Sillage-0.27.0-beta.1-Linux-x64.deb |
+| Utiliser le navigateur | Sillage-0.27.0-beta.1-Web-portable.zip |
 
 Pour vérifier un fichier, comparez son SHA-256 à la ligne correspondante de SHA256SUMS. Les sources de cette édition accompagnent les téléchargements dans Sources.zip. Le guide de test propose quatre parcours de 5 à 45 minutes.
 

@@ -11,7 +11,7 @@ def public_source(root: Path, dest: Path, prefix: str) -> Path:
         "src-tauri/build.rs", "src-tauri/Cargo.toml", "src-tauri/Cargo.lock",
         "src-tauri/tauri.conf.json", "src-tauri/sillage.xml", "src-tauri/sillage.svg",
         "tools/release.py", "tools/public_source.py",
-        "docs/essai-beta.md", "docs/beta.md", "docs/quetes.md",
+        "docs/cortex.md", "atelier/cortex.test.ts", "atelier/cortex.browser.mjs", "docs/essai-beta.md", "docs/beta.md", "docs/quetes.md",
         "docs/bac.png", "docs/phare.png", "docs/preuve.png",
         "atelier/quests.browser.mjs", "atelier/quests.test.ts",
         "atelier/horizons.test.ts", "atelier/portable.test.ts", "atelier/beta.test.ts", "atelier/centuries.test.ts",
@@ -21,7 +21,8 @@ def public_source(root: Path, dest: Path, prefix: str) -> Path:
         "atelier/tsconfig.json", "atelier/durImpressions.json", "atelier/durLong.json",
         "atelier/LISEZ-MOI.txt", "atelier/package.py",
     ]
-    for pattern in ("atelier/*.ts", "atelier/*.tsx", "atelier/*.css",
+    for pattern in ("sillage-ai/**/*.md", "sillage-ai/**/*.yaml", "sillage-ai/**/*.json",
+                    "sillage-ai/**/*.py", "sillage-ai/**/*.txt", "atelier/*.ts", "atelier/*.tsx", "atelier/*.css",
                     "src-tauri/src/*.rs", "src-tauri/icons/*.png", "src-tauri/icons/*.ico",
                     "checks/*.test.ts"):
         names.extend(str(p.relative_to(root).as_posix()) for p in (root.glob(pattern))

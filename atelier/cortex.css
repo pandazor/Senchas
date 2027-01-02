@@ -1,0 +1,197 @@
+.cortex {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cxHead,
+.cxItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cxHead h2,
+.cxHead p {
+  margin: 4px 0;
+}
+.cxHead small,
+.cortex li[aria-current="step"],
+.cxItem small {
+  color: var(--gold);
+}
+.cxColumns,
+.cxModes,
+.cxItems,
+.cxMarks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.cxModes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cxModes button {
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: left;
+  white-space: normal;
+  min-width: 0;
+}
+.cxColumns > div,
+.cxReview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: #101826;
+}
+.cxColumns h3,
+.cxReview h3,
+.cxColumns p {
+  margin: 0;
+}
+.cxColumns ol {
+  columns: 2;
+  font-size: 13px;
+  color: var(--dim);
+  margin: 0;
+  padding-left: 22px;
+}
+.cortex progress {
+  accent-color: #6ad7c3;
+  width: 100%;
+}
+.cxItem {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.cxItem span {
+  flex: 1;
+}
+.cxItem small {
+  display: block;
+}
+.cxLoad {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: var(--gold);
+  cursor: pointer;
+}
+.cxLoad input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cxLoad:focus-within {
+  outline: 2px solid var(--gold);
+}
+.cxReview {
+  margin-top: 14px;
+}
+.cortex .cxGrant {
+  display: block;
+  color: #ffcc91;
+  font-size: 14px;
+}
+.cxGrant input {
+  width: auto;
+  margin-right: 8px;
+}
+.cortex pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 300px;
+  overflow: auto;
+}
+.cortex textarea {
+  min-height: 86px;
+}
+.cortex [role="alert"] {
+  color: #ffb69e;
+  white-space: pre-wrap;
+}
+.cxReview textarea {
+  font: 13px/1.5 monospace;
+}
+.cxColumns .row,
+.cxReview .row {
+  flex-wrap: wrap;
+}
+.cortex button {
+  white-space: normal;
+  height: auto;
+}
+.shelf .siecle {
+  grid-column: 1/-1;
+  background: linear-gradient(112deg, #302637, #1c253b 67%, #1d3340);
+  border: 1px solid #977445;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 17px;
+  padding: 22px;
+  position: relative;
+}
+.siecle h3 {
+  margin: 3px 0;
+  font:
+    28px/1.2 Georgia,
+    serif;
+  color: #ffdc98;
+}
+.siecle small {
+  color: #edd3a7;
+}
+.siecle p {
+  margin: 5px 0;
+}
+.siecle svg {
+  color: #f3c47c;
+  width: 48px;
+  height: 48px;
+}
+.siecle .doors {
+  display: grid;
+  gap: 8px;
+}
+.siecle .doors button {
+  white-space: normal;
+  justify-content: center;
+}
+@media (max-width: 780px) {
+  .cxModes,
+  .cxColumns,
+  .cxItems,
+  .shelf .siecle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelf .siecle > svg {
+    display: none;
+  }
+  .cxColumns ol {
+    columns: 1;
+  }
+  .cxColumns > div,
+  .cxReview {
+    padding: 9px;
+  }
+  .cxModes button {
+    gap: 4px;
+  }
+  .cortex button {
+    max-width: 100%;
+  }
+}

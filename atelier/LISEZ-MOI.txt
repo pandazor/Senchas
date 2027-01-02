@@ -1,4 +1,4 @@
-SILLAGE 0.26.0 bêta 1   •   Atelier narratif hors ligne
+SILLAGE 0.27.0 bêta 1   •   Atelier narratif hors ligne
 
 PREMIÈRE OUVERTURE
 • Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
@@ -11,6 +11,15 @@ PREMIÈRE OUVERTURE
 • Cliquez sur la plume en haut à gauche pour retrouver la Bibliothèque
   d’auteur. Mes livres permet de créer un projet ou d’ouvrir un fichier.
   Exemples ouvre une copie indépendante à essayer sans compte ni IA.
+
+LE GRAND SIÈCLE ET CORTEX
+Dans Exemples, ouvrez Dans l’ombre du Roi-Soleil puis La nuit de Vaux.
+Pour vos écrits, ouvrez Cortex dans la bibliothèque. Essayez la lettre du
+gouverneur, puis Lire les annotations hors ligne. B permet de valider chaque
+passe. C propose une lecture en série après autorisation. Enregistrez le
+brouillon avant de fermer. Le bouton Exporter le guide IA fonctionne sans
+connexion. Consultez cortex.md dans le ZIP portable. Gardez la version 0.27
+pour les parcours datés des personnages.
 
 LES QUÊTES DU NORD
 Ouvrez Exemples → Le passage du Nord. Dans Aperçu, cédez votre place.

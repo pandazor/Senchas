@@ -296,7 +296,14 @@ export function Room(
   );
   const here = seats.filter((s) => s.present);
   const outside = book.cards.filter(
-    (c) => c.agent && !seats.some((s) => s.who === c.id),
+    (c) =>
+      c.agent &&
+      !seats.some((s) => s.who === c.id) &&
+      (book.clock !== "Date" ||
+        m.frame?.at === undefined ||
+        m.frame.freedom === "Uchronie" ||
+        ((c.since ?? -Infinity) <= m.frame.at &&
+          (c.until ?? Infinity) >= m.frame.at)),
   );
   function admit(key: string) {
     const c = outside.find((x) => x.id === key);
@@ -353,7 +360,7 @@ export function Room(
           <div className="eyebrow">
             Table ronde {m.origin && " · Variante"}{" "}
             {m.period > 0 &&
-              !(book.clock === "Chapitre" && m.frame?.at === m.period) &&
+              m.frame?.at !== m.period &&
               " · Chapitre " + m.period}
             {m.frame &&
               " · " +

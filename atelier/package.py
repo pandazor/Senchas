@@ -18,6 +18,10 @@ with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
     bundle.write(here.parent / "docs" / "essai-beta.md", "Sillage/Guide-beta.md")
     for item in ("quetes.md", "bac.png", "phare.png", "preuve.png"):
         bundle.write(here.parent / "docs" / item, "Sillage/" + item)
+    bundle.write(here.parent / "docs" / "cortex.md", "Sillage/cortex.md")
+    for item in sorted((here.parent / "sillage-ai").rglob("*")):
+        if item.is_file() and item.suffix in {".md", ".yaml", ".json", ".txt", ".py"}:
+            bundle.write(item, "Sillage/" + item.relative_to(here.parent).as_posix())
     bundle.write(here / "LISEZ-MOI.txt", "Sillage/LISEZ-MOI.txt")
     bundle.write(here.parent / "LICENSE", "Sillage/LICENSE")
     bundle.writestr("Sillage/Licences-tierces.txt", "\n\n".join(notices))

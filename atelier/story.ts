@@ -131,7 +131,22 @@ export const occasions = [
   "Rencontre diplomatique",
   "Après une trahison",
 ];
+export function stageAt(c: Card, at = Infinity) {
+  return c.story.stages
+    ?.filter((s) => s.at <= at)
+    .sort((a, b) => b.at - a.at)[0];
+}
 export function actorAt(c: Card, at?: number): Card {
+  const stage = stageAt(c, at);
+  if (stage) {
+    c = {
+      ...c,
+      voice: stage.voice || c.voice,
+      fields: c.fields.map((f) =>
+        f.name === "Rôle" ? { ...f, value: stage.role } : f,
+      ),
+    };
+  }
   if (
     at === undefined ||
     !c.identity.memories.some((m) => m.learned !== undefined && m.learned > at)
@@ -276,6 +291,15 @@ export function contextFor(
       );
     }
   }
+  const period = stageAt(c, at);
+  if (period)
+    add(
+      period.role + " · " + period.text,
+      "Parcours · " + dateLabel(b, period.at),
+      true,
+      20,
+      { source: period.origin },
+    );
   const life = c.story;
   for (const key of Object.keys(bioFields) as BioKey[]) {
     if (key !== "youth" && (life.adultFrom ?? -Infinity) > at) continue;
@@ -313,7 +337,13 @@ export function contextFor(
     for (const line of d.text.split(/\n\s*\n/)) {
       for (const chunk of line.match(/[\s\S]{1,950}(?:\s|$)|[\s\S]{1,950}/g) ||
         [])
-        add(chunk, "Document", d.share, 4, { source, document: true });
+        add(
+          chunk,
+          "Document",
+          d.share,
+          b.clock === "Date" && d.at === at ? 42 : 4,
+          { source, document: true },
+        );
     }
   }
   for (const r of narrative(b, c, frame, audience, trusted)) {

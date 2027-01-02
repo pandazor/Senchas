@@ -282,6 +282,17 @@ const member = z.object({
   privileged: z.boolean(),
 });
 const story = z.object({
+  stages: z
+    .array(
+      z.strictObject({
+        at: num,
+        role: str,
+        text: str,
+        origin: str,
+        voice: str,
+      }),
+    )
+    .optional(),
   public: str.default(""),
   inside: str.default(""),
   restricted: str.default(""),

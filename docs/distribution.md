@@ -98,9 +98,13 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.27 · Le Grand Siècle et Cortex
+
+Dans **Bibliothèque d’auteur**, choisissez **Exemples** pour le livre historique ou **Cortex** pour le guide IA et l’analyse d’un texte. [Mode d’emploi](cortex.md). Les parcours datés sont facultatifs. Conservez un export avant tout retour à une ancienne édition.
+
 ### Développement 0.26 · Scènes et campagnes
 
-La version Web et le bureau partagent les mêmes six exemples. Ouvrez [les deux quêtes du Nord](quetes.md) dans **Exemples**. Les nouvelles campagnes et fins explicites utilisent le format 21. Le premier passage à ce format crée un point de sécurité. Avant de mettre à niveau une copie, gardez un export externe lisible par l’ancienne version. Les deux exemples sont autonomes et ne nécessitent aucune connexion IA.
+La version Web et le bureau partagent les mêmes exemples. Ouvrez [les deux quêtes du Nord](quetes.md) dans **Exemples**. Les nouvelles campagnes et fins explicites utilisent le format 21. Le premier passage à ce format crée un point de sécurité. Avant de mettre à niveau une copie, gardez un export externe lisible par l’ancienne version. Les deux exemples sont autonomes et ne nécessitent aucune connexion IA.
 
 ### Développement 0.25 · Les héritages de Dûr
 

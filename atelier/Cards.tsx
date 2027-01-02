@@ -1,3 +1,6 @@
+import { TimeField } from "./Time";
+import { dateLabel } from "./story";
+import { atDate } from "./evolution";
 import { FamilyCard } from "./Dynasties";
 import { CharacterExport } from "./CharacterExport";
 import { Participation } from "./Collectives";
@@ -351,6 +354,24 @@ function Profile({
   select,
 }: { tie: (l: Link) => void; select: (k: string) => void } & Single) {
   const [custom, show] = useState(false);
+  const stages = c.story.stages || [];
+  function editStage(
+    i: number,
+    key: keyof (typeof stages)[number],
+    value: string | number,
+  ) {
+    patch(
+      {
+        story: {
+          ...c.story,
+          stages: stages.map((item, n) =>
+            n === i ? { ...item, [key]: value } : item,
+          ),
+        },
+      },
+      "epoch" + i + key,
+    );
+  }
   const fields = custom ? c.fields : c.fields.filter((f) => !f.hidden);
   return (
     <div className="sheet">
@@ -369,6 +390,83 @@ function Profile({
           />
         </label>
       </div>
+      {c.agent && (
+        <details open={!!c.story.stages?.length}>
+          <summary>Parcours daté · {stages.length} époques</summary>
+          <small>
+            La dernière étape atteinte donne sa voix et son rôle au personnage.
+            Le contexte de l’étape peut être partagé avec le modèle. Réservez
+            les secrets au Lore.
+          </small>
+          {stages.map((s, i) => (
+            <details key={i}>
+              <summary>
+                {dateLabel(book, s.at)} · {s.role}
+              </summary>
+              <TimeField
+                book={book}
+                required
+                label="À partir de"
+                value={s.at}
+                set={(at) => {
+                  if (at !== undefined) editStage(i, "at", at);
+                }}
+              />
+              {(stages.some((v, n) => n !== i && v.at === s.at) ||
+                s.at < (c.since ?? -Infinity) ||
+                s.at > (c.until ?? Infinity)) && (
+                <small role="alert">
+                  Date en double ou en dehors de la période de la fiche.
+                </small>
+              )}
+              {(["role", "text", "voice", "origin"] as const).map(
+                (field, j) => (
+                  <Text
+                    key={field}
+                    label={["Rôle", "Contexte partagé", "Voix", "Source"][j]}
+                    value={s[field]}
+                    multi={j === 1}
+                    set={(v) => editStage(i, field, v)}
+                  />
+                ),
+              )}
+              <button
+                onClick={() =>
+                  patch({
+                    story: {
+                      ...c.story,
+                      stages: stages.filter((_, n) => n !== i),
+                    },
+                  })
+                }
+              >
+                Retirer cette époque
+              </button>
+            </details>
+          ))}
+          <button
+            onClick={() =>
+              patch({
+                story: {
+                  ...c.story,
+                  stages: [
+                    ...stages,
+                    {
+                      at: c.since ?? atDate(book),
+                      role: "Nouvelle époque",
+                      text: "",
+                      voice: "",
+                      origin: "",
+                    },
+                  ],
+                },
+              })
+            }
+          >
+            <Plus /> Ajouter une époque
+          </button>
+        </details>
+      )}
       <datalist id="kinds">
         {[
           ...new Set([

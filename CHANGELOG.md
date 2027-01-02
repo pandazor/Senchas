@@ -1,5 +1,12 @@
 # Versions de Sillage
 
+## 0.27.0 bêta 1 · Le Grand Siècle et Cortex
+
+- Le [Grand Siècle](docs/cortex.md) couvre les 80 ans de 1643 à 1723 avec un prologue en 1638. Il réunit 46 personnages, 18 groupes, 132 liens, 179 repères, huit tables rondes et trois quêtes.
+- Un parcours daté précise les rôles et les voix. La vue auteur permet de remonter aux sources et à la date d’apprentissage.
+- Cortex lit les annotations sans serveur en A. En B, réglage par défaut, l’auteur valide les propositions successives. C traite les fragments à la suite sur autorisation explicite. Tous les modes demandent une création manuelle dans un livre indépendant.
+- [Kit Sillage IA](sillage-ai/START-HERE.md) exportable, schéma, exemples, contrôle hors ligne et fichier de reprise. Les anciens livres restent lisibles. Gardez Sillage 0.27 pour modifier des parcours datés.
+
 ## 0.26.0 bêta 1 · Campagnes et quêtes
 
 - Dans **Scènes**, le graphe global réunit campagnes, quêtes, scènes et fins. Un clic sur un choix permet d’en modifier la suite. Organiser permet de classer les scènes existantes.

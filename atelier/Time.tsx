@@ -220,9 +220,27 @@ export function Viewpoint({
   open?: boolean;
 }) {
   const { known, spoken } = contextFor(book, c, frame, audience);
-  const lore = paragraphs(asOf(book, frame.at))
-    .map((p) => visibleFact(p, c.id))
-    .filter(Boolean);
+  const lore = paragraphs(asOf(book, frame.at)).flatMap((p) => {
+    const k = p.known.find((x) => x.who === c.id),
+      text = visibleFact(p, c.id);
+    return k && text
+      ? [
+          {
+            key: p.id,
+            text,
+            info: [
+              k.level,
+              k.learned !== undefined ? dateLabel(book, k.learned) : "",
+              k.via,
+              k.source,
+              k.share,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          },
+        ]
+      : [];
+  });
   const mem = actorAt(c, frame.at).identity.memories;
 
   return (
@@ -238,14 +256,16 @@ export function Viewpoint({
       {(mem.length > 0 || lore.length > 0) && (
         <details>
           <summary>
-            Lore et souvenirs de la fiche · {lore.length + mem.length}
+            Pourquoi sait-il cela ? · Lore et souvenirs de la fiche ·{" "}
+            {lore.length + mem.length}
           </summary>
           <small>
             Vue de l’auteur. La diffusion dépend du droit de parole et de la
             question. En documentaire, seuls les documents sont cités.
           </small>
-          {lore.map((text, i) => (
-            <div className="evidence" key={i}>
+          {lore.map(({ key, text, info }) => (
+            <div className="evidence" key={key}>
+              <small>{info}</small>
               <strong>Lore · version connue</strong>
               <p>{text}</p>
             </div>

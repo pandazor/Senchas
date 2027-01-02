@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "titre": "Le port",
+  "calendrier": "Chapitre",
+  "personnages": [
+    {
+      "id": "lou",
+      "nom": "Lou",
+      "role": "Messagère",
+      "alias": [
+        "La Mouette"
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    },
+    {
+      "id": "malo",
+      "nom": "Malo",
+      "role": "Marin",
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "organisations": [
+    {
+      "id": "vigie",
+      "nom": "La Vigie",
+      "type": "Guilde",
+      "membres": [
+        "lou"
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "quetes": [
+    {
+      "id": "pli",
+      "titre": "La lettre",
+      "texte": "La barque s’éloigne.",
+      "choix": [
+        {
+          "texte": "Remettre le pli",
+          "consequence": "Le capitaine déplie la lettre."
+        },
+        {
+          "texte": "Se taire",
+          "consequence": "Le bateau part."
+        }
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "evenements": [
+    {
+      "date": 1,
+      "titre": "Départ",
+      "texte": "La barque quitte le port.",
+      "temoins": [
+        "malo"
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "savoirs": [
+    {
+      "date": 1,
+      "titre": "Le sceau",
+      "secret": true,
+      "texte": "La cire a fondu.",
+      "lecteurs": [
+        {
+          "qui": "lou",
+          "appris": 1,
+          "niveau": "Totalement",
+          "parole": "Garder le silence"
+        }
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "rencontres": [
+    {
+      "titre": "Au port",
+      "date": 1,
+      "sujet": "Le dernier bateau",
+      "participants": [
+        "lou",
+        "malo"
+      ],
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ],
+  "relations": [
+    {
+      "de": "lou",
+      "vers": "malo",
+      "nature": "Sœur",
+      "source": "Exemple fictif · chapitre 1",
+      "confiance": "Inventé"
+    }
+  ]
+}
