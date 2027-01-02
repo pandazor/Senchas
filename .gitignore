@@ -18,3 +18,5 @@ desktop-dist/
 src-tauri/target/
 src-tauri/gen/
 release/
+
+src-tauri/notices-linux.txt

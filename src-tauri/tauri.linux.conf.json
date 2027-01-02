@@ -1,0 +1,27 @@
+{
+  "productName": "Sillage Test Linux",
+  "mainBinaryName": "sillage-test-linux",
+  "identifier": "fr.senchas.sillage.testlinux",
+  "app": {
+    "windows": [{
+      "title": "Sillage · Test Linux",
+      "width": 1330,
+      "height": 875,
+      "minWidth": 670,
+      "minHeight": 500,
+      "dragDropEnabled": false
+    }]
+  },
+  "bundle": {
+    "targets": ["deb", "appimage"],
+    "linux": {
+      "deb": {
+        "section": "editors",
+        "files": {"/usr/share/doc/sillage-test-linux/copyright": "notices-linux.txt"}
+      },
+      "appimage": {
+        "files": {"/usr/share/doc/sillage-test-linux/copyright": "notices-linux.txt"}
+      }
+    }
+  }
+}
