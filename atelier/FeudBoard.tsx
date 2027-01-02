@@ -114,7 +114,7 @@ export function FeudBoard({
             change((d, b) => {
               if (!d.era) return;
               if (ended) d.end = futureEnd;
-              b.format = 16;
+              if (b.format < 16) b.format = 16;
               d.era.feuds = attitude;
               d.mode = d.plots.creation = d.saga.director = "B";
             })

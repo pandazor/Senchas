@@ -1,3 +1,4 @@
+import { ledger, pair as housePair } from "./lineage";
 import { casePressure, caseKey, affairs } from "./feuds";
 import { imprints, pressure as legacyPressure } from "./scarMemory";
 import { projection } from "./indexes";
@@ -310,6 +311,14 @@ export function relations(
       k = key(from, to);
     if (a && b && a !== b && !pairs.has(k)) pairs.set(k, { a, b, route });
   }
+  const disputes = w.dynasty ? ledger(s).relations : undefined;
+  for (const entry of disputes?.values() ?? [])
+    if (
+      entry.dyn?.other &&
+      entry.dyn.kind === "Verdict" &&
+      year - elapsedYears(w, entry.tick) < 30
+    )
+      add(entry.dyn.home, entry.dyn.other);
   for (const e of p.camps.values()) add(...e.history!.pair);
   for (const entry of cases?.latest.values() ?? []) {
     const f = entry.feud!;
@@ -420,15 +429,33 @@ export function relations(
         deterrence -
         (allied ? 23 : 0);
       const claim = links.some((l) => l.kind === "Protectorat");
-      const pressure = base + (claim ? 16 : 0) + (crisis ? 18 : 0);
+      const succession = disputes?.get(housePair(a.id, b.id));
+      const crisisOfHouse =
+        succession &&
+        year - elapsedYears(w, succession.tick) < 30 &&
+        ["Intervention étrangère", "Guerre civile", "Scission"].includes(
+          succession.dyn?.choice || "",
+        )
+          ? succession
+          : undefined;
+      const pressure =
+        (crisisOfHouse
+          ? crisisOfHouse.dyn?.choice === "Guerre civile"
+            ? 82
+            : 46
+          : 0) +
+        base +
+        (claim ? 16 : 0) +
+        (crisis ? 18 : 0);
       const family = casePressure(cases, caseKey(a.id, b.id), year);
       const tension = p.camps.has(k)
         ? 100
         : truce
           ? Math.min(25, pct(base))
           : pct(pressure + family.score);
-      const motive =
-        family.source && tension >= 60 && pressure < 60
+      const motive = crisisOfHouse
+        ? "Succession · " + crisisOfHouse.what
+        : family.source && tension >= 60 && pressure < 60
           ? "Vendetta · " + family.source.feud!.title
           : claim
             ? "Indépendance et fin du tribut"
@@ -463,6 +490,7 @@ export function relations(
         prev,
         past,
         family,
+        crisisOfHouse,
         unadjusted: pressure,
         grievance: angry ? grievance : undefined,
         tension,
@@ -987,7 +1015,14 @@ export function historicAgenda(w: World, s: State) {
       info.versionB = "Les livraisons sont devenues impossibles.";
     }
   }
-  if (
+  if (info.stage === "Crise" && choice.crisisOfHouse) {
+    info.dynasty = choice.crisisOfHouse.id;
+    info.motive = "Succession · " + choice.crisisOfHouse.what;
+    reasons.push(choice.crisisOfHouse);
+  } else if (past?.dynasty && ["Mobilisation", "Guerre"].includes(info.stage)) {
+    info.dynasty = past.dynasty;
+    info.motive = past.motive;
+  } else if (
     info.stage === "Crise" &&
     choice.family.source &&
     choice.unadjusted < 60

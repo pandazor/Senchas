@@ -1,4 +1,4 @@
-SILLAGE 0.21.0 bêta 1   •   Atelier narratif hors ligne
+SILLAGE 0.22.0 bêta 1   •   Atelier narratif hors ligne
 
 PREMIÈRE OUVERTURE
 • Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
@@ -40,6 +40,13 @@ une initiative et suivez le devenir du pacte. Pour rejouer une décision,
 ouvrez Projet → Historique des sauvegardes. Sur le point Avant décision,
 cliquez sur Créer une variante et donnez-lui un nom.
 
+LES DYNASTIES DE DÛR
+Dans Vie du monde, choisissez Les dynasties de Dûr et ouvrez un parcours.
+B permet de valider les décisions. C permet la simulation autonome.
+Dans Dynasties, consultez l’arbre daté, les lois et les pactes de chaque
+maison. Sous Successions, choisissez un verdict puis créez une variante
+avant cette décision. Elle s’ouvre dans un projet distinct en B.
+
 REPRENDRE UN PROJET EXISTANT
 1. Dans l’ancienne fenêtre, attendez Enregistré, cliquez sur Exporter
    et gardez le JSON complet à part. Fermez la fenêtre avant la mise à jour.
@@ -47,9 +54,9 @@ REPRENDRE UN PROJET EXISTANT
    L’application de bureau a sa propre bibliothèque. Pour passer de l’une
    à l’autre, choisissez Mes livres → Ouvrir un fichier puis votre JSON.
 3. Vérifiez le dernier texte et les annotations. Enregistrez une copie
-   .sillage sur un deuxième support. Les formats JSON 1 à 16 sont acceptés.
-   Les vendettas et les variantes indépendantes utilisent le format 16.
-   Gardez une copie au format précédent pour revenir à Sillage 0.20.
+   .sillage sur un deuxième support. Les formats JSON 1 à 17 sont acceptés.
+   Les vendettas et les variantes indépendantes demandent au moins le format 16.
+   Les dynasties utilisent le format 17. Gardez une copie pour 0.21.
 4. Si un projet ancien a été converti dans le même navigateur, vous pouvez
    aussi récupérer son original depuis le menu du projet après enregistrement.
 

@@ -1,6 +1,13 @@
 # Versions de Sillage
 
-## 0.21.0 bêta 1 · En développement
+## 0.22.0 bêta 1 · En développement
+
+- Chaque maison peut fixer sa loi, nouer des alliances par mariage et accueillir une personne déjà présente dans le récit. L’arbre daté distingue origines, adoption et tutelle.
+- Les successions séparent patrimoine, titre, commandement et archives. Un régent peut contester la majorité de son pupille. Les héritiers peuvent reprendre une revendication ancienne.
+- Trois dynasties de Dûr se jouent en B ou en C. Revenir avant un verdict ouvre une variante indépendante en B.
+- Le format 17 s’active à la demande sur une simulation existante. Les projets antérieurs gardent leurs règles lors de l’ouverture.
+
+## 0.21.0 bêta 1 · Vendettas et sauvegardes
 
 - Le menu Projet regroupe sauvegarde rapide, points nommés, export, restauration et variantes indépendantes. Les opérations sensibles conservent jusqu’à quatre points de sécurité.
 - Les héritiers peuvent proposer un accord, le contester ou rappeler une dette. Les archives et les engagements tenus ou trahis modifient les relations entre maisons.

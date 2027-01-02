@@ -1,3 +1,4 @@
+import { dynastic, ledger } from "./lineage";
 import { personalVote } from "./scarMemory";
 import { wartimeLoss } from "./scars";
 import { citizen, childrenOf } from "./society";
@@ -211,7 +212,16 @@ function pickVotes(
       yes,
       reason,
       line,
-      power: weight(h, p, m, age(w, p)),
+      power: weight(
+        w.dynasty &&
+          ledger(s).offices.get(h.id)?.choice === "Codirection" &&
+          m.role === "Codirection"
+          ? { ...h, leader: p.who }
+          : h,
+        p,
+        m,
+        age(w, p),
+      ),
       betrays: yes && m.loyalty <= 1 && chance(w, result.length + 52) < 35,
     });
   }
@@ -492,6 +502,7 @@ function proposal(
       (act === "Séparation" ? " se séparent." : " se marient.");
   }
   if (act === "Succession") {
+    if (w.dynasty && dynastic(s, h)) return; // The family court handles vacancies, claims and regencies.
     const candidates = heirs(w, s, h, h.leader).filter(
       (p) => !protectedLife(w, p),
     );
@@ -885,6 +896,7 @@ export function collectiveAgenda(b: Book, w: World, s: State) {
     if (past && w.tick - past.last < stride * step) continue;
     if (
       !h.leader &&
+      (!w.dynasty || !dynastic(s, h)) &&
       h.members.length &&
       heirs(w, s, h).length &&
       (!past || day - Math.floor(past.failed / step) >= duration)

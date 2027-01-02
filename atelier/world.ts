@@ -1,3 +1,4 @@
+import { dynastyAgenda, prepare, bindPromise } from "./dynasty";
 import { caseSlot, feudAgenda, beginCase } from "./feuds";
 import { prepareScars } from "./scars";
 import { imprints, initiativeBias } from "./scarMemory";
@@ -74,8 +75,75 @@ export function createWorld(
   return w;
 }
 export function branchWorld(b: Book, w: World, tick: number, name: string) {
-  const copy = structuredClone(w);
+  const copy = pastWorld(w, tick);
   copy.path = id();
+  const ids = new Set(copy.log.map((e) => e.id));
+  const prev = new Map<string, string>();
+  for (const e of copy.log) {
+    const m = b.meetings.find((m) => m.id === e.meeting);
+    if (!m) continue;
+    const next = structuredClone(m);
+    next.id = id();
+    next.frame = { ...next.frame, path: copy.path };
+    next.title = name + " · " + m.title;
+    next.events = next.events.slice(
+      0,
+      e.affair?.deliberation ?? e.lines.length,
+    );
+    b.meetings.push(next);
+    prev.set(m.id, next.id);
+    e.meeting = next.id;
+  }
+  const rows = priorRows(b, w, copy, ids);
+  for (const r of rows) if (r.meeting) r.meeting = prev.get(r.meeting);
+  b.tracks.push({ id: copy.path, name, rows });
+  b.worlds.push(copy);
+  return copy;
+}
+// A late fork of a millennium could exceed the portable archive limit if the
+// original journal and the alternative were stored in the same project.
+export function arbitrationBook(
+  b: Book,
+  path: string,
+  tick: number,
+  title: string,
+) {
+  const w = b.worlds.find((t) => t.path === path);
+  if (
+    !w?.dynasty ||
+    !w.log.some((e) => e.tick === tick && e.dyn?.claims?.length)
+  )
+    throw Error("Décision introuvable");
+  const copy = pastWorld(w, tick);
+  copy.mode = copy.plots.creation = copy.saga.director = "B";
+  const ids = new Set(copy.log.map((e) => e.id));
+  const later = new Set(
+    w.log.filter((e) => e.tick >= tick && e.meeting).map((e) => e.meeting),
+  );
+  const next: Book = {
+    ...b,
+    title,
+    worlds: b.worlds.map((t) => (t === w ? copy : t)),
+    tracks: b.tracks.map((t) =>
+      t.id === path
+        ? { ...t, name: title, rows: priorRows(b, w, copy, ids) }
+        : t,
+    ),
+    meetings: b.meetings.filter((m) => !later.has(m.id)),
+  };
+  const s = snapshot(copy);
+  const pending = dynastyAgenda(next, copy, s);
+  if (pending) {
+    if (copy.era) register(copy, pending, s);
+    copy.pending = pending;
+  }
+  return next;
+}
+function pastWorld(w: World, tick: number) {
+  const copy = structuredClone({
+    ...w,
+    log: w.log.filter((e) => e.tick < tick),
+  });
   copy.tick = Math.max(0, Math.min(w.tick, tick));
   delete copy.pending;
   const later = new Set(
@@ -107,25 +175,10 @@ export function branchWorld(b: Book, w: World, tick: number, name: string) {
     if (copy.era.since > copy.tick) delete copy.era;
     else copy.era.stories = copy.era.stories.filter((t) => t.at <= copy.tick);
   }
-  copy.log = copy.log.filter((e) => e.tick < copy.tick);
-  const ids = new Set(copy.log.map((e) => e.id)),
-    prev = new Map<string, string>();
-  for (const e of copy.log) {
-    const m = b.meetings.find((m) => m.id === e.meeting);
-    if (!m) continue;
-    const next = structuredClone(m);
-    next.id = id();
-    next.frame = { ...next.frame, path: copy.path };
-    next.title = name + " · " + m.title;
-    // Only the original exchange belongs to this point in the simulation.
-    next.events = next.events.slice(
-      0,
-      e.affair?.deliberation ?? e.lines.length,
-    );
-    b.meetings.push(next);
-    prev.set(m.id, next.id);
-    e.meeting = next.id;
-  }
+  if (copy.dynasty && copy.dynasty.since > copy.tick) delete copy.dynasty;
+  return copy;
+}
+function priorRows(b: Book, w: World, copy: World, ids: Set<string>) {
   const source = worldTrack(b, w).rows;
   const rows = structuredClone(
     source.filter(
@@ -135,15 +188,8 @@ export function branchWorld(b: Book, w: World, tick: number, name: string) {
         (r.tick !== undefined ? r.tick < copy.tick : r.at < dayAt(copy)),
     ),
   );
-  for (const r of rows) if (r.meeting) r.meeting = prev.get(r.meeting);
   const keep = new Set(rows.map((r) => r.id));
-  b.tracks.push({
-    id: copy.path,
-    name,
-    rows: rows.filter((r) => !r.ref || keep.has(r.ref)),
-  });
-  b.worlds.push(copy);
-  return copy;
+  return rows.filter((r) => !r.ref || keep.has(r.ref));
 }
 export function addSignal(w: World, from: string, text: string) {
   const s = signal.parse({
@@ -352,6 +398,7 @@ export function decide(b: Book, w: World, yes: boolean) {
   const e = w.pending;
   if (!e) return;
   if (yes) {
+    if (w.dynasty && e.feud && !e.dyn) bindPromise(b, w, snapshot(w), e);
     e.approved = true;
     commit(b, w, e);
   } else if (e.plot && !e.plot.start && !e.plot.hire) {
@@ -908,7 +955,8 @@ function* simulate(
     }
     const e =
       (state &&
-        ((w.era && historicAgenda(w, state)) ||
+        ((w.dynasty && dynastyAgenda(b, w, state)) ||
+          (w.era && historicAgenda(w, state)) ||
           (w.era?.feuds && feudAgenda(w, state)) ||
           sagaAgenda(b, w, state, where) ||
           plotAgenda(b, w, state) ||
@@ -925,6 +973,10 @@ function* simulate(
           : w.tick + 1;
       continue;
     }
+    if (state && w.dynasty && e.affair) {
+      bindPromise(b, w, state, e);
+      prepare(w, state, e, b);
+    }
     if (w.era && state && e.affair && !e.plot && !e.saga) register(w, e, state);
     if (state && w.era?.version === 2 && e.affair) prepareScars(w, state, e);
     if (state && w.era?.feuds && e.affair) beginCase(w, state, e);
@@ -934,7 +986,7 @@ function* simulate(
         : w.people
             .filter((p) => [e.actor, e.target].includes(p.who))
             .map((p) => p.mode || w.mode);
-    if (e.feud) modes.push(w.mode);
+    if (e.feud || e.dyn) modes.push(w.mode);
     if (e.scars) {
       modes.push(w.mode);
       for (const p of w.people)

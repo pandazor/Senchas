@@ -3,6 +3,9 @@ import { Observatory } from "./Observatory";
 import { Archives } from "./Archives";
 import type { Launch } from "./Journey";
 import { durTitles } from "./horizonModel";
+import { Dynasties, Decision } from "./Dynasties";
+import { paths as crownPaths } from "./dynastyModel";
+import { Crown } from "lucide-react";
 import { FeudDecision } from "./FeudBoard";
 import { pathsOfDur } from "./feudModel";
 import { milestones } from "./centuries";
@@ -100,6 +103,7 @@ export function WorldPanel({
   open: Open;
   demo?: () => void;
 }) {
+  const [crown, setCrown] = useState(0);
   const [route, setRoute] = useState(0);
   const [policy, setPolicy] = useState(0);
   const [query, filter] = useState(""),
@@ -189,6 +193,33 @@ export function WorldPanel({
         <small className="demoHint">
           Les cicatrices de Dûr · chaque exemple ouvre un projet indépendant.
         </small>
+        <label className="millennium">
+          Les dynasties de Dûr
+          <select value={crown} onChange={(e) => setCrown(+e.target.value)}>
+            {crownPaths.map((name, i) => (
+              <option value={i} key={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <small className="demoHint">
+          {
+            [
+              "Deux époux, deux maisons et un héritier commun.",
+              "Une adoption secrète et une archive à rouvrir.",
+              "Un testament sépare fortune, titre et commandement.",
+            ][crown]
+          }{" "}
+          · Mode B
+        </small>
+        <button
+          className="block"
+          disabled={!journey.policy}
+          onClick={() => journey.policy?.(2, undefined, crown)}
+        >
+          Ouvrir les dynasties · 1 000 ans
+        </button>
         <label className="millennium">
           Les vendettas de Dûr
           <select value={route} onChange={(e) => setRoute(+e.target.value)}>
@@ -342,6 +373,7 @@ function Run({
   const until = untilDate ?? w.end;
   const play = (end: number, seek = false) =>
     journey.start({ end, path: w.path, seek });
+  const [arbitrating, arbitrate] = useState(false);
   const [fork, rewind] = useState<number>(),
     [name, setName] = useState("");
   const [ia, setAI] = useState<(typeof modesWorld)[number]>("Classique");
@@ -369,7 +401,8 @@ function Run({
     }
     change((d, b) => advance(b, d, n, next));
   };
-  function split(tick: number) {
+  function split(tick: number, asBook = false) {
+    arbitrate(asBook);
     if (busy) return;
     rewind(tick);
     setName(paths.name + " · Variante " + book.worlds.length);
@@ -605,6 +638,9 @@ function Run({
                 {pending.feud && pending.feud.action !== "Ouverture" && (
                   <FeudDecision key={pending.feud.root} desk={desk} />
                 )}
+                {pending.dyn && (
+                  <Decision key={pending.id} desk={desk} s={live} />
+                )}
                 {pending.scars && <ProposalScars rows={pending.scars} />}
                 {pending.saga ? (
                   <SagaDecision desk={desk} e={pending} />
@@ -645,6 +681,7 @@ function Run({
                   ["Rumeurs", Radio],
                   ["Organisations", Landmark],
                   ["Générations", Network],
+                  ["Dynasties", Crown],
                   ["Histoire", ClockHistory],
                   ["Intrigues", Drama],
                   ["Sagas", ScrollText],
@@ -662,6 +699,7 @@ function Run({
                     k !== "Intrigues" &&
                     k !== "Sagas" &&
                     k !== "Mémoire" &&
+                    k !== "Dynasties" &&
                     k !== "Observatoire"
                   }
                   onClick={() => go(String(k))}
@@ -672,7 +710,13 @@ function Run({
               ))}
             </div>
             {notice && <p role="status">{notice}</p>}
-            {tab === "Observatoire" ? (
+            {tab === "Dynasties" ? (
+              <Dynasties
+                desk={desk}
+                locked={busy || !!pending}
+                split={(tick) => split(tick, true)}
+              />
+            ) : tab === "Observatoire" ? (
               <Observatory
                 open={open}
                 desk={desk}
@@ -914,17 +958,22 @@ function Run({
       {fork !== undefined && (
         <Modal title="Créer une variante" close={() => rewind(undefined)}>
           <p>
-            Reprendre à {stamp(book, w, fork)} avec les réglages actuels. Le
-            parcours d’origine reste disponible.
+            Reprendre à {stamp(book, w, fork)}{" "}
+            {arbitrating
+              ? "dans un projet séparé, en B, avant la décision"
+              : "avec les réglages actuels"}
+            . Le parcours d’origine reste disponible.
           </p>
           <Text label="Nom de la variante" value={name} set={setName} />
           <button
             className="primary"
-            disabled={!name.trim()}
+            disabled={!name.trim() || (arbitrating && !journey.arbitrate)}
             onClick={() => {
-              change((d, b) =>
-                select(branchWorld(b, d, fork, name.trim()).path),
-              );
+              if (arbitrating) journey.arbitrate?.(w.path, fork, name.trim());
+              else
+                change((d, b) =>
+                  select(branchWorld(b, d, fork, name.trim()).path),
+                );
               rewind(undefined);
             }}
           >

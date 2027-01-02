@@ -1,3 +1,4 @@
+import { applyDeed, pair } from "./lineage";
 import { applyScars, memories } from "./scarMemory";
 import { type Book, type Card } from "./model";
 import {
@@ -144,6 +145,7 @@ const offspring = new WeakMap<State, Map<string, Life[]>>();
 function remember(map: Map<string, Life[]>, l: Life) {
   for (const k of new Set(l.parents)) {
     if (!map.has(k)) map.set(k, []);
+    if (map.get(k)!.includes(l)) continue;
     map.get(k)!.push(l);
   }
 }
@@ -410,12 +412,70 @@ export function applyAffair(s: State, e: Incident, historical = false) {
     };
     if (!h.members.some((m) => m.who === child.who)) h.members.push(kin);
   }
+  if (e.dyn) {
+    const d = e.dyn;
+    if (a.child && d.affiliations && !d.affiliations.includes(h.id))
+      h.members = h.members.filter((m) => m.who !== a.child!.who);
+    applyDeed(s, e, h, (child) => {
+      const families = offspring.get(s);
+      if (families) remember(families, child);
+    });
+    if (other && other !== h) {
+      if (
+        d.kind === "Union" ||
+        (d.kind === "Adoption" && d.form === "Diplomatique")
+      ) {
+        const tie = d.pact?.alliance;
+        const kind =
+          tie === "Accord commercial"
+            ? "Contrat"
+            : tie === "Protection"
+              ? "Protectorat"
+              : "Alliance";
+        if (
+          tie !== "Aucun" &&
+          !s.links.some(
+            (p) =>
+              pair(p.from, p.to) === pair(h.id, other.id) &&
+              p.kind === "Guerre",
+          )
+        )
+          connect(s, {
+            from: h.id,
+            to: other.id,
+            kind,
+            hidden: e.private,
+            tick: e.tick,
+            witnesses: a.witnesses,
+          });
+      }
+      if (
+        d.kind === "Séparation" &&
+        d.pact?.divorce !== "Maintenir le traité"
+      ) {
+        s.links = s.links.filter(
+          (p) =>
+            pair(p.from, p.to) !== pair(h.id, other.id) ||
+            !(
+              [
+                "Mariage politique",
+                "Alliance",
+                "Contrat",
+                "Protectorat",
+              ].includes(p.kind) &&
+              p.witnesses.includes(d.who!) &&
+              p.witnesses.includes(d.to!)
+            ),
+        );
+      }
+    }
+  }
   if (l) {
     if (e.act === "Décès") {
       l.died = e.tick;
       h.population = Math.max(0, h.population - 1);
       const heir = citizen(s, a.partner);
-      if (heir) {
+      if (heir && !e.dyn?.shares) {
         heir.wealth += l.wealth;
         l.wealth = 0;
       }

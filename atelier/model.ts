@@ -619,9 +619,16 @@ const projectBase = z.strictObject({
       z.literal(14),
       z.literal(15),
       z.literal(16),
+      z.literal(17),
     ])
     .transform((n) =>
-      n === 16 ? (16 as const) : n === 15 ? (15 as const) : (14 as const),
+      n === 17
+        ? (17 as const)
+        : n === 16
+          ? (16 as const)
+          : n === 15
+            ? (15 as const)
+            : (14 as const),
     ),
   variant: z
     .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
@@ -844,10 +851,21 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       fail("Calendrier de simulation invalide");
     participants(w.people.map((p) => p.who));
     ids(w.log);
-    if (w.era?.feuds && (b.format !== 16 || w.era.version !== 2))
+    if (w.era?.feuds && (b.format < 16 || w.era.version !== 2))
       fail("Règles des vendettas manquantes");
+    if (w.dynasty && (b.format < 17 || w.dynasty.since > w.tick))
+      fail("Activation dynastique incompatible avec le livre");
     const cases = new Map<string, string>();
     for (const e of [...w.log, ...(w.pending ? [w.pending] : [])]) {
+      if (
+        e.dyn &&
+        (!w.dynasty ||
+          e.tick < w.dynasty.since ||
+          !e.affair ||
+          e.dyn.home !== e.affair.house ||
+          (e.dyn.kind === "Adoption" && e.dyn.who === e.dyn.to))
+      )
+        fail("Acte dynastique incohérent");
       const f = e.feud;
       if (f) {
         const pair = JSON.stringify(f.sides.map((t) => t.house));

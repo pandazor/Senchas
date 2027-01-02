@@ -73,8 +73,8 @@ export const tabs = [
     title: "Vie du monde",
     icon: Orbit,
     task: "Simuler des années et des intrigues",
-    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue. Dans Observatoire → Héritages, ouvrez Familles pour suivre une lignée, réunir les héritiers ou créer un tome. Les vendettas de Dûr se suivent dans Héritages → Affaires et réconciliations. Les règles de protection se choisissent dans Réglages avant de simuler.",
-    keys: "familles clan héritiers générations autonomie millénaire mémoire archives vendettas réconciliation pactes rancunes guerre cicatrices héritages courants politiques",
+    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue. Dans Observatoire → Héritages, ouvrez Familles pour suivre une lignée, réunir les héritiers ou créer un tome. Les vendettas de Dûr se suivent dans Héritages → Affaires et réconciliations. Dans Dynasties, consultez l’arbre à une date choisie et réglez les lois, les mariages et les adoptions. Successions permet de rejouer un verdict dans un projet séparé en B. Les règles de protection se choisissent dans Réglages avant de simuler.",
+    keys: "dynasties mariage adoption tutelle arbre régence testament succession familles clan héritiers générations autonomie millénaire mémoire archives vendettas réconciliation pactes rancunes guerre cicatrices héritages courants politiques",
   },
   {
     title: "Manuscrit",

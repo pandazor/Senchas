@@ -98,6 +98,20 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.22 · Les dynasties de Dûr
+
+[Découvrir les trois parcours](sillage.md#les-dynasties-de-dûr). Le format 17 reste facultatif sur un ancien projet. Pour préparer les livres de contrôle en local, lancez `npm run test:dynasties`. Si la variable `OUT` désigne un dossier existant, le test y écrit une archive par parcours aux années 500 et 1 000. La variable `SHORT=1` réduit l’essai à 60 ans. Les archives de test restent hors des paquets publics.
+
+Les trois parcours ont été rouverts à mi-parcours et en fin de simulation. Ces chiffres décrivent le lot d’essai, avec les trois réglages en C et un climat équilibré. La colonne des guerres compte les déclarations reliées à une crise successorale, sans compter les mobilisations.
+
+| Parcours sur 1 000 ans | Actes du journal | Unions | Adoptions | Régences | Contestations | Guerres de succession |
+|---|---:|---:|---:|---:|---:|---:|
+| Les deux couronnes | 49 037 | 429 | 98 | 151 | 244 | 22 |
+| L’enfant sans nom | 55 806 | 155 | 84 | 89 | 160 | 11 |
+| Le testament de Silas | 48 367 | 256 | 105 | 152 | 248 | 23 |
+
+Lancez `npm run test:dynasties:browser` après compilation pour vérifier le veto, le mariage et la reprise. La variable `LONG` peut indiquer le chemin absolu de l’archive de Silas à 500 ans pour rejouer le premier verdict de la maison dans un livre séparé.
+
 ### Développement 0.21 · Les vendettas de Dûr
 
 Les trois essais partent de la même décision de fermer le port. Chaque parcours a été simulé en mode C sous un climat équilibré, avec export et reprise aux années 500 et 1 000. Le test du mode B vérifie séparément le veto de l’auteur. Les valeurs sont des observations de cette exécution locale. Les guerres comptées ici sont celles où une affaire familiale fait franchir le seuil de crise avant la mobilisation.

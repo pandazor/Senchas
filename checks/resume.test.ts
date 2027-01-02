@@ -1,7 +1,8 @@
 import { it, expect } from "vitest";
 import { packBook, unpackBook } from "../atelier/portable";
 import { shift } from "../atelier/worldModel";
-import { voyage } from "../atelier/world";
+import { enable } from "../atelier/dynasty";
+import { voyage, decide } from "../atelier/world";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { env } from "node:process";
@@ -42,20 +43,37 @@ for (const [i, f] of files.entries()) {
       const w = again.worlds[0];
       if (w && !w.pending) {
         const before = w.tick;
-        w.end = shift(w.clock, w.end, 365);
+        const prefix = w.log.length,
+          journal = digest(w.log);
+        if (!w.dynasty && w.society.generations) {
+          expect(enable(again, w)).toBe(true);
+          expect(w.mode).toBe("B");
+          expect(again.format).toBe(17);
+          expect(w.dynasty?.since).toBe(before);
+        }
+        if (w.tick === before && w.end === b.worlds[0].end)
+          w.end = shift(w.clock, w.end, 365);
         const run = voyage(again, w, 365, false, 120);
         while (!run().done) {}
         expect(w.tick > before || !!w.pending).toBe(true);
-        console.log("Continuation", w.tick - before);
-        if (w.era?.version === 2) {
-          again.format = 16;
-          w.era.feuds = "Libre";
-          w.mode = w.plots.creation = w.saga.director = "B";
-          const returned = unpackBook(packBook(again));
-          expect(returned.worlds[0].tick).toBe(w.tick);
-        }
+        console.log(
+          "Reprise en cours",
+          w.tick - before,
+          "arbitrage",
+          !!w.pending,
+        );
+        const returned = unpackBook(packBook(again));
+        expect(returned.worlds[0].tick).toBe(w.tick);
+        expect(digest(returned.worlds[0].log.slice(0, prefix))).toBe(journal);
+        expect(returned.worlds[0].pending).toEqual(w.pending);
+        expect(returned.worlds[0].dynasty).toEqual(w.dynasty);
+        const copy = returned.worlds[0];
+        if (copy.pending) decide(returned, copy, true);
+        expect(copy.tick).toBeGreaterThan(before);
+        console.log("Reprise après arbitrage", copy.tick - before);
+        expect(digest(copy.log.slice(0, prefix))).toBe(journal);
       }
     },
-    180000,
+    300000,
   );
 }

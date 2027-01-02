@@ -1,3 +1,4 @@
+import { dynasty, dyn } from "./dynastyModel";
 import { caseFile } from "./feudModel";
 import { scar } from "./scarModel";
 import { era, historicalStep } from "./horizonModel";
@@ -152,6 +153,7 @@ const line = z.object({ speaker: key, text });
 export type Speech = z.infer<typeof line>;
 export const event = z.object({
   history: historicalStep.optional(),
+  dyn: dyn.optional(),
   feud: caseFile.optional(),
   scars: z.array(scar).optional(),
   saga: crossing.optional(),
@@ -207,6 +209,7 @@ export const event = z.object({
 });
 export type Incident = z.infer<typeof event>;
 export const worldSchema = z.object({
+  dynasty: dynasty.optional(),
   era: era.optional(),
   saga: sagaSettings.prefault({}),
   plots: settings.prefault({}),

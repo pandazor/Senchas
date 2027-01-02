@@ -95,6 +95,7 @@ export const historicalStep = z.object({
   hidden: text.optional(),
   war: text.optional(),
   feud: text.optional(),
+  dynasty: text.optional(),
   ally: text.optional(),
   tribute: text.optional(),
   system: z.enum(regimes).optional(),

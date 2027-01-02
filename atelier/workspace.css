@@ -19,6 +19,10 @@ header {
   padding: 9px clamp(14px, 1.7vw, 32px) 0;
   border-bottom: 1px solid var(--rule);
 }
+header .projectMenuLabel {
+  flex: none;
+  white-space: nowrap;
+}
 header .project {
   max-width: min(47vw, 650px);
   min-width: 0;

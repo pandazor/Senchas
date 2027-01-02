@@ -2,9 +2,37 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.21.0 bêta 1
+## Versions bureau et Web portable 0.22.0 bêta 1
 
-Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes utilisent le format 16. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Les dynasties de Dûr
+
+**Pour essayer en cinq minutes**, ouvrez **Vie du monde** dans l’espace Expert. Dans la colonne de gauche, choisissez un parcours sous **Les dynasties de Dûr** et cliquez sur **Ouvrir les dynasties · 1 000 ans**. Chaque exemple crée un livre indépendant. Cliquez sur **Un an** pour examiner le premier acte. Acceptez-le ou refusez-le. Le journal conservera ce choix.
+
+| Parcours | Première décision | Où regarder ensuite |
+|---|---|---|
+| Les deux couronnes | Arven et Lyra négocient une dot de 12 unités. | Dans l’arbre de la Maison du Phare, suivez le nom et les droits des enfants des deux rives. |
+| L’enfant sans nom | Lyra propose d’adopter Mira en secret. | Sélectionnez la Maison de Silas. Si l’adoption est acceptée et que les personnes sont disponibles, le dossier peut être rouvert onze ans plus tard. |
+| Le testament de Silas | Osric veut confier la direction à Iris, les biens et les archives à Lyra, le commandement à Soren. | Dans **Successions**, comparez les appuis de Soren au droit d’Iris puis rejouez le verdict. |
+
+Les trois livres commencent en **B** avec le climat équilibré. Pour observer un millénaire, terminez l’arbitrage en cours, cliquez sur **Passer en C pour les trois réglages**, puis lancez la simulation jusqu’à la fin. Les protections restent actives. Les conséquences dépendent des morts, des alliances et de vos arbitrages. Une crise peut se résoudre avant la guerre.
+
+### 41 · Écrire et lire la parenté
+
+1. **Lois de la maison** propose neuf règles. La primogéniture favorise l’aîné, l’ultimogéniture le cadet. Patriarcat et matriarcat donnent une priorité selon le sexe. Méritocratie, élection familiale et désignation privilégient respectivement les capacités, les soutiens et la personne désignée. Partage répartit les biens. Personnalisé pondère légitimité, mérite et soutien. Si le testament est permis, un candidat admissible nommé par testament passe en tête.
+2. **Pactes et adoption → Union** permet de choisir les deux personnes, la dot, l’alliance, le nom et la maison des enfants, la transmission des titres et le devenir du traité lors d’une séparation. Les deux adultes doivent être libres, sans ascendance commune connue et consentants. Une union refusée ne prélève aucune dot.
+3. **Adoption** accueille un enfant ou un adulte existant. Le parent doit être majeur et plus âgé. Une adoption familiale ou dynastique inscrit la personne dans la lignée. Une adoption diplomatique peut rapprocher deux maisons. Une adoption secrète suspend les droits d’origine jusqu’à la révélation. L’accueil honorifique ne donne pas de droit automatique. La tutelle ne crée aucune filiation. Les origines connues restent dans l’arbre de l’auteur. Les lois des deux maisons déterminent les droits conservés, perdus ou cumulables.
+4. **Arbre** permet de parcourir les générations en cliquant sur un parent, un conjoint ou un enfant. Déplacez le curseur pour revenir au passé. **Aujourd’hui** réactive la préparation des actes. La vue d’auteur montre les secrets sous scellés. La fiche d’un personnage lié au parcours donne aussi accès à sa parenté.
+
+### 42 · Comprendre et rejouer une succession
+
+1. La fortune se transmet au décès. Une maison peut confier à des personnes différentes sa direction, son commandement et ses archives. Le gardien des archives peut départager des héritiers à égalité dans une affaire familiale. Un mineur peut recevoir des biens et garder son titre sous régence.
+2. **Qui aurait dû hériter ?** montre le classement enregistré lors de la décision, avec légitimité, soutien, armée, fortune, ambition et popularité. La couronne indique le titulaire choisi. Sélectionnez la simulation de vacance actuelle pour comparer avec les forces présentes.
+3. **Chronique** retrouve les actes et les guerres liées aux verdicts. Les issues dépendent des maisons présentes, des protections et des alliances. Accord, partage, codirection, exil, prise de pouvoir, scission, réunification, intervention étrangère et guerre civile sont possibles. Un descendant peut relever une revendication. Les trêves continuent à s’appliquer.
+4. Dans **Successions**, sélectionnez une décision passée et choisissez **Créer une variante avant cette décision**. La variante est un autre projet lié au premier. Le parcours choisi reprend en B à la date de l’arbitrage. Les autres parcours et les textes écrits par l’auteur restent dans le livre. Vous pouvez revenir au projet source depuis **Projet**.
+
+**Reprise d’un livre existant.** Les simulations antérieures continuent avec leurs règles. Dans **Vie du monde → Dynasties**, activez volontairement le format 17. Les générations doivent être actives et les décisions en attente réglées. Si le calendrier est terminé, le bouton propose de le prolonger d’un an. Sillage crée un point de sécurité avant conversion. Gardez une copie externe pour rouvrir le projet avec une ancienne version. Seules les décisions suivantes reçoivent un dossier dynastique.
 
 ### Sauvegardes et variantes de projet
 

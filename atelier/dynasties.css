@@ -1,0 +1,245 @@
+.dynHouse,
+.dynForm {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+  align-content: start;
+}
+.dynHouse header,
+.dynBanner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.dynHouse header > svg,
+.dynHouse .dynBanner > svg,
+.dynHouse h4 svg,
+.dynNode strong svg {
+  color: var(--gold);
+}
+.dynHouse header > svg,
+.dynBanner > svg {
+  width: 26px;
+  height: 26px;
+}
+.dynHouse header b,
+.dynBanner > b {
+  margin-inline-start: auto;
+  color: var(--teal);
+  font-size: 0.87rem;
+}
+.dynHouse :is(h3, h4, p) {
+  margin: 0;
+}
+.dynHouse :is(b, small, label, span, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.dynDate > button {
+  flex: none;
+}
+.dynDate input[type="range"] {
+  flex: 1 1 0;
+}
+.dynHouse input[type="range"] {
+  width: 100%;
+  min-width: 45px;
+}
+.dynForm {
+  padding: 0 !important;
+  border: none;
+}
+.dynRelations {
+  display: grid;
+  gap: 7px;
+  font-size: 0.88rem;
+  color: var(--dim);
+}
+.dynHouse .dynRelations:empty {
+  display: none;
+}
+.dynRelations b {
+  color: var(--teal);
+}
+.dynGrid,
+.dynClaims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  align-items: end;
+  gap: 14px;
+}
+.dynGrid label.row {
+  display: flex;
+  align-items: center;
+}
+.dynHouse .dynTabs {
+  gap: 6px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+.dynHouse .dynTabs button {
+  flex: 1 0 auto;
+  min-height: 36px;
+  font-size: 0.85rem;
+  white-space: normal;
+}
+.dynBanner {
+  background: linear-gradient(115deg, #273242, #18232d);
+  border-inline-start: 3px solid var(--gold);
+  padding: 14px;
+  border-radius: 6px;
+}
+.dynBanner strong {
+  font-family: Georgia, serif;
+  font-size: 1.26rem;
+  color: #ffe8bd;
+  display: block;
+  margin-bottom: 4px;
+}
+.dynTree {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  border: 1px solid var(--rule);
+  background:
+    radial-gradient(#303a4d 1px, transparent 1px) 0 0/19px 19px,
+    #101623;
+  border-radius: 12px;
+  padding: 24px 12px;
+  overflow: hidden;
+}
+.dynTree > i {
+  display: block;
+  width: 2px;
+  height: 25px;
+  background: var(--teal);
+  opacity: 0.7;
+}
+.dynRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+.dynRow > small {
+  background: var(--panel);
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+.dynTree .dynNode {
+  display: grid;
+  gap: 3px;
+  height: auto;
+  text-align: center;
+  justify-items: center;
+  border-radius: 10px;
+  border-color: #485775;
+  background: #1a2435;
+  padding: 12px;
+  flex: 0 1 190px;
+}
+.dynTree .dynNode:hover {
+  border-color: var(--teal);
+  background: #193238;
+}
+.dynNode :is(em, span) {
+  font-size: 0.78rem;
+  color: #bec8d7;
+  font-style: normal;
+  font-weight: 400;
+}
+.dynTree .dynNode small {
+  color: var(--teal);
+  font-size: 0.73rem;
+}
+.dynTree .dynNode.chosen {
+  border-color: var(--gold);
+  background: #2c2930;
+  box-shadow: 0 0 0 3px #dfb06623;
+}
+.dynTree .chosen small,
+.dynTree .dynJoin {
+  color: var(--gold);
+}
+.dynTree .dynJoin {
+  border-block: 1px solid #aa8555;
+  padding: 3px 6px;
+  font-size: 0.77rem;
+}
+.dynFacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 10px;
+}
+.dynFacts article,
+.dynClaims article {
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  background: #0d1421;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  align-content: start;
+}
+.dynFacts b {
+  font-size: 0.91rem;
+}
+.dynClaims {
+  align-items: stretch;
+}
+.dynClaims h4 {
+  font-size: 1.08rem;
+}
+.dynClaims article > small {
+  color: var(--teal);
+}
+.dynClaims p {
+  font-size: 0.85rem;
+  color: var(--dim);
+  margin-bottom: 5px;
+}
+.dynGauge {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(24px, 1fr) 2em;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+}
+.dynGauge meter {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--teal);
+}
+.dynGauge meter::-webkit-meter-optimum-value {
+  background: var(--teal);
+}
+.dynGauge b {
+  text-align: right;
+}
+.dynHouse details {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+@media (max-width: 600px) {
+  .dynHouse.wBox {
+    padding: 10px;
+  }
+  .dynTree .dynNode {
+    flex-basis: 100%;
+  }
+  .dynRow {
+    gap: 6px;
+  }
+  .dynHouse .dynTabs button {
+    flex: 1 1 40%;
+  }
+  .dynTree {
+    padding: 15px 9px;
+  }
+}

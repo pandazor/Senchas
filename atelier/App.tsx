@@ -2,6 +2,8 @@ import { Notice } from "./Help";
 import { interrupted, flagPending, updates } from "./beta";
 import { Journey, type Job } from "./Journey";
 import { attach } from "./passage";
+import { arbitrationBook } from "./world";
+import { crowns } from "./crowns";
 import { millennial } from "./centuries";
 import "./beta.css";
 import { Bookshelf } from "./Bookshelf";
@@ -158,7 +160,8 @@ function App({
   const [panel, toggle] = useState(false);
   const [show, popup] = useState(false);
   const [docs, refresh] = useState<Summary[]>([]);
-  const [before16, retain15] = useState<Book>(),
+  const [before17, retain16] = useState<Book>(),
+    [before16, retain15] = useState<Book>(),
     [shelfSection, showSection] = useState(0),
     [guard, guarding] = useState(""),
     [feedback, report] = useState("");
@@ -556,6 +559,13 @@ function App({
     rename("");
     popup(true);
     refresh([]);
+    retain16(undefined);
+    originalProject(doc.key, 17).then(
+      (b) => {
+        if (head.current.key === doc.key) retain16(b);
+      },
+      () => retain16(undefined),
+    );
     retain15(undefined);
     originalProject(doc.key, 16).then(
       (b) => {
@@ -971,11 +981,42 @@ function App({
                       );
                     else start();
                   },
+                  arbitrate:
+                    saved && !loadError && !job
+                      ? (path, tick, title) => {
+                          const point = "Avant arbitrage · " + title;
+                          safeguard(point, (at) => {
+                            const next = arbitrationBook(
+                              book,
+                              path,
+                              tick,
+                              title,
+                            );
+                            choose(
+                              newDoc({
+                                ...next,
+                                variant: {
+                                  key: doc.key,
+                                  title: book.title,
+                                  point,
+                                  at,
+                                },
+                              }),
+                            );
+                            locate(path);
+                            go(7);
+                          });
+                        }
+                      : undefined,
                   policy:
                     saved && !loadError && !job
-                      ? (i, vendetta) => {
+                      ? (i, vendetta, dynasty) => {
                           choose(
-                            newDoc(millennial(i, undefined, true, vendetta)),
+                            newDoc(
+                              dynasty !== undefined
+                                ? crowns(dynasty)
+                                : millennial(i, undefined, true, vendetta),
+                            ),
                           );
                           go(7);
                         }
@@ -1156,7 +1197,7 @@ function App({
                   choose(
                     newDoc({
                       ...book,
-                      format: 16,
+                      format: book.format === 17 ? 17 : 16,
                       title: branchName.trim(),
                       variant: {
                         key: doc.key,
@@ -1205,6 +1246,13 @@ function App({
                 </button>
               )}
             </aside>
+          )}
+          {before17 && (
+            <button
+              onClick={() => download(before17.title + "-original", before17)}
+            >
+              Exporter l’original · format {before17.format}
+            </button>
           )}
           {before16 && (
             <button

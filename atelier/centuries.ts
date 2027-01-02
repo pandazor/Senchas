@@ -44,7 +44,7 @@ export function millennial(
   }
   if (historical) enableHistory(b, w, policy);
   if (feud !== undefined && pathsOfDur[feud] && w.era) {
-    b.format = 16;
+    if (b.format < 16) b.format = 16;
     w.era.feuds = attitudes[feud + 1];
     b.title = "Dûr · " + pathsOfDur[feud];
     b.tracks.find((t) => t.id === w.path)!.name = b.title;

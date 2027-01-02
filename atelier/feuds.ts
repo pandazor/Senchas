@@ -27,6 +27,7 @@ import {
   snapshot,
 } from "./society";
 import { type House, affair } from "./societyModel";
+import { ledger, entitled } from "./lineage";
 import { projection } from "./indexes";
 
 export const caseKey = (a: string, b: string) => JSON.stringify([a, b].sort());
@@ -232,7 +233,10 @@ function successor(
   root: string,
   year: number,
 ) {
-  const candidates = roster(s, h).filter((m) => ready(w, s, m.who));
+  const candidates = roster(s, h).filter(
+    (m) => ready(w, s, m.who) && (!w.dynasty || entitled(s, h, m.who)),
+  );
+  const keeper = w.dynasty ? ledger(s).offices.get(h.id)?.keeper : undefined;
   const generation = claims.heirs.get(JSON.stringify([root, h.id]));
   const descent = (id: string) =>
     generation?.get(id) ??
@@ -240,7 +244,10 @@ function successor(
       ? side.generation + 1
       : 0);
   const next = candidates.sort(
-    (a, b) => descent(b.who) - descent(a.who) || b.loyalty - a.loyalty,
+    (a, b) =>
+      descent(b.who) - descent(a.who) ||
+      Number(b.who === keeper) - Number(a.who === keeper) ||
+      b.loyalty - a.loyalty,
   )[0]?.who;
   const previous = side.who;
   if (!next) {

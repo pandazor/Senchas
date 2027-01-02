@@ -1,3 +1,4 @@
+import { FamilyCard } from "./Dynasties";
 import { CharacterExport } from "./CharacterExport";
 import { Participation } from "./Collectives";
 import { CharacterEvolution } from "./Evolution";
@@ -728,6 +729,7 @@ export function Cards({
                 Carte
               </button>
             )}
+            {mode === 1 && <FamilyCard book={book} id={c.id} />}
             {c.agent && (
               <button onClick={() => openEvolution(true)}>Évolution</button>
             )}

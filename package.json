@@ -1,6 +1,6 @@
 {
   "name": "senchas",
-  "version": "0.21.0-beta.1",
+  "version": "0.22.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,8 @@
     "test:portable": "node atelier/portable.browser.mjs",
     "test:beta": "node atelier/beta.browser.mjs",
     "test:millennium": "vitest run checks/millennium.test.ts --reporter=verbose --silent=false",
+    "test:dynasties:browser": "node atelier/dynasty.browser.mjs",
+    "test:dynasties": "vitest run checks/dynasties.test.ts --reporter=verbose --silent=false",
     "test:vendettas": "vitest run checks/vendettas.test.ts --reporter=verbose --silent=false",
     "test:projects": "node atelier/projects.browser.mjs",
     "test:climates": "vitest run checks/climates.test.ts --reporter=verbose --silent=false",
