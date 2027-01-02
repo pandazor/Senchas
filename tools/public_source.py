@@ -11,7 +11,7 @@ def public_source(root: Path, dest: Path, prefix: str) -> Path:
         "src-tauri/build.rs", "src-tauri/Cargo.toml", "src-tauri/Cargo.lock",
         "src-tauri/tauri.conf.json", "src-tauri/sillage.xml", "src-tauri/sillage.svg",
         "tools/release.py", "tools/public_source.py",
-        "docs/cortex.md", "atelier/cortex.test.ts", "atelier/cortex.browser.mjs", "docs/essai-beta.md", "docs/beta.md", "docs/quetes.md",
+        "atelier/les-trois-coups.md", "atelier/integral.test.ts", "atelier/integral.browser.mjs", "docs/cortex.md", "atelier/cortex.test.ts", "atelier/cortex.browser.mjs", "docs/essai-beta.md", "docs/beta.md", "docs/quetes.md",
         "docs/bac.png", "docs/phare.png", "docs/preuve.png",
         "atelier/quests.browser.mjs", "atelier/quests.test.ts",
         "atelier/horizons.test.ts", "atelier/portable.test.ts", "atelier/beta.test.ts", "atelier/centuries.test.ts",

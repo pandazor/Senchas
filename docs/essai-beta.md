@@ -1,4 +1,4 @@
-# Tester Sillage 0.27.0 bêta 1
+# Tester Sillage 0.28.0 bêta 1
 
 Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq téléchargements sont indépendants. Choisissez-en un seul. Cette bêta vise les ordinateurs x64. Gardez une copie séparée de vos textes.
 
@@ -13,7 +13,8 @@ Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq t
 
 1. Dans **Exemples**, ouvrez **Dans l’ombre du Roi-Soleil** en documentaire. Choisissez **La nuit de Vaux** puis **Une réplique**. La source citée doit être disponible en août 1661.
 2. Revenez aux exemples et choisissez **Jouer les trois quêtes**. Dans **Aperçu**, cousez la poche en secret. Suivez les lettres puis aidez Madeleine pendant le grand hiver.
-3. Dans **Cortex**, choisissez **A · Manuel → Essayer la lettre → Lire les annotations hors ligne**. Vérifiez les deux quêtes proposées. Le [guide](cortex.md) explique aussi la connexion à une IA et la reprise d’une analyse.
+3. Pour tester LM Studio, ouvrez **Cortex → Les trois coups**. Suivez les étapes 53 et 54 du [guide](cortex.md).
+4. Dans **Cortex**, choisissez **A · Manuel → Essayer la lettre → Lire les annotations hors ligne**. Vérifiez les deux quêtes proposées. Le [guide](cortex.md) explique aussi la connexion à une IA et la reprise d’une analyse.
 
 ## 10 minutes pour retrouver la clef
 

@@ -582,7 +582,40 @@ export type Meeting = z.infer<typeof meeting>;
 export type Entry = z.infer<typeof entry>;
 export type Seat = z.infer<typeof seat>;
 export type Bond = z.infer<typeof bond>;
+const salon = z.strictObject({
+  chapters: z.array(str).min(1),
+  ceiling: num.positive(),
+  cast: z.array(
+    z.object({
+      who: uid,
+      first: num.positive(),
+      last: num.positive(),
+      aliases: z.array(str),
+      team: z.array(uid),
+    }),
+  ),
+  threads: z.array(
+    z.object({
+      id: uid,
+      who: uid,
+      at: num.positive(),
+      freedom: z.enum(freedoms),
+      as: str,
+      trusted: z.boolean(),
+      lines: z.array(
+        z.object({
+          question: str,
+          answer: str,
+          evidence: z.array(str),
+          passages: z.array(str).optional(),
+        }),
+      ),
+    }),
+  ),
+});
+export type Reading = z.infer<typeof salon>;
 const projectBase = z.strictObject({
+  reading: salon.optional(),
   manuscript: manuscriptSchema.prefault({}),
   worlds: z.array(worldSchema).default([]),
   tracks: z
@@ -637,9 +670,12 @@ const projectBase = z.strictObject({
       z.literal(19),
       z.literal(20),
       z.literal(21),
+      z.literal(22),
     ])
     .transform((n) =>
-      n >= 14 ? (n as 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21) : (14 as const),
+      n >= 14
+        ? (n as 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22)
+        : (14 as const),
     ),
   campaigns: z
     .array(
@@ -794,7 +830,7 @@ export const removeScene = (b: Book, k: string) => {
           b.format >= 21 ||
           b.scenes.some((n) => n.after === s.id && n.chapter > 0)
         ) {
-          b.format = 21;
+          if (b.format < 21) b.format = 21;
           c.end = true;
         }
       }
@@ -819,6 +855,16 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
   const cards = ids(b.cards),
     scenes = ids(b.scenes),
     facts = ids(paragraphs(b));
+  if (b.reading) {
+    const r = b.reading;
+    if (
+      b.format < 22 ||
+      r.ceiling > r.chapters.length ||
+      r.threads.some((t) => t.at > r.chapters.length)
+    )
+      fail("Limite de lecture invalide");
+    ids(r.threads);
+  }
   if (b.campaigns) {
     if (b.format < 21) fail("Campagne sans format 21");
     ids(b.campaigns);
@@ -1223,7 +1269,18 @@ export function spokenFact(p: Paragraph, k: string) {
   return e?.stance === "Ment" ? e.story?.trim() || "" : visibleFact(p, k);
 }
 export function cite(e: Knowledge) {
-  return e.hideSource || e.stance === "Ment" ? "" : e.source?.trim() || "";
+  if (e.hideSource || e.stance === "Ment") return "";
+  const value = e.source?.trim() || "";
+  // Les premiers imports Cortex concaténaient la preuve intégrale et la source.
+  if (
+    e.level !== "Totalement" &&
+    /^(Confirmé|À vérifier|Déduit|Hypothèse|Contradictoire|Inventé) · /.test(
+      value,
+    )
+  ) {
+    return e.learned === undefined ? "" : "Repère " + e.learned;
+  }
+  return value;
 }
 export function canTell(
   p: Paragraph,

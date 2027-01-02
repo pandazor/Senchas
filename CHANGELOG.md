@@ -1,5 +1,11 @@
 # Versions de Sillage
 
+## 0.28.0 bêta 1 · Cortex et le salon de lecture
+
+- [Lecture intégrale](docs/cortex.md) avec découpage révisable, comparaison de modèles, progression, reprise et vérification des preuves. Le mode B s’arrête sur les alertes et C poursuit la collecte.
+- **Les trois coups** propose quatre chapitres pour essayer les dialogues individuels et la table ronde. Le salon limite les rencontres à la section lue et garde les conversations dans le livre. Les variantes permettent une autre fin.
+- Le format 22 sert aux livres avec salon. Les livres existants restent ouvrables sans conversion obligatoire.
+
 ## 0.27.0 bêta 1 · Le Grand Siècle et Cortex
 
 - Le [Grand Siècle](docs/cortex.md) couvre les 80 ans de 1643 à 1723 avec un prologue en 1638. Il réunit 46 personnages, 18 groupes, 132 liens, 179 repères, huit tables rondes et trois quêtes.

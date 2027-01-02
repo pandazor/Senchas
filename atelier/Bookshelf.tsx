@@ -193,7 +193,7 @@ export function Bookshelf({
         : [...settings[s], id],
     });
   const create = (b: Book, tab = 8) =>
-    select(newDoc(b), b.worlds.some((w) => w.play) ? 9 : tab);
+    select(newDoc(b), b.reading?10:b.worlds.some((w) => w.play) ? 9 : tab);
   const refresh = async () => {
     await checkpoint(await open(), current, settings.limits, label);
     write("");

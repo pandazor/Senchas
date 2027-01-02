@@ -48,7 +48,7 @@ export function addQuest(g: Campaign, s?: Scene) {
   return q;
 }
 export function createCampaign(b: Book, s: Scene, title = b.title) {
-  b.format = 21;
+  if (b.format < 21) b.format = 21;
   assign(b, s.id, "");
   const g: Campaign = { id: id(), title, quests: [] };
   addQuest(g, s);
@@ -57,7 +57,7 @@ export function createCampaign(b: Book, s: Scene, title = b.title) {
 }
 export function ending(b: Book, c: Choice, route: string) {
   if (route === "@end") {
-    b.format = 21;
+    if (b.format < 21) b.format = 21;
     c.end = true;
     c.next = "";
   } else {

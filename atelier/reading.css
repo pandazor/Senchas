@@ -1,0 +1,205 @@
+.cxEngine,
+.cxStats,
+.salonTable {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cxStats {
+  align-items: flex-start;
+  flex-direction: column;
+  background: #101b2c;
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.cxDrop {
+  outline: 2px dashed var(--gold);
+  outline-offset: -3px;
+}
+.cxEngine button[aria-pressed="true"],
+.readingRoom button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: #b99052;
+  background: #302a28;
+}
+.readingRoom {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+  margin: auto;
+  height: 100%;
+  overflow: auto;
+  padding: 26px max(20px, calc((100% - 1150px) / 2)) 90px;
+  overflow-wrap: anywhere;
+}
+.readingRoom h1,
+.readingRoom h2,
+.readingRoom h3 {
+  margin: 6px 0;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.readingRoom h1 {
+  font-size: clamp(24px, 3vw, 39px);
+}
+.readingRoom h3 {
+  font-size: 22px;
+}
+.readingRoom h2 {
+  margin-top: 20px;
+}
+.readingRoom svg {
+  vertical-align: middle;
+}
+.readingRoom label,
+.readingRoom small {
+  font-size: 13px;
+  color: var(--dim);
+}
+.readingRoom label:not(.row) {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+.readingRoom button {
+  height: auto;
+  white-space: normal;
+}
+.readingRoom input[type="checkbox"] {
+  width: auto;
+}
+.readingRoom button.primary {
+  font-weight: bold;
+}
+.readingRoom summary {
+  cursor: pointer;
+  color: var(--gold);
+}
+.readingHero,
+.characterGrid,
+.salonFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 274px), 1fr));
+  gap: 14px;
+  margin: 15px 0;
+}
+.readingHero {
+  border-top: 1px solid #8e6e47;
+  background: linear-gradient(112deg, #302637, #1c253b 67%, #1d3340);
+  padding: 20px;
+  border-radius: 12px;
+  gap: 24px;
+}
+.readingHero strong,
+.readingRoom > .row > div > small,
+.visitLog strong {
+  color: var(--gold);
+  letter-spacing: 0.07em;
+}
+.readingHero p {
+  font-size: 14px;
+  max-width: 48ch;
+}
+.readingHero label {
+  margin-top: 9px;
+}
+.salonFilters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+}
+.characterGrid article,
+.salonTable,
+.savedTalk {
+  padding: 18px;
+  border: 1px solid var(--rule);
+  background: var(--blue);
+  border-radius: 10px;
+  min-width: 0;
+}
+.characterGrid article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.characterGrid article:last-child:first-child {
+  max-width: 460px;
+}
+.characterGrid article > .row:last-child {
+  margin-top: auto;
+}
+.characterGrid p,
+.savedTalk button {
+  margin: 5px 5px 5px 0;
+}
+.salonTable h2,
+.salonTable small {
+  width: 100%;
+  margin: 0;
+}
+.salonTable label {
+  flex: 1;
+}
+.visit {
+  margin: 20px auto;
+  max-width: 850px;
+  display: grid;
+  gap: 16px;
+}
+.visitLog {
+  overflow: auto;
+  max-height: 52vh;
+  padding: 14px;
+}
+.visitLog p {
+  padding: 15px 20px;
+  max-width: 85%;
+  background: var(--blue);
+  border: 1px solid var(--rule);
+  border-radius: 2px 16px 16px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.visitLog .asked {
+  margin-left: auto;
+  background: #332b24;
+  border-color: #785a36;
+  width: fit-content;
+  border-radius: 16px 2px 16px 16px;
+}
+@media (max-width: 720px) {
+  .readingRoom .cxModes {
+    grid-template-columns: 1fr;
+  }
+  .salonTable label {
+    flex-basis: 100%;
+  }
+}
+section.readingRoom {
+  display: block;
+  min-height: 0;
+  padding-top: 16px;
+}
+.readingRoom label.row,
+.calibration label.row {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.readingRoom .cxModes,
+.readingRoom .salonFilters {
+  margin: 10px 0;
+}
+.readingRoom .readingHero {
+  margin: 12px 0;
+  padding: 14px;
+}
+.readingRoom .readingHero p {
+  margin: 5px 0;
+}
+.cortex textarea {
+  field-sizing: fixed;
+  max-height: 270px;
+}
+.readingRoom label.row input[type="checkbox"] {
+  width: 17px;
+}

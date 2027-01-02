@@ -1,4 +1,4 @@
-# Le Grand Siècle et Cortex · Sillage 0.27
+# Le Grand Siècle et Cortex · Sillage 0.28
 
 Les deux expériences se trouvent derrière la plume en haut à gauche. Ouvrir un exemple ou valider une proposition crée un **nouveau livre**. On retrouve le précédent dans **Bibliothèque d’auteur → Mes livres**. Aucun serveur n’est nécessaire pour ouvrir les exemples, jouer une quête, lire les annotations ou importer un JSON.
 
@@ -51,9 +51,9 @@ Choisissez **A · Manuel → Ouvrir un fichier**, puis une proposition `.sillage
 
 **Comparer au Grand Siècle** compte les noms normalisés communs et les dates identiques en calendrier Date. Le corpus d’exercice `exemples/grand-siecle.md` est fourni à l’export du guide. L’analyse progressive travaille en chapitres. Pour comparer des dates historiques, demandez un calendrier Date à l’assistant externe. Une coïncidence de nom ou de date ne prouve aucune identité ni exactitude.
 
-## 52.3 · Analyser avec LM Studio ou un serveur compatible
+## 52.3 · Neuf passes détaillées avec LM Studio ou un serveur compatible
 
-1. Ouvrez un fichier texte ou Markdown UTF-8 de 32 Mio maximum ou collez le texte. Pour un PDF ou un EPUB, préparez un extrait texte. Les titres Markdown et les repères Chapitre, Partie, Livre, Prologue et Épilogue découpent les fragments, de 4 500 caractères maximum.
+1. Sélectionnez **Neuf passes détaillées**. Ouvrez le fichier ou collez le texte. Les titres Markdown et les repères Chapitre, Partie, Livre, Prologue et Épilogue découpent les fragments, de 4 500 caractères maximum.
 2. Avec **Connexion IA**, configurez l’adresse et le modèle. LM Studio sur le même PC utilise généralement `http://127.0.0.1:1234/v1`. Sur un autre PC, donnez son adresse réseau et autorisez le navigateur à joindre le serveur. Le modèle affecté à la lecture peut être différent de celui des dialogues.
 3. **B · Assisté** est le choix initial. **Voir le prochain envoi** montre les messages prévus. Vérifiez la destination et autorisez l’envoi. Chaque fragment passe par les repères, personnages, organisations, biographies, relations, connaissances, souvenirs, quêtes et alertes de cohérence. Corrigez, acceptez, ignorez ou relancez chaque passe. Un passage justificatif absent ou introuvable abaisse le niveau de confiance.
 4. **C · Autonome** traite les passes restantes à la suite après autorisation. Il y a neuf appels par fragment. Une API payante peut facturer chacun. L’analyse peut transmettre tout le texte par morceaux, des noms, des alias et des relevés utiles, y compris les secrets. Évitez les documents sensibles sur un serveur tiers ou une liaison non chiffrée. Les autorisations de dialogue sont distinctes.
@@ -84,6 +84,46 @@ Malo saisit la dernière aussière.
 
 Une à trois étoiles indiquent l’importance. La flèche désigne l’identifiant d’une quête. Une conséquence sans suite clôt le parcours. La première quête sert de point de départ. Les souvenirs sont privés et les secrets gardés sous silence par défaut. Les listes de lecteurs, les versions et les autorisations restent modifiables dans le nouveau livre.
 
+## 53.1 · Ouvrir un livre entier
+
+Ouvrez **Bibliothèque d’auteur → Cortex → Les trois coups**. Cette nouvelle originale comporte quatre chapitres. Pour un autre récit, déposez un fichier texte ou Markdown UTF-8, DOCX, EPUB sans protection ou PDF contenant du texte. La limite est de 32 Mio par fichier. Les notes, illustrations et mises en page complexes peuvent disparaître. Un PDF scanné a besoin d’une reconnaissance de texte préalable.
+
+Dans **Vérifier le découpage**, contrôlez surtout les dialogues et les changements de chapitre. Vous pouvez corriger le texte, scinder au curseur ou joindre deux sections avant de lancer la lecture. Une section détermine ce que verra le lecteur. Cortex la divise en fragments de 4 500 caractères au maximum pour le modèle.
+
+## 53.2 · Régler LM Studio
+
+Dans **Connexion IA**, saisissez l’adresse de votre serveur jusqu’à `/v1`, testez la liste et sélectionnez un modèle de dialogue. **Évaluer mes modèles** envoie uniquement un court extrait fictif à chaque modèle coché. Le score sur cinq vérifie quelques éléments, dont l’attribution d’un secret. Vérifiez aussi le temps de réponse. Vous pouvez affecter un modèle à la lecture et en garder un autre pour les répliques.
+
+**Livre entier** envoie le fragment et une sélection de noms et d’alias. Comptez un appel par fragment, plus les reprises et approfondissements demandés. Le serveur choisi reçoit donc progressivement l’ensemble du texte. Vérifiez la destination et le prochain envoi avant de donner votre accord. Utilisez **Neuf passes détaillées** pour rechercher aussi des quêtes, ou **A · Manuel** pour travailler sans serveur.
+
+## 53.3 · Laisser lire et reprendre
+
+**B · Assisté** est le réglage de départ. Après **Lire le livre**, les fragments s’enchaînent jusqu’à une ambiguïté ou une réponse à corriger. Inspectez alors la proposition, acceptez-la, corrigez-la ou mettez-la de côté. En **C · Autonome**, les propositions illisibles sont conservées dans **À reprendre** et le traitement continue. Une panne de réseau interrompt les deux modes.
+
+La progression affiche le nombre de fragments traités et une estimation calculée à partir des réponses reçues. **Mettre en pause** interrompt la requête en cours. Les résultats acquis restent sur cet appareil dans le stockage de l’application. Après fermeture, utilisez **Reprendre**, reconnectez le modèle et autorisez **Poursuivre la lecture**. Exportez également l’analyse en `.cortex.json` avant tout déplacement ou effacement des données locales. Ce fichier contient le texte complet. Il se recharge dans Cortex.
+
+## 53.4 · Relire les preuves
+
+Relisez les attributions, en particulier qui connaît un secret et quand. Cortex compare les citations au fragment et cherche des mots communs avec le fait proposé. Ce contrôle peut rejeter une reformulation fidèle ou laisser passer une déduction fausse. Une preuve douteuse entraîne un savoir non communicable. **Revoir un fragment** permet de préciser un point à vérifier, de demander une seconde lecture et de contrôler le complément avant de l’ajouter. Vérifiez les doublons. **Fusionner les fiches** permet de rapprocher deux identités après vérification.
+
+## 54.1 · Ouvrir le salon
+
+Réglez **Ma lecture s’arrête à la fin de la section**, puis choisissez **Créer un nouveau livre**. La création est manuelle, même en C. Un projet indépendant s’ouvre sur **Salon** si l’analyse intégrale contient des personnages. Vous pouvez créer un livre partiel et conserver l’analyse pour la compléter plus tard. Le projet partiel reste indépendant.
+
+## 54.2 · Choisir qui rencontrer et quand
+
+**J’ai lu jusqu’à** limite le salon. **Moment de la rencontre** permet de revenir à une section antérieure. Le premier chapitre de la nouvelle donne accès à Maëlle et Nils. Jonas apparaît ensuite. Les fiches montrent le parcours et les liens relevés à cette date. La chronologie avance par section, sans distinguer deux instants du même chapitre. Le reste de l’atelier donne accès au dossier d’auteur complet.
+
+## 54.3 · Discuter à partir des témoignages
+
+Choisissez **Discuter**. En **A · Documentaire**, la recherche locale rapproche les mots de votre question des témoignages autorisés et affiche une version du fait avec son repère. En **B · Interprétation**, le modèle peut improviser à partir des éléments retenus. Ouvrez **Vérifier la réplique** pour relire les témoignages proposés au modèle. Les repères désignent les sources de ces témoignages. Ils ne certifient pas sa réponse. Un modèle peut inventer ou connaître la suite par son entraînement. Utilisez A pour vérifier un fait et évitez d’introduire vous-même la suite dans une question.
+
+Au chapitre 3, demandez à Maëlle pourquoi elle a sonné la cloche. Revenez au chapitre 1 et vérifiez que les éléments du chapitre 3 ne sont plus proposés. Les conversations sont enregistrées avec leur moment, leur identité et leur mode. Elles s’exportent en texte et ne changent pas le récit.
+
+## 54.4 · Réunir les personnages ou changer le dénouement
+
+Invitez au moins deux personnages, précisez le lieu et le sujet, puis cliquez sur **Réunir les invités**. Vous retrouvez les interventions de la table ronde. Pour inventer une autre issue, choisissez **C · Uchronie → Créer ma variante**. Essayez de faire parler Nils avant qu’il fasse sa promesse, puis comparez avec le livre d’origine dans la bibliothèque.
+
 ## Compatibilité
 
-Sillage 0.27 conserve les formats de livre 1 à 21. Les parcours datés sont facultatifs. Une ancienne édition peut retirer ces champs en enregistrant de nouveau un livre enrichi. Gardez les exports initiaux. Un fichier `.sillage` se rouvre dans **Mes livres**. La bibliothèque Web et la bibliothèque de bureau sont indépendantes.
+Sillage 0.28 conserve les formats de livre 1 à 21. Les livres avec salon utilisent le format 22 et demandent Sillage 0.28 ou plus récent. Les parcours datés sont facultatifs. Une ancienne édition peut retirer ces champs en enregistrant de nouveau un livre enrichi. Gardez les exports initiaux. Un fichier `.sillage` se rouvre dans **Mes livres**. La bibliothèque Web et la bibliothèque de bureau sont indépendantes.

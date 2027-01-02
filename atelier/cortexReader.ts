@@ -416,6 +416,17 @@ export function mergeData(base: Exchange, patch: Exchange) {
 }
 export const draftSchema = z.strictObject({
   cortex: z.literal(1),
+  integral: z.boolean().optional(),
+  elapsed: z.number().nonnegative().optional(),
+  failed: z
+    .array(
+      z.object({
+        index: z.int().nonnegative(),
+        message: z.string(),
+        raw: z.string(),
+      }),
+    )
+    .optional(),
   title: z.string(),
   raw: z.string(),
   result: z.string(),
@@ -437,6 +448,7 @@ export type Draft = z.infer<typeof draftSchema>;
 export function startDraft(): Draft {
   return {
     cortex: 1,
+    integral: true,
     mode: "B",
     title: "",
     raw: "",

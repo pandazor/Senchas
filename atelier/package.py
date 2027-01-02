@@ -9,7 +9,7 @@ version = json.loads((here.parent / "package.json").read_text())["version"]
 archive = output / f"Sillage-{version}-Web-portable.zip"
 html = (output / "Sillage.html").read_bytes()
 notices = []
-for name in ("react", "react-dom", "scheduler", "lucide-react", "zod", "fflate"):
+for name in ("react", "react-dom", "scheduler", "lucide-react", "zod", "fflate", "pdfjs-dist"):
     license_path = here.parent / "node_modules" / name / "LICENSE"
     notices.append(name + "\n" + license_path.read_text(encoding="utf-8"))
 

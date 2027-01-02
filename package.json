@@ -1,6 +1,6 @@
 {
   "name": "senchas",
-  "version": "0.27.0-beta.1",
+  "version": "0.28.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,6 +8,7 @@
     "test": "vitest run --config atelier/vitest.config.ts",
     "lint": "eslint atelier --quiet",
     "test:cortex": "node atelier/cortex.browser.mjs",
+    "test:integral": "node atelier/integral.browser.mjs",
     "test:quests": "node atelier/quests.browser.mjs",
     "test:portable": "node atelier/portable.browser.mjs",
     "test:beta": "node atelier/beta.browser.mjs",
@@ -32,6 +33,7 @@
   "dependencies": {
     "fflate": "^0.8.4",
     "lucide-react": "^1.66.0",
+    "pdfjs-dist": "^5.7.284",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

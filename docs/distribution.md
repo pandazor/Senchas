@@ -98,6 +98,14 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.28 · Cortex et le salon de lecture
+
+[Parcours de lecture](cortex.md) · **Cortex → Les trois coups** ouvre le texte original. Les projets dotés du salon utilisent le format 22. Conservez les fichiers d’origine pour un retour à une version antérieure.
+
+- `npm run test:integral` utilise Chromium et un serveur simulé pour les imports, l’interruption, la reprise, les deux modes B et C, la limite de lecture, la table ronde et la variante.
+- Essai séparé avec LM Studio et Mistral Small 3.2 24B Instruct 2506. Les quatre fragments ont pris environ 5 min 31 s de traitement cumulé sur le poste de test, hors interruption. Les réponses enregistrées contiennent trois personnages et douze faits proposés. Vérifiez les métiers, les témoins et les citations avant de valider.
+- Au chapitre 3, Maëlle a correctement expliqué le signal, puis a nié avoir eu connaissance d’un geste dont elle avait été témoin. **Vérifier la réplique** permet de comparer la réponse aux passages proposés. Utilisez **Documentaire** pour retrouver un témoignage sans génération.
+
 ### Développement 0.27 · Le Grand Siècle et Cortex
 
 Dans **Bibliothèque d’auteur**, choisissez **Exemples** pour le livre historique ou **Cortex** pour le guide IA et l’analyse d’un texte. [Mode d’emploi](cortex.md). Les parcours datés sont facultatifs. Conservez un export avant tout retour à une ancienne édition.

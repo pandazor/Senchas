@@ -1,3 +1,4 @@
+import { Calibration } from "./Calibration";
 import { createContext, useContext, useState, useRef, useEffect } from "react";
 import { Unplug, Radio } from "lucide-react";
 import { Modal, Text, Combo } from "./ui";
@@ -249,6 +250,16 @@ export function ConnectionDialog({
           />
         </section>
       </div>
+      {!busy && !error && models.length > 0 && (
+        <Calibration
+          key={draft.url}
+          cfg={draft}
+          models={models}
+          select={(model) =>
+            change({ routes: { ...draft.routes, lecture: model } })
+          }
+        />
+      )}
       <details className="shelfAI">
         <summary>Modèles par usage · facultatif</summary>
         <p>

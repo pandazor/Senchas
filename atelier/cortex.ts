@@ -406,7 +406,7 @@ export function compileExchange(data: Exchange) {
               learned,
               version: a.version || "",
               via: a.via,
-              source: provenance(s),
+              source: "Repère " + (s.date ?? "non daté"),
               share:
                 a.parole ||
                 (s.secret

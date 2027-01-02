@@ -1,3 +1,4 @@
+import { ReadingRoom } from "./ReadingRoom";
 import { sceneDraft } from "./quests";
 import { Notice } from "./Help";
 import { interrupted, flagPending, updates } from "./beta";
@@ -156,7 +157,9 @@ function App({
         : openReceipt
           ? 6
           : initial.revision
-            ? startingTab(initial.book, settings.tabs)
+            ? initial.book.reading
+              ? 10
+              : startingTab(initial.book, settings.tabs)
             : 0,
   );
   const [source, fromSaga] = useState("");
@@ -497,7 +500,7 @@ function App({
     backup(undefined);
     start("");
     fromSaga("");
-    go(startingTab(parsed.data, settings.tabs));
+    go(parsed.data.reading ? 10 : startingTab(parsed.data, settings.tabs));
     setError("");
     popup(false);
     toggle(false);
@@ -675,6 +678,16 @@ function App({
   }
   function navigate(i: number) {
     if (
+      tab === 10 &&
+      ![5, 10].includes(i) &&
+      book.reading &&
+      book.reading.ceiling < book.reading.chapters.length &&
+      !confirm(
+        "Les espaces d’auteur peuvent révéler la suite du livre. Continuer ?",
+      )
+    )
+      return;
+    if (
       tab === 9 &&
       i !== 9 &&
       book.worlds.some((w) => w.play) &&
@@ -750,6 +763,14 @@ function App({
           <ChevronDown />
         </button>
         <nav aria-label="Espaces de travail">
+          {book.reading && (
+            <button
+              aria-current={tab === 10 ? "page" : undefined}
+              onClick={() => navigate(10)}
+            >
+              <LibraryBig /> Salon
+            </button>
+          )}
           {tabs.map(
             ({ title: t, icon: Icon, task }, i) =>
               (settings.tabs.includes(i) ||
@@ -951,7 +972,7 @@ function App({
           }}
         />
       )}
-      {tab !== 9 && (
+      {tab !== 9 && tab !== 10 && (
         <button
           className="mobileToggle"
           aria-expanded={panel}
@@ -976,7 +997,31 @@ function App({
                 toggle(false);
             }}
           >
-            {tab === 9 ? (
+            {tab === 10 && book.reading ? (
+              <ReadingRoom
+                {...data}
+                ready={saved && !loadError}
+                open={(m) => {
+                  if (!book.meetings.some((x) => x.id === m.id))
+                    edit((b) => b.meetings.unshift(m));
+                  focus(m.id);
+                  navigate(5);
+                }}
+                fork={() =>
+                  safeguard("Avant l’uchronie", (at) => {
+                    const next = structuredClone(book);
+                    next.title += " · Uchronie";
+                    next.variant = {
+                      title: book.title,
+                      point: "Salon de lecture",
+                      at,
+                      key: doc.key,
+                    };
+                    choose(newDoc(next));
+                  })
+                }
+              />
+            ) : tab === 9 ? (
               <Incarnation
                 fork={(path, tick) => {
                   const point =
