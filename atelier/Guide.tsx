@@ -73,8 +73,8 @@ export const tabs = [
     title: "Vie du monde",
     icon: Orbit,
     task: "Simuler des années et des intrigues",
-    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue. Dans Observatoire → Héritages, ouvrez Familles pour suivre une lignée, réunir les héritiers ou créer un tome. Les règles de protection se choisissent dans Réglages avant de simuler.",
-    keys: "familles clan héritiers générations autonomie millénaire mémoire archives guerre cicatrices héritages courants politiques",
+    help: "Choisissez une décision dans la colonne de gauche de Vie du monde, puis Simuler 1 000 ans à Dûr. B vous laisse arbitrer. Pour une simulation autonome, passez les trois réglages en C. Examiner suspend le calcul. Mémoire permet de retrouver un fait par date, personne ou intrigue. Dans Observatoire → Héritages, ouvrez Familles pour suivre une lignée, réunir les héritiers ou créer un tome. Les vendettas de Dûr se suivent dans Héritages → Affaires et réconciliations. Les règles de protection se choisissent dans Réglages avant de simuler.",
+    keys: "familles clan héritiers générations autonomie millénaire mémoire archives vendettas réconciliation pactes rancunes guerre cicatrices héritages courants politiques",
   },
   {
     title: "Manuscrit",
@@ -89,8 +89,8 @@ const tools = [
     title: "Mes projets",
     icon: FolderOpen,
     task: "Créer, importer ou reprendre un projet",
-    help: "Le bouton Sillage ouvre la bibliothèque, les copies de secours et les profils. Enregistrez une copie .sillage pour emporter les illustrations et le manuscrit. Exporter télécharge une sauvegarde JSON avec les notes privées. Pour diffuser seulement le texte, choisissez Lire et exporter dans Manuscrit.",
-    keys: "sauvegarde copie fichier transfert navigateur",
+    help: "Le menu Projet permet de créer un point nommé. Ouvrez son historique pour en faire une variante indépendante. Le bouton Sillage ouvre la bibliothèque, les copies de secours et les profils. Enregistrez une copie .sillage pour emporter les illustrations et le manuscrit. Exporter télécharge une sauvegarde JSON avec les notes privées. Pour diffuser seulement le texte, choisissez Lire et exporter dans Manuscrit.",
+    keys: "sauvegarde copie fichier transfert navigateur point restauration variante",
   },
   {
     title: "Connexion IA",

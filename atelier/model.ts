@@ -618,8 +618,14 @@ const projectBase = z.strictObject({
       z.literal(13),
       z.literal(14),
       z.literal(15),
+      z.literal(16),
     ])
-    .transform((n) => (n === 15 ? (15 as const) : (14 as const))),
+    .transform((n) =>
+      n === 16 ? (16 as const) : n === 15 ? (15 as const) : (14 as const),
+    ),
+  variant: z
+    .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
+    .optional(),
   title: str,
   cards: z.array(cardSchema),
   links: z.array(relation),
@@ -815,7 +821,7 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
   for (const w of b.worlds) {
     if (
       (w.era || w.log.some((e) => e.history) || w.pending?.history) &&
-      b.format !== 15
+      b.format < 15
     )
       fail("Historique sans format 15");
     if (
@@ -838,6 +844,33 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       fail("Calendrier de simulation invalide");
     participants(w.people.map((p) => p.who));
     ids(w.log);
+    if (w.era?.feuds && (b.format !== 16 || w.era.version !== 2))
+      fail("Règles des vendettas manquantes");
+    const cases = new Map<string, string>();
+    for (const e of [...w.log, ...(w.pending ? [w.pending] : [])]) {
+      const f = e.feud;
+      if (f) {
+        const pair = JSON.stringify(f.sides.map((t) => t.house));
+        if (
+          !w.era?.feuds ||
+          f.sides[0].house === f.sides[1].house ||
+          f.since > f.year ||
+          e.private ||
+          (f.action === "Ouverture"
+            ? f.root !== e.id
+            : cases.get(f.root) !== pair)
+        )
+          fail("Affaire familiale sans origine valide");
+        if (
+          f.action === "Ouverture" &&
+          e.result === "Réussite" &&
+          e.kind !== "Auteur"
+        )
+          cases.set(f.root, pair);
+      }
+      if (e.history?.feud && !cases.has(e.history.feud))
+        fail("Cause familiale inconnue");
+    }
     ids(w.places);
     ids(w.signals);
     ids(w.actions);

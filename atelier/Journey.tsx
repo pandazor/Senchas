@@ -10,7 +10,7 @@ export type Launch = {
   path?: string;
   busy: boolean;
   start: (r: Request) => void;
-  policy?: (i: number) => void;
+  policy?: (i: number, vendetta?: number) => void;
 };
 
 export function Journey({

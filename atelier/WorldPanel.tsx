@@ -3,6 +3,8 @@ import { Observatory } from "./Observatory";
 import { Archives } from "./Archives";
 import type { Launch } from "./Journey";
 import { durTitles } from "./horizonModel";
+import { FeudDecision } from "./FeudBoard";
+import { pathsOfDur } from "./feudModel";
 import { milestones } from "./centuries";
 import { Sagas, SagaDecision, Director } from "./Sagas";
 import { ScrollText, Scale } from "lucide-react";
@@ -98,6 +100,7 @@ export function WorldPanel({
   open: Open;
   demo?: () => void;
 }) {
+  const [route, setRoute] = useState(0);
   const [policy, setPolicy] = useState(0);
   const [query, filter] = useState(""),
     [selected, select] = useState(journey.path || ""),
@@ -186,6 +189,27 @@ export function WorldPanel({
         <small className="demoHint">
           Les cicatrices de Dûr · chaque exemple ouvre un projet indépendant.
         </small>
+        <label className="millennium">
+          Les vendettas de Dûr
+          <select value={route} onChange={(e) => setRoute(+e.target.value)}>
+            {pathsOfDur.map((name, i) => (
+              <option value={i} key={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <small className="demoHint">
+          Même fermeture du port, trois héritages. Climat équilibré · B par
+          défaut.
+        </small>
+        <button
+          className="block"
+          disabled={!journey.policy}
+          onClick={() => journey.policy?.(2, route)}
+        >
+          Ouvrir les vendettas · 1 000 ans
+        </button>
       </Library>
       <div className="workspace world">
         {!w ? (
@@ -314,7 +338,8 @@ function Run({
   const [tab, go] = useState("Journal"),
     [person, choose] = useState(""),
     [text, write] = useState("");
-  const [until, setUntil] = useState(w.end);
+  const [untilDate, setUntil] = useState<number>();
+  const until = untilDate ?? w.end;
   const play = (end: number, seek = false) =>
     journey.start({ end, path: w.path, seek });
   const [fork, rewind] = useState<number>(),
@@ -416,7 +441,7 @@ function Run({
         <div
           className={
             "wLayout" +
-            (["Histoire", "Intrigues", "Sagas"].includes(tab)
+            (["Histoire", "Intrigues", "Sagas", "Observatoire"].includes(tab)
               ? " isHistory"
               : "")
           }
@@ -554,13 +579,42 @@ function Run({
                   </div>
                 )}
                 <small>{pending.why}</small>
+                {pending.feud && (
+                  <aside className="shelfNotice">
+                    <strong>
+                      {pending.feud.title} · {pending.feud.action}
+                    </strong>
+                    <p>
+                      {pending.feud.outcome} {pending.feud.clauses.join(" · ")}
+                    </p>
+                    <small>
+                      Ressentiment proposé ·{" "}
+                      {pending.feud.sides
+                        .map(
+                          (s) =>
+                            personName(live, s.house) +
+                            " " +
+                            s.resentment +
+                            " %",
+                        )
+                        .join(" / ")}
+                      . Refuser annule cette initiative.
+                    </small>
+                  </aside>
+                )}
+                {pending.feud && pending.feud.action !== "Ouverture" && (
+                  <FeudDecision key={pending.feud.root} desk={desk} />
+                )}
                 {pending.scars && <ProposalScars rows={pending.scars} />}
                 {pending.saga ? (
                   <SagaDecision desk={desk} e={pending} />
                 ) : pending.plot ? (
                   <PlotDecision desk={desk} e={pending} />
                 ) : (
-                  pending.affair && <Council desk={desk} e={pending} pending />
+                  pending.affair &&
+                  (!pending.feud || pending.feud.action === "Ouverture") && (
+                    <Council desk={desk} e={pending} pending />
+                  )
                 )}
                 <div className="row wrap">
                   <button
@@ -744,7 +798,7 @@ function Run({
                           Math.max(w.tick, 1)
                       ) {
                         change((d) => (d.end = v));
-                        setUntil(v);
+                        setUntil(undefined);
                       }
                     }}
                   />

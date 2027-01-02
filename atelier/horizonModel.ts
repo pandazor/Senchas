@@ -1,3 +1,4 @@
+import { attitudes } from "./feudModel";
 import { permissions, defaultPermissions } from "./scarModel";
 import { z } from "zod";
 import type { World } from "./worldModel";
@@ -66,6 +67,7 @@ const custom = z.object({
 });
 export const era = z.object({
   version: z.union([z.literal(1), z.literal(2)]),
+  feuds: z.enum(attitudes).optional(),
   scars: permissions.optional(),
   since: z.int().nonnegative(),
   climate: z.enum(climates),
@@ -92,6 +94,7 @@ export const historicalStep = z.object({
   front: z.enum(fronts).optional(),
   hidden: text.optional(),
   war: text.optional(),
+  feud: text.optional(),
   ally: text.optional(),
   tribute: text.optional(),
   system: z.enum(regimes).optional(),
@@ -148,7 +151,7 @@ export function goods(
 export function enableHistory(b: Book, w: World, policy?: number) {
   const h = w.society.houses.map((x) => x.id),
     dur = policy !== undefined;
-  b.format = 15;
+  if (b.format === 14) b.format = 15;
   w.era = {
     version: 2,
     scars: defaultPermissions(),

@@ -1,3 +1,4 @@
+import { attitudes, pathsOfDur } from "./feudModel";
 import { enableHistory, durTitles } from "./horizonModel";
 import type { World, Incident } from "./worldModel";
 import { memoirsDemo } from "./memoirs";
@@ -9,7 +10,12 @@ export const milestones = [
   "Unir les quais",
   "Fermer le port",
 ] as const;
-export function millennial(policy = 0, b = memoirsDemo(), historical = true) {
+export function millennial(
+  policy = 0,
+  b = memoirsDemo(),
+  historical = true,
+  feud?: number,
+) {
   const w = b.worlds[0],
     org = w.society.houses;
   b.title = historical
@@ -37,6 +43,12 @@ export function millennial(policy = 0, b = memoirsDemo(), historical = true) {
     org[0].plans[0] = g;
   }
   if (historical) enableHistory(b, w, policy);
+  if (feud !== undefined && pathsOfDur[feud] && w.era) {
+    b.format = 16;
+    w.era.feuds = attitudes[feud + 1];
+    b.title = "Dûr · " + pathsOfDur[feud];
+    b.tracks.find((t) => t.id === w.path)!.name = b.title;
+  }
   return b;
 }
 export function chronicle(w: World) {

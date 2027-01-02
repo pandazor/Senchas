@@ -304,7 +304,9 @@ function successions(w: World, s: State, h: House, e: Incident, year: number) {
           rows.push({
             ...t,
             kind: "Réconciliation",
-            title: "Pacte de réconciliation",
+            title: w.era?.feuds
+              ? "Demande de médiation"
+              : "Pacte de réconciliation",
             account:
               p.name + " engage une médiation avec les anciens adversaires.",
             who: undefined,

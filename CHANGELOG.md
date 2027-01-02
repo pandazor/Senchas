@@ -1,5 +1,12 @@
 # Versions de Sillage
 
+## 0.21.0 bêta 1 · En développement
+
+- Le menu Projet regroupe sauvegarde rapide, points nommés, export, restauration et variantes indépendantes. Les opérations sensibles conservent jusqu’à quatre points de sécurité.
+- Les héritiers peuvent proposer un accord, le contester ou rappeler une dette. Les archives et les engagements tenus ou trahis modifient les relations entre maisons.
+- L’Observatoire suit les deux versions de l’histoire et les guerres de représailles. Trois exemples de Dûr permettent de rejouer mille ans avec des attitudes différentes.
+- Le format 16 est réservé aux nouvelles fonctions. Les livres 1 à 15 restent importables.
+
 ## 0.20.0 bêta 1 · Les cicatrices de Dûr
 
 - Les conflits laissent des témoignages et des convictions. Les destins individuels peuvent influencer les votes et les initiatives.

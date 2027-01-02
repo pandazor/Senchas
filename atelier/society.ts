@@ -334,6 +334,32 @@ export function applyAffair(s: State, e: Incident, historical = false) {
       other.population = norm(other.population + x.displaced, 1e12);
   }
   if (other) adjust(other, a.impact);
+  if (other && e.feud?.action === "Respect") {
+    for (const c of e.feud.clauses) {
+      const kind =
+        c === "Alliance matrimoniale"
+          ? "Mariage politique"
+          : c === "Soutien financier"
+            ? "Financement"
+            : [
+                  "Alliance de sang",
+                  "Serment de secours",
+                  "Protection militaire",
+                  "Pacte secret",
+                ].includes(c)
+              ? "Alliance"
+              : undefined;
+      if (kind)
+        connect(s, {
+          from: h.id,
+          to: other.id,
+          kind,
+          tick: e.tick,
+          hidden: c === "Pacte secret",
+          witnesses: a.witnesses,
+        });
+    }
+  }
   if (a.trait && h.character[a.trait] !== undefined)
     h.character[a.trait] = norm(trait(h, a.trait) + a.drift, 5);
   h.population = norm(h.population + a.population, 1e12);

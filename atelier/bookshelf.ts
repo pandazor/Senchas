@@ -41,6 +41,7 @@ export function summary(d: Document) {
   const m = d.book.manuscript;
   return {
     key: d.key,
+    variant: d.book.variant,
     title: d.book.title || "Sans titre",
     date: d.updated || 0,
     cover: m.press.layout.find((i) => i.name === "Couverture" && i.enabled)
@@ -74,6 +75,7 @@ export async function scan() {
         items.push({
           title: d?.book?.title || "Ancien projet",
           key: d.key,
+          variant: undefined,
           status: "À vérifier",
           date: 0,
           cover: "",

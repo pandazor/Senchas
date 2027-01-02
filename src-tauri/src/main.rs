@@ -112,18 +112,47 @@ fn release_page(tag: String) -> Reply<()> {
 }
 
 #[tauri::command]
+fn reveal_project(app: AppHandle, key: String) -> Reply<()> {
+    let folder = vault::current(&root(&app)?, &key).map_err(msg)?;
+    if !folder.is_dir() {
+        return Err("Enregistrez le projet avant d’ouvrir son dossier.".into());
+    }
+    #[cfg(target_os = "windows")]
+    let command = "explorer.exe";
+    #[cfg(target_os = "macos")]
+    let command = "open";
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    let command = "xdg-open";
+    std::process::Command::new(command)
+        .arg(folder)
+        .spawn()
+        .map_err(msg)?;
+    Ok(())
+}
+#[tauri::command]
 async fn mirror(
     app: AppHandle,
     key: String,
     bytes: String,
     at: Option<u64>,
     obsolete: Vec<u64>,
+    title: Option<String>,
+    label: Option<String>,
 ) -> Reply<()> {
     let bin = STANDARD.decode(bytes).map_err(msg)?;
     if !bin.starts_with(b"PK\x03\x04") || bin.len() as u64 > LIMIT {
         return Err("Format ou taille du fichier incorrect.".into());
     }
-    vault::mirror(&root(&app)?, &key, &bin, at, &obsolete).map_err(msg)
+    vault::mirror_named(
+        &root(&app)?,
+        &key,
+        &bin,
+        at,
+        &obsolete,
+        &title.unwrap_or_default(),
+        &label.unwrap_or_default(),
+    )
+    .map_err(msg)
 }
 #[tauri::command]
 async fn read_project(app: AppHandle, queued: bool) -> Reply<Option<String>> {
@@ -203,6 +232,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             pending,
             mirror,
+            reveal_project,
             directory,
             available_space,
             release_page,

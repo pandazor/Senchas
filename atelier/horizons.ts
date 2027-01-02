@@ -1,3 +1,4 @@
+import { casePressure, caseKey, affairs } from "./feuds";
 import { imprints, pressure as legacyPressure } from "./scarMemory";
 import { projection } from "./indexes";
 import { type World, type Incident, dayAt, event, units } from "./worldModel";
@@ -298,6 +299,7 @@ export function relations(
   const r = w.era!,
     rates = tuning(r),
     doc = legacy(p, year);
+  const cases = r.feuds ? affairs(w) : undefined;
   const impacts = r.version === 2 ? imprints(w) : undefined;
   const candidates = s.houses.filter((h) => h.enabled && !h.shield);
   const index = new Map(candidates.map((h, i) => [h.id, i]));
@@ -309,6 +311,10 @@ export function relations(
     if (a && b && a !== b && !pairs.has(k)) pairs.set(k, { a, b, route });
   }
   for (const e of p.camps.values()) add(...e.history!.pair);
+  for (const entry of cases?.latest.values() ?? []) {
+    const f = entry.feud!;
+    if (!f.closed && f.level >= 4) add(f.sides[0].house, f.sides[1].house);
+  }
   for (const g of r.supplies) add(g.buyer, g.seller, g);
   for (const e of p.pressures.values()) add(...e.history!.pair);
   if (p.lastPeace === year - 1)
@@ -415,34 +421,38 @@ export function relations(
         (allied ? 23 : 0);
       const claim = links.some((l) => l.kind === "Protectorat");
       const pressure = base + (claim ? 16 : 0) + (crisis ? 18 : 0);
+      const family = casePressure(cases, caseKey(a.id, b.id), year);
       const tension = p.camps.has(k)
         ? 100
         : truce
           ? Math.min(25, pct(base))
-          : pct(pressure);
-      const motive = claim
-        ? "Indépendance et fin du tribut"
-        : last?.missing
-          ? "Pénurie de " + route!.name.toLowerCase()
-          : control
-            ? "Contrôle des passages clandestins"
-            : strain
-              ? "Levée des contrôles"
-              : balance
-                ? "Endiguer une puissance dominante"
-                : rancor > 4
-                  ? "Réparation d’une ancienne injustice"
-                  : route
-                    ? "Contrôle de la ressource · " + route.name
-                    : a.family
-                      ? "Droits de succession"
-                      : a.type === "Ordre religieux"
-                        ? "Liberté de culte"
-                        : trait(a, "Ambition") >= 4
-                          ? "Conquête du territoire"
-                          : a.system !== b.system
-                            ? "Opposition des régimes"
-                            : "Autonomie du conseil";
+          : pct(pressure + family.score);
+      const motive =
+        family.source && tension >= 60 && pressure < 60
+          ? "Vendetta · " + family.source.feud!.title
+          : claim
+            ? "Indépendance et fin du tribut"
+            : last?.missing
+              ? "Pénurie de " + route!.name.toLowerCase()
+              : control
+                ? "Contrôle des passages clandestins"
+                : strain
+                  ? "Levée des contrôles"
+                  : balance
+                    ? "Endiguer une puissance dominante"
+                    : rancor > 4
+                      ? "Réparation d’une ancienne injustice"
+                      : route
+                        ? "Contrôle de la ressource · " + route.name
+                        : a.family
+                          ? "Droits de succession"
+                          : a.type === "Ordre religieux"
+                            ? "Liberté de culte"
+                            : trait(a, "Ambition") >= 4
+                              ? "Conquête du territoire"
+                              : a.system !== b.system
+                                ? "Opposition des régimes"
+                                : "Autonomie du conseil";
       return {
         a,
         b,
@@ -452,6 +462,8 @@ export function relations(
         allied,
         prev,
         past,
+        family,
+        unadjusted: pressure,
         grievance: angry ? grievance : undefined,
         tension,
         motive,
@@ -974,6 +986,18 @@ export function historicAgenda(w: World, s: State) {
       info.versionA = "Nos réserves sont épuisées.";
       info.versionB = "Les livraisons sont devenues impossibles.";
     }
+  }
+  if (
+    info.stage === "Crise" &&
+    choice.family.source &&
+    choice.unadjusted < 60
+  ) {
+    info.feud = choice.family.source.feud!.root;
+    info.motive = "Vendetta · " + choice.family.source.feud!.title;
+    reasons.push(choice.family.source);
+  } else if (past?.feud && ["Mobilisation", "Guerre"].includes(info.stage)) {
+    info.feud = past.feud;
+    info.motive = past.motive;
   }
   const causes = [
     ...new Set(

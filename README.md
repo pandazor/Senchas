@@ -1,7 +1,7 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Essayer Sillage 0.20.0 bêta 1
+## Sillage 0.21.0 bêta 1 · développement
 
 **[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Essais de 5 à 45 minutes](docs/essai-beta.md) · [Nouveautés](CHANGELOG.md)
 
@@ -10,6 +10,12 @@ La version bureau est prévue pour Windows x64 (installateur et ZIP) et Linux x6
 [Guide d’utilisation](docs/sillage.md) · [Connexion à LM Studio](docs/distribution.md#ia-facultative) · [Notes de bêta](docs/beta.md)
 
 Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent cinq exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+
+### Les vendettas de Dûr et les sauvegardes
+
+Dans **Projet**, créez un point nommé, dupliquez le livre ou ouvrez une variante indépendante. Depuis **Historique des sauvegardes**, vous pouvez revenir sur une décision sans écraser la suite déjà écrite. **Exporter une copie complète** emporte votre projet dans un fichier `.sillage`.
+
+Dans **Vie du monde**, choisissez un des trois parcours **Les vendettas de Dûr**. Le mode B vous laisse arbitrer. Pour les mille ans en autonomie, activez les trois réglages en C. Suivez les négociations dans **Observatoire → Héritages → Affaires et réconciliations**. [Mode d’emploi des étapes 39 et 40](docs/sillage.md#les-vendettas-de-dûr).
 
 ### Les cicatrices de Dûr
 

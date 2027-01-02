@@ -1,3 +1,4 @@
+import { affairs } from "./feuds";
 import type { World, Incident } from "./worldModel";
 import type { Scar } from "./scarModel";
 import { projection } from "./indexes";
@@ -175,6 +176,29 @@ export function memories(
   const add = (text: string | undefined, allowed = true) => {
     if (text) rows.push({ text, allowed });
   };
+  if (w.era.feuds) {
+    const accounts = [...affairs(w, through).latest.values()].sort(
+      (a, b) => b.tick - a.tick,
+    );
+    let count = 0;
+    for (const entry of accounts) {
+      const f = entry.feud!;
+      const representative = f.sides.find((side) => side.who === who);
+      if (
+        !representative ||
+        f.sealed ||
+        f.clauses.some((c) => c === "Pacte secret" || c === "Rencontre secrète")
+      )
+        continue;
+      add(
+        "Dans ma maison, on raconte ceci. " +
+          representative.story +
+          " " +
+          f.outcome,
+      );
+      if (++count === 2) break;
+    }
+  }
   for (const { t, e } of (v.people.get(who) ?? []).slice(-4)) {
     if (e.private) continue;
     add([...new Set([t.voice, t.conviction].filter(Boolean))].join(" "));

@@ -1,0 +1,106 @@
+.feudDecision {
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.feudDecision summary {
+  color: var(--gold);
+  cursor: pointer;
+}
+.feudDecision .row {
+  margin-top: 12px;
+}
+.projectGrid,
+.feudSides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.projectGrid button {
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+}
+.projectGrid kbd {
+  font: inherit;
+  color: var(--dim);
+  font-size: 0.77rem;
+  white-space: nowrap;
+}
+.projectMenuLabel {
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.feudBoard .ohRow {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.feudBoard blockquote {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold);
+  background: #0002;
+}
+.feudMeter {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1.5fr) 1fr 3.2rem;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+.feudMeter meter::-webkit-meter-bar {
+  background: #29354a;
+  border: 0;
+}
+.feudMeter meter::-webkit-meter-optimum-value {
+  background: #6dcdbd;
+}
+.feudMeter .feudDanger::-webkit-meter-optimum-value {
+  background: #ee987f;
+}
+.feudMeter meter::-moz-meter-bar {
+  background: #6dcdbd;
+}
+.feudMeter .feudDanger::-moz-meter-bar {
+  background: #ee987f;
+}
+.feudMeter b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.feudMeter meter {
+  width: 100%;
+  height: 0.9rem;
+}
+.feudLog {
+  display: grid;
+  gap: 6px;
+  border-left: 2px solid #675743;
+  padding-left: 14px;
+}
+.feudLog button {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  padding: 12px;
+  justify-content: stretch;
+  line-height: 1.45;
+}
+.feudLog b {
+  color: var(--gold);
+}
+@container (max-width: 700px) {
+  .feudSides {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+}

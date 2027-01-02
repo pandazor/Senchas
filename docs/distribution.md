@@ -44,6 +44,10 @@ Par défaut, le programme ne recherche aucune version en ligne. **Vérifier main
 
 ## Protéger ses textes
 
+Depuis la version de développement 0.21, **Projet → Historique des sauvegardes** permet aussi de créer une variante à partir d’un point. **Ctrl S**, la création directe d’une variante, les simulations longues d’au moins 365 unités hors recherche du prochain événement, les arbitrages majeurs, les augmentations de format et les réécritures groupées créent des points de sécurité. Les quatre plus récents s’ajoutent aux sauvegardes automatiques et manuelles. En cas d’échec de la copie de sécurité, l’opération concernée est suspendue.
+
+Sur le bureau, les nouveaux points portent un titre et une date UTC dans le sous-dossier `Sauvegardes` du projet. Les archives numériques des versions précédentes restent lisibles. Le menu **Projet → Exporter une copie complète** crée un fichier autonome. Conservez-le sur un autre support.
+
 La saisie déclenche l’enregistrement local. Le premier point automatique puis les points espacés par défaut de cinq minutes conservent les révisions modifiées. La sélection cumule les six plus récents, un point pour chacun des sept derniers jours représentés, des quatre dernières semaines et des douze derniers mois. Une même copie peut couvrir plusieurs périodes. Les points nommés sont conservés. Les règles sont réglables dans Sauvegardes.
 
 Sur le Web, le profil du navigateur contient les données. Nettoyer les données du site peut les effacer. Sur le bureau, **Choisir le dossier de travail** détermine en plus où les prochains fichiers seront écrits. Les anciennes copies restent à l’ancien emplacement. Chaque projet a un sous-dossier avec `actuel.sillage` et ses copies datées. Utiliser **Ouvrir un fichier** pour relire une de ces copies en cas de perte du profil. Éviter de modifier directement les fichiers de travail.
@@ -93,6 +97,18 @@ Les sorties vont dans `release/<version>/`. Vérifier les fichiers avec `sha256s
 Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenche manuellement ou sur un tag de version. Il construit les deux plateformes, contrôle les empreintes et rassemble les cinq téléchargements, les sources et les deux guides dans l’artefact `Sillage-brouillon`. Ses permissions restent en lecture. La publication sur GitHub demande une action distincte.
 
 ## Essais sur mille ans
+
+### Développement 0.21 · Les vendettas de Dûr
+
+Les trois essais partent de la même décision de fermer le port. Chaque parcours a été simulé en mode C sous un climat équilibré, avec export et reprise aux années 500 et 1 000. Le test du mode B vérifie séparément le veto de l’auteur. Les valeurs sont des observations de cette exécution locale. Les guerres comptées ici sont celles où une affaire familiale fait franchir le seuil de crise avant la mobilisation.
+
+| Parcours | Affaires | Accords signés | Honorés | Rompus | Guerres relancées | Relève maximale |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Les enfants du pardon | 41 | 60 | 59 | 1 | 3 | 4 |
+| Le prix du sang | 47 | 19 | 5 | 13 | 16 | 5 |
+| Les mensonges de nos pères | 42 | 40 | 29 | 10 | 7 | 3 |
+
+Une affaire rouverte peut donner lieu à plusieurs accords. Un engagement en cours à l’an 1 000 reste en suspens. Depuis le dépôt, utilisez `npm run test:vendettas`. Pour garder les six archives, définissez la variable `OUT` avec le chemin d’un dossier vide avant ce test. Une fois la construction terminée, `node atelier/vendettas.browser.mjs` utilise le même dossier. Le scénario `npm run test:projects` teste les sauvegardes sans données personnelles.
 
 ### Bêta 0.20 · Les cicatrices de Dûr
 

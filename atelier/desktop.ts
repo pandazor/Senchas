@@ -25,6 +25,8 @@ export const showRelease = (tag = "") => invoke<void>("release_page", { tag });
 export const setPending = (value: boolean) => {
   if (desktop) void invoke("pending", { value });
 };
+export const revealProject = (key: string) =>
+  invoke<void>("reveal_project", { key });
 export const folder = (choose = false) =>
   invoke<string>("directory", { choose });
 export async function fromDisk(queued = false) {
@@ -60,6 +62,7 @@ export function nativeExport(name: string, content: string | Uint8Array) {
 export type Point = {
   at: number;
   manual: boolean;
+  safeguard?: boolean;
   label: string;
   revision: string;
 };
@@ -93,6 +96,7 @@ export function checkpoint(
   settings: typeof defaults,
   label = "",
   writeCurrent = true,
+  safeguard = false,
 ) {
   const task = chain
     .catch(() => {})
@@ -100,15 +104,34 @@ export function checkpoint(
       const { key, revision } = d;
       const old = await series(db, key);
       const now = Math.max(Date.now(), (old.items[0]?.at || 0) + 1);
-      const manual = !!label.trim();
+      const manual = !!label.trim() && !safeguard;
       const due =
+        safeguard ||
         manual ||
         (!old.items.some((p) => p.revision === revision) &&
           now - old.last >= settings.minutes * 60000);
       if (!due && (!desktop || !writeCurrent)) return;
       const bytes = packBook(d.book);
+      if (safeguard) {
+        const space = desktop ? await freeSpace() : undefined;
+        const quota = await navigator.storage?.estimate?.();
+        if (
+          (space !== undefined && space < 3 * bytes.length) ||
+          (quota?.quota !== undefined &&
+            quota.quota - (quota.usage ?? 0) < 2 * bytes.length)
+        )
+          throw Error(
+            "Espace insuffisant pour le point de sécurité. Exportez une copie sur un autre support.",
+          );
+      }
       const next: Point[] = [
-        { at: now, manual, label: label.trim() || d.book.title, revision },
+        {
+          at: now,
+          manual,
+          safeguard,
+          label: label.trim() || d.book.title,
+          revision,
+        },
         ...old.items,
       ];
       const keep = retained(next, settings);
@@ -128,7 +151,7 @@ export function checkpoint(
             meta.put(bytes, slot(key, now));
             meta.put(
               {
-                last: manual ? old.last : now,
+                last: manual || safeguard ? old.last : now,
                 items: next.filter((i) => keep.has(i.at)),
               },
               seriesKey(key),
@@ -150,7 +173,18 @@ export function checkpoint(
           bytes: encode(bytes),
           at: due ? now : null,
           obsolete,
+          label: due
+            ? new Date(now)
+                .toISOString()
+                .slice(0, 16)
+                .replace("T", " ")
+                .replace(":", "h") +
+              " UTC - " +
+              (label || "Automatique")
+            : "",
+          title: d.book.title,
         });
+      return now;
     });
   chain = task;
   return task;

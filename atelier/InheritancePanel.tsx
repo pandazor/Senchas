@@ -1,3 +1,4 @@
+import { FeudBoard } from "./FeudBoard";
 import { useMemo, useState } from "react";
 import { GitFork, Users, BookOpen, ScrollText, ArrowRight } from "lucide-react";
 import type { Desk } from "./WorldForms";
@@ -32,6 +33,7 @@ const panes = [
   "Familles",
   "Courants politiques",
   "Comparer les récits",
+  "Affaires et réconciliations",
 ] as const;
 const ink = ["#e6ba76", "#67c8b7", "#90a7ed", "#e08e77", "#c291cd"];
 const fmt = (n: number) => n.toLocaleString("fr-FR");
@@ -294,7 +296,9 @@ export function Inheritance({
   jump: (e: Incident) => void;
   initial: string;
 }) {
-  const [pane, show] = useState<(typeof panes)[number]>("Conséquences"),
+  const [pane, show] = useState<(typeof panes)[number]>(
+      w.era?.feuds && !initial ? "Affaires et réconciliations" : "Conséquences",
+    ),
     [root, pick] = useState(initial),
     [person, choose] = useState(""),
     [enemy, compare] = useState(""),
@@ -433,7 +437,9 @@ export function Inheritance({
         </span>
         <h3>
           {w.source === "dur"
-            ? "Les cicatrices de Dûr"
+            ? w.era?.feuds
+              ? "Les vendettas de Dûr"
+              : "Les cicatrices de Dûr"
             : "Les héritages de guerre"}
         </h3>
         <p>
@@ -547,13 +553,25 @@ export function Inheritance({
           </button>
         ))}
       </div>
-      {!marks.length && (
+      {!marks.length && pane !== "Affaires et réconciliations" && (
         <p>
           Les premiers témoignages apparaîtront après un conflit validé. Un
           accord pacifique peut aussi éviter la guerre.
         </p>
       )}
-      {pane === "Comparer les récits" ? (
+      {pane === "Affaires et réconciliations" ? (
+        <FeudBoard
+          key={w.path}
+          desk={{ w, book, change }}
+          open={open}
+          jump={jump}
+          tick={tick}
+          state={s}
+          locked={locked || tick !== w.tick}
+          root={war?.id ?? ""}
+          group={group}
+        />
+      ) : pane === "Comparer les récits" ? (
         war && <Evidence root={war} rows={scope} name={name} />
       ) : (
         <>

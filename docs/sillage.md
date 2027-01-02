@@ -2,9 +2,37 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.20.0 bêta 1
+## Versions bureau et Web portable 0.21.0 bêta 1
 
-Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les nouvelles simulations historiques utilisent le format 15. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes utilisent le format 16. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+### Sauvegardes et variantes de projet
+
+Dans **Projet → Créer un point de restauration**, donnez un nom évocateur, par exemple « Avant la réponse de Silas ». Créez le point puis continuez le récit. Dans **Historique des sauvegardes**, **Comparer** montre les passages modifiés et le bilan des simulations. **Exporter ce point** enregistre l’archive correspondante. **Restaurer une copie** crée un nouveau projet. **Créer une variante** vous laisse choisir son titre et garde la référence au projet source. Pour repartir du présent, utilisez directement **Projet → Créer une variante**. Si la source est disponible dans la bibliothèque, vous pouvez y revenir depuis ce menu ou choisir **Comparer au projet source** dans **Sauvegardes**.
+
+Une variante de projet possède ses propres fiches, son manuscrit et sa propre suite de sauvegardes. Le bouton **Variante** de Vie du monde crée un autre parcours dans le même livre. Pour essayer une autre réponse, choisissez un point « Avant décision », ouvrez une variante puis retournez dans **Vie du monde**. La décision y attend toujours votre arbitrage.
+
+- **Ctrl S** crée un point de sécurité. **Ctrl Maj S** exporte une copie complète. Le menu reste accessible quand le navigateur réserve un raccourci.
+- **Ctrl O** ouvre un fichier et **Ctrl N** prépare un projet vide. Le bureau propose aussi **Ouvrir le dossier du projet**.
+- Conservez une copie externe pour transférer le projet ou revenir à Sillage 0.20. Les anciens livres restent lisibles. Un livre au format 16 nécessite Sillage 0.21 ou plus récent. Les points de restauration et les paramètres de connexion restent sur l’appareil.
+
+### Les vendettas de Dûr
+
+Les trois projets partent de la fermeture du port sous un climat équilibré. **Les enfants du pardon** favorise la médiation. **Le prix du sang** alimente les représailles. **Les mensonges de nos pères** pousse les héritiers à vérifier les témoignages. Chaque ouverture depuis la colonne de gauche crée un livre. Pour poursuivre une histoire existante, ouvrez le livre dans **Mes livres** puis utilisez ses commandes de temps.
+
+#### 39 · Hériter d’une affaire
+
+1. **39.1 · Origine** — Dans **Vie du monde → Observatoire → Héritages → Affaires et réconciliations**, choisissez un dossier. Les guerres et certains actes hostiles publics entre maisons ouvrent des affaires. Dans un ancien parcours avec héritages, activez les affaires pour la suite si vous le souhaitez. Les bouleversements personnels doivent être permis. Si vous êtes déjà au terme du parcours, la commande **Prolonger d’un an et activer les affaires en B** ouvre une année supplémentaire sans la jouer.
+2. **39.2 · Transmission** — Comparez le témoin d’origine et la personne qui représente la maison au dernier examen. L’âge, la filiation, la disponibilité, les protections et la loyauté influencent la relève. L’organisation peut poursuivre l’affaire en conseil si aucun délégué ne convient.
+3. **39.3 · Deux mémoires** — Lisez les deux versions et les jauges. Les récits vieillissent et peuvent se déformer. Le dossier d’origine est réservé à l’auteur. Les personnages disposent de leur propre témoignage communicable.
+4. **39.4 · Enquête** — Cherchez ou dissimulez les archives. Une découverte peut régler l’affaire ou la rouvrir. Le curseur temporel montre les dossiers à la date choisie. Revenez à **Aujourd’hui** pour intervenir.
+
+#### 40 · Réparer ou raviver le conflit
+
+1. **40.1 · Négociation** — Proposez une condition. La seconde maison accepte, refuse ou fait une contre-offre. Dans **Orienter la décision des maisons**, modifiez la réaction avant de l’autoriser. Un refus diplomatique fait partie du récit. Le bouton **Refuser** de l’auteur empêche l’action et ses effets.
+2. **40.2 · Engagements** — Les signataires doivent tenir leur parole à l’échéance. Une compensation consomme des ressources. Un engagement rompu peut mener à des représailles. Les alliances matrimoniales et les adoptions sont des engagements entre maisons. Elles affectent la diplomatie ou la légitimité sans imposer de conjoint ni ajouter automatiquement un enfant.
+3. **40.3 · Guerre et paix** — Une rancune peut pousser une relation au seuil de crise. Le moteur historique arbitre ensuite la mobilisation et la guerre en tenant compte des trêves et des protections. Le filtre **Guerres relancées** retrouve les dossiers ayant fait franchir ce seuil et abouti à une guerre. Les affaires liées permettent de remonter à l’ancien grief.
+4. **40.4 · Écriture** — Réunissez deux délégations disponibles, préparez une intrigue familiale ou créez une saga au manuscrit à partir des événements publics. Le mode B est proposé au départ. Utilisez **Passer en C pour les trois réglages** pour laisser les maisons agir. Une initiative que vous soumettez vous-même demande toujours votre validation.
 
 ### Observer mille ans à Dûr
 

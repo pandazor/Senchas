@@ -89,6 +89,7 @@ const showDate = (v: number) =>
       })
     : "";
 export function Bookshelf({
+  initialSection = 0,
   doc,
   ready,
   revision,
@@ -102,6 +103,7 @@ export function Bookshelf({
   failure,
   interrupted,
 }: {
+  initialSection?: number;
   failure: boolean;
   interrupted: boolean;
   doc: Document;
@@ -115,7 +117,9 @@ export function Bookshelf({
   connect: (v: Connection) => void;
   first: boolean;
 }) {
-  const [section, goto] = useState(0),
+  const [section, goto] = useState(initialSection),
+    [origin, source] = useState<Point>(),
+    [variant, titleVariant] = useState(""),
     [needle, filter] = useState(""),
     [name, rename] = useState(""),
     [rows, list] = useState<Summary[]>([]),
@@ -248,10 +252,17 @@ export function Bookshelf({
         )}
         {section === 0 && (
           <>
+            {book.variant && (
+              <aside className="shelfNotice">
+                Variante de <strong>{book.variant.title}</strong> ·{" "}
+                {book.variant.point} · {showDate(book.variant.at)}
+              </aside>
+            )}
             <div className="shelfIntro">
               <div>
                 <small className="eyebrow">
-                  Sillage · {desktop ? "Bureau" : "Web portable"} · {version.replace("-beta.", " bêta ")}
+                  Sillage · {desktop ? "Bureau" : "Web portable"} ·{" "}
+                  {version.replace("-beta.", " bêta ")}
                 </small>
                 <h2>
                   {first
@@ -434,6 +445,12 @@ export function Bookshelf({
                           chap. · {row.cards} fiches
                         </small>
                         <small>
+                          {row.variant && (
+                            <>
+                              ↳ {row.variant.title} · {row.variant.point}
+                              <br />
+                            </>
+                          )}
                           {row.status} · {showDate(row.date)}
                           {row.key === doc.key ? " · Ouvert" : ""}
                         </small>
@@ -520,7 +537,8 @@ export function Bookshelf({
               {desktop
                 ? "Le fichier actuel.sillage est mis à jour sur disque. Un dossier par projet évite les collisions."
                 : "Les copies automatiques sont conservées dans ce navigateur. Téléchargez régulièrement votre .sillage sur un autre support."}{" "}
-              Restaurer crée un nouveau projet.
+              Restaurer crée un nouveau projet. Les points nommés restent
+              disponibles sans limite de durée.
             </p>
             {desktop && (
               <>
@@ -611,13 +629,92 @@ export function Bookshelf({
                 Créer le point
               </button>
             </div>
-            {compare && <Delta current={book} previous={compare} />}
+            {book.variant && rows.some((r) => r.key === book.variant!.key) && (
+              <button
+                disabled={busy}
+                onClick={() =>
+                  run(async () =>
+                    inspect((await retrieve(book.variant!.key)).book),
+                  )
+                }
+              >
+                Comparer au projet source
+              </button>
+            )}
+            {compare && (
+              <>
+                <div className="row wrap">
+                  <strong className="fill">
+                    Comparaison avec « {compare.title} »
+                  </strong>
+                  <button onClick={() => inspect(undefined)}>
+                    Masquer la comparaison
+                  </button>
+                </div>
+                <Delta current={book} previous={compare} />
+              </>
+            )}
+            <small>
+              Les quatre derniers points de sécurité sont conservés en plus des
+              points manuels et automatiques. Une variante s’ouvre dans un
+              projet indépendant.
+            </small>
+            {origin && (
+              <form
+                key={origin.at}
+                className="shelfPoint row wrap"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!ok || !variant.trim()) return;
+                  void run(async () => {
+                    const b = await recover(await open(), doc.key, origin.at);
+                    create(
+                      {
+                        ...b,
+                        format: 16,
+                        title: variant.trim(),
+                        variant: {
+                          key: doc.key,
+                          title: b.title,
+                          point: origin.label,
+                          at: origin.at,
+                        },
+                      },
+                      startingTab(b, settings.tabs),
+                    );
+                  });
+                }}
+              >
+                <label className="fill">
+                  Nom de la variante
+                  <input
+                    autoFocus
+                    value={variant}
+                    onChange={(e) => titleVariant(e.target.value)}
+                  />
+                </label>
+                <small>
+                  Depuis « {origin.label} » · {showDate(origin.at)}
+                </small>
+                <button className="primary" disabled={!ok || !variant.trim()}>
+                  Ouvrir la variante
+                </button>
+                <button type="button" onClick={() => source(undefined)}>
+                  Annuler
+                </button>
+              </form>
+            )}
             {copies.map((p) => (
               <div className="shelfPoint row wrap" key={p.at}>
                 <div className="fill">
                   <strong>{p.label}</strong>
                   <small>
-                    {showDate(p.at)} · {p.manual ? "Manuel" : "Automatique"}
+                    {showDate(p.at)} ·{" "}
+                    {p.safeguard
+                      ? "Sécurité"
+                      : p.manual
+                        ? "Manuel"
+                        : "Automatique"}
                   </small>
                 </div>
                 <button
@@ -631,11 +728,37 @@ export function Bookshelf({
                   Comparer
                 </button>
                 <button
+                  disabled={busy}
+                  onClick={() =>
+                    run(async () => {
+                      const b = await recover(await open(), doc.key, p.at);
+                      await deliver(
+                        b.title + " - " + p.label + ".sillage",
+                        packBook(b),
+                      );
+                    })
+                  }
+                >
+                  Exporter ce point
+                </button>
+                <button
+                  disabled={!ok}
+                  onClick={() => {
+                    titleVariant(book.title + " · variante");
+                    source(p);
+                  }}
+                >
+                  Créer une variante
+                </button>
+                <button
                   disabled={!ok}
                   onClick={() =>
                     run(async () => {
                       const b = await recover(await open(), doc.key, p.at);
-                      create({ ...b, title: b.title + " · restauration" });
+                      create(
+                        { ...b, title: b.title + " · restauration" },
+                        startingTab(b, settings.tabs),
+                      );
                     })
                   }
                 >
@@ -791,6 +914,39 @@ function Delta({ current, previous }: { current: Book; previous: Book }) {
     changed.push({ title: p.title, old: p.text, now: "" });
   return (
     <div className="shelfPoint">
+      {!!(previous.worlds.length || current.worlds.length) && (
+        <div className="shelfGrid">
+          {[previous, current].map((b, i) => {
+            const rows = b.worlds
+              .flatMap((w) => w.log)
+              .filter(
+                (e) =>
+                  e.result === "Réussite" && e.kind !== "Auteur" && !e.private,
+              );
+            const cases = new Map(
+              rows.flatMap((e) =>
+                e.feud ? [[e.feud.root, e.feud] as const] : [],
+              ),
+            );
+            return (
+              <div key={i}>
+                <strong>
+                  {i ? "Actuel" : "Sauvegarde"} · {b.title}
+                </strong>
+                <p>
+                  {b.worlds.length} parcours · {rows.length} faits publics
+                </p>
+                <p>
+                  {cases.size} affaires ·{" "}
+                  {[...cases.values()].filter((f) => f.closed).length} résolues
+                  · {rows.filter((e) => e.history?.stage === "Guerre").length}{" "}
+                  guerres
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      )}
       <h3>
         {changed.length === 1
           ? "1 passage ou titre modifié"

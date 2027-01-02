@@ -172,7 +172,7 @@ export const defaults = {
   months: 12,
 };
 export function retained(
-  records: { at: number; manual: boolean }[],
+  records: { at: number; manual: boolean; safeguard?: boolean }[],
   limits: typeof defaults,
 ) {
   const keep = new Set<number>(),
@@ -180,7 +180,12 @@ export function retained(
   const newest = [...records].sort((a, b) => b.at - a.at);
   const used = [new Set<number>(), new Set<number>(), new Set<number>()];
   let n = 0;
-  for (const { at, manual } of newest) {
+  let safe = 0;
+  for (const { at, manual, safeguard } of newest) {
+    if (safeguard) {
+      if (safe++ < 4) keep.add(at);
+      continue;
+    }
     if (manual) {
       keep.add(at);
       continue;

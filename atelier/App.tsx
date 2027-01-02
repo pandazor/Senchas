@@ -5,9 +5,23 @@ import { attach } from "./passage";
 import { millennial } from "./centuries";
 import "./beta.css";
 import { Bookshelf } from "./Bookshelf";
-import { prefs, startingTab, type Prefs } from "./bookshelf";
-import { desktop, fromDisk, setPending, checkpoint } from "./desktop";
-import { unpackBook, maxBytes } from "./portable";
+import {
+  scan,
+  retrieve,
+  type Summary,
+  prefs,
+  startingTab,
+  type Prefs,
+} from "./bookshelf";
+import {
+  deliver,
+  revealProject,
+  desktop,
+  fromDisk,
+  setPending,
+  checkpoint,
+} from "./desktop";
+import { packBook, unpackBook, maxBytes } from "./portable";
 import { open as database } from "./storage";
 import { routeFor } from "./inference";
 import { pressDemo } from "./durPress";
@@ -40,7 +54,6 @@ import { sample } from "./example";
 import {
   originalProject,
   save,
-  list,
   newDoc,
   lastDoc,
   download,
@@ -144,8 +157,17 @@ function App({
   const [source, fromSaga] = useState("");
   const [panel, toggle] = useState(false);
   const [show, popup] = useState(false);
-  const [docs, refresh] = useState<Document[]>([]);
+  const [docs, refresh] = useState<Summary[]>([]);
+  const [before16, retain15] = useState<Book>(),
+    [shelfSection, showSection] = useState(0),
+    [guard, guarding] = useState(""),
+    [feedback, report] = useState("");
+  const inputTitle = useRef<HTMLInputElement>(null),
+    inputProject = useRef<HTMLInputElement>(null);
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
   const [name, rename] = useState("");
+  const [branchName, nameBranch] = useState<string>();
   const [issue, warn] = useState("");
   const past = useRef<Book[]>([]),
     future = useRef<Book[]>([]);
@@ -191,16 +213,68 @@ function App({
   const [job, launch] = useState<Job>();
   const working = useRef(false);
   useEffect(() => {
-    flagPending(!!job || !!loadError || !!disk || (!saved && doc !== initial));
-  }, [saved, job, doc, initial, loadError, disk]);
+    flagPending(
+      !!guard || !!job || !!loadError || !!disk || (!saved && doc !== initial),
+    );
+  }, [guard, saved, job, doc, initial, loadError, disk]);
   const [resultPath, locate] = useState("");
   const [blocked, explain] = useState("");
   function locked() {
     if (!working.current) return false;
+    if (guard) {
+      explain("Un point de sécurité est en cours de création.");
+      return true;
+    }
     explain(
       "Le calcul est en cours. Cliquez sur Examiner pour modifier ce projet.",
     );
     return true;
+  }
+  function safeguard(label: string, commit: (at: number) => void) {
+    if (locked()) return;
+    if (loadError) {
+      explain("Exportez une copie avant de continuer.");
+      return;
+    }
+    working.current = true;
+    guarding(label);
+    const protect = async () => {
+      let at: number | undefined;
+      try {
+        const db = await database();
+        for (
+          let i = 0;
+          i < 200 && head.current === doc && !savedRef.current;
+          i++
+        )
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        if (head.current !== doc || !savedRef.current)
+          throw Error(
+            "La dernière modification n’est pas encore enregistrée. Réessayez.",
+          );
+        at = await checkpoint(
+          db,
+          { ...doc, revision: version.current },
+          limits.current,
+          label,
+          true,
+          true,
+        );
+        if (head.current !== doc)
+          throw Error("Projet modifié pendant la sauvegarde.");
+      } catch (err) {
+        guarding("");
+        working.current = false;
+        setPending(false);
+        explain("Opération suspendue. " + String(err));
+        return;
+      }
+      guarding("");
+      working.current = false;
+      setPending(false);
+      commit(at ?? Date.now());
+    };
+    void protect();
   }
   const edit: Edit = (fn, key) => {
     if (locked()) return;
@@ -209,18 +283,48 @@ function App({
       ? { ...doc.book, manuscript: structuredClone(doc.book.manuscript) }
       : structuredClone(doc.book);
     fn(next);
-    if (
-      !key ||
-      key !== writing.current.key ||
-      (!key.startsWith("passage-") && Date.now() - writing.current.time > 900)
-    ) {
-      past.current.push(doc.book);
-      if (past.current.length > 50) past.current.shift();
+    const applyChange = () => {
+      if (
+        !key ||
+        key !== writing.current.key ||
+        (!key.startsWith("passage-") && Date.now() - writing.current.time > 900)
+      ) {
+        past.current.push(doc.book);
+        if (
+          past.current.length >
+          (doc.book.worlds.some((w) => w.log.length >= 10000) ? 4 : 50)
+        )
+          past.current.shift();
+      }
+      writing.current = { key: key || "", time: Date.now() };
+      future.current = [];
+      mark(false);
+      update({ ...doc, book: next });
+    };
+    if (next.format > book.format)
+      return safeguard("Avant migration au format " + next.format, applyChange);
+    const decision = book.worlds.find(
+      (w, i) => w.pending?.major && next.worlds[i]?.log.length > w.log.length,
+    );
+    if (decision)
+      return safeguard(
+        "Avant décision · " + decision.pending?.act,
+        applyChange,
+      );
+    if (next.manuscript !== book.manuscript && book.manuscript.pages.length) {
+      const pages = new Map(book.manuscript.pages.map((p) => [p.id, p]));
+      const changes = next.manuscript.pages.filter(
+        (p) => pages.has(p.id) && p.text !== pages.get(p.id)!.text,
+      );
+      if (
+        changes.length > 1 ||
+        changes.some(
+          (p) => p.versions.length > pages.get(p.id)!.versions.length,
+        )
+      )
+        return safeguard("Avant réécriture du manuscrit", applyChange);
     }
-    writing.current = { key: key || "", time: Date.now() };
-    future.current = [];
-    mark(false);
-    update({ ...doc, book: next });
+    applyChange();
   };
   useEffect(() => {
     if (!saved || loadError) return;
@@ -327,14 +431,14 @@ function App({
     return () => clearTimeout(timer);
   }, [doc, initial, loadError]);
   useEffect(() => {
-    if (saved && !loadError && !job) return;
+    if (saved && !loadError && !job && !guard) return;
     const leave = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = true;
     };
     window.addEventListener("beforeunload", leave);
     return () => window.removeEventListener("beforeunload", leave);
-  }, [saved, loadError, job]);
+  }, [saved, loadError, job, guard]);
   function choose(d: Document) {
     if (locked()) return;
     locate("");
@@ -352,6 +456,7 @@ function App({
       return;
     }
     begin(false);
+    report("");
     library(false);
     notice("");
     version.current = d.revision;
@@ -384,12 +489,80 @@ function App({
     configure(initialConnection);
     update({ ...d, book: parsed.data });
   }
+  function openShelf(index = 0) {
+    popup(false);
+    showSection(index);
+    library(true);
+  }
+  async function exportCopy() {
+    try {
+      if (await deliver((book.title || "Sillage") + ".sillage", packBook(book)))
+        report("Copie complète exportée.");
+    } catch (err) {
+      explain("Export interrompu · " + String(err));
+    }
+  }
+  function writeNow() {
+    popup(false);
+    safeguard("Sauvegarde rapide", () =>
+      report("Projet enregistré et point de sécurité créé."),
+    );
+  }
+  function importProject() {
+    if (!saved && !loadError) {
+      explain("Attendez la fin de l’enregistrement avant d’ouvrir un projet.");
+      return;
+    }
+    if (desktop)
+      void fromDisk()
+        .then((b) => {
+          if (b && head.current === doc) choose(newDoc(b));
+        })
+        .catch((e) => explain(String(e)));
+    else inputProject.current?.click();
+  }
+  function newProject() {
+    projectMenu();
+    setTimeout(() => inputTitle.current?.focus(), 50);
+  }
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        !(e.ctrlKey || e.metaKey) ||
+        e.altKey ||
+        e.isComposing ||
+        e.repeat ||
+        working.current ||
+        document.querySelector("dialog[open]")
+      )
+        return;
+      const k = e.key.toLowerCase();
+      if (!["s", "o", "n"].includes(k)) return;
+      e.preventDefault();
+      if (k === "s") {
+        if (e.shiftKey) void exportCopy();
+        else writeNow();
+      }
+      if (k === "o") importProject();
+      if (k === "n") newProject();
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  });
   function projectMenu() {
+    nameBranch(undefined);
     filterProjects("");
     warn("");
     rename("");
     popup(true);
     refresh([]);
+    retain15(undefined);
+    originalProject(doc.key, 16).then(
+      (b) => {
+        if (head.current.key === doc.key) retain15(b);
+      },
+      () => retain15(undefined),
+    );
     retainEighth(undefined);
     retainFourteenth(undefined);
     retainThirteenth(undefined);
@@ -467,7 +640,7 @@ function App({
       },
       () => warn("Copie d’origine inaccessible."),
     );
-    list().then(refresh, () =>
+    scan().then(refresh, () =>
       warn("Stockage local indisponible. Conservez une copie JSON."),
     );
   }
@@ -496,7 +669,7 @@ function App({
   const data = { book, edit };
   const others = show ? docs.filter((d) => d.key !== doc.key) : [];
   const found = others.filter((d) =>
-    matches(d.book.title || "Sans titre", projectFilter),
+    matches(d.title || "Sans titre", projectFilter),
   );
   return (
     <>
@@ -506,7 +679,7 @@ function App({
           aria-label="Bibliothèque d’auteur"
           className="brand"
           disabled={!!job}
-          onClick={() => library(true)}
+          onClick={() => openShelf()}
         >
           <span>
             <Feather />
@@ -515,11 +688,13 @@ function App({
         </button>
         <button
           className="project subtle"
-          disabled={!!job}
+          disabled={!!job || !!guard}
           onClick={projectMenu}
           title="Mes projets"
+          aria-label="Projet"
         >
           <FolderOpen />
+          <b className="projectMenuLabel">Projet</b>
           <span title={book.title}>{book.title || "Sans titre"}</span>
           <ChevronDown />
         </button>
@@ -555,7 +730,7 @@ function App({
             title={loadError || "Enregistrement local de ce projet"}
             className="status"
           >
-            {saved && !loadError ? (
+            {saved && !loadError && !guard ? (
               <>
                 <CheckCheck /> <span>Enregistré</span>
               </>
@@ -587,6 +762,7 @@ function App({
             className="export"
             title="Exporter le projet JSON"
             aria-label="Exporter le projet JSON"
+            disabled={!!guard}
             onClick={() => download(book.title || "Sillage", book)}
           >
             <Download />
@@ -594,6 +770,38 @@ function App({
           </button>
         </div>
       </header>
+      <input
+        hidden
+        ref={inputProject}
+        type="file"
+        accept=".json,.sillage"
+        aria-label="Charger un projet depuis le disque"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (!file) return;
+          try {
+            if (file.size > maxBytes)
+              throw Error("Fichier supérieur à 192 Mio.");
+            const b = unpackBook(new Uint8Array(await file.arrayBuffer()));
+            if (head.current === doc) choose(newDoc(b));
+          } catch (err) {
+            explain("Ouverture impossible · " + String(err));
+            warn(String(err));
+          }
+        }}
+      />
+      {guard && (
+        <div className="shelfNotice" role="status">
+          Point de sécurité en cours · {guard}
+        </div>
+      )}
+      {feedback && (
+        <div className="shelfNotice" role="status">
+          {feedback}
+          <button onClick={() => report("")}>Fermer le message</button>
+        </div>
+      )}
       {hint && (
         <div className="shelfNotice" role="status">
           Une écriture a peut-être été interrompue. Vérifiez le dernier texte
@@ -601,7 +809,7 @@ function App({
           <button
             onClick={() => {
               dismiss(false);
-              library(true);
+              openShelf();
             }}
             disabled={!!job}
           >
@@ -626,7 +834,11 @@ function App({
             const group = "passage-" + slice.path;
             if (writing.current.key !== group) {
               past.current.push(current.book);
-              if (past.current.length > 50) past.current.shift();
+              if (
+                past.current.length >
+                (doc.book.worlds.some((w) => w.log.length >= 10000) ? 4 : 50)
+              )
+                past.current.shift();
             }
             writing.current = { key: group, time: Date.now() };
             future.current = [];
@@ -665,6 +877,7 @@ function App({
       )}
       {shelf && (
         <Bookshelf
+          initialSection={shelfSection}
           first={first}
           interrupted={unclean}
           failure={!!loadError || !!disk}
@@ -744,15 +957,26 @@ function App({
                   busy: !!job,
                   start: (r) => {
                     if (locked()) return;
-                    working.current = true;
-                    locate(r.path);
-                    explain("");
-                    launch({ ...r, book });
+                    const start = () => {
+                      working.current = true;
+                      locate(r.path);
+                      explain("");
+                      launch({ ...r, book });
+                    };
+                    const w = book.worlds.find((w) => w.path === r.path);
+                    if (w && r.end - w.tick >= 365 && !r.seek)
+                      safeguard(
+                        "Avant simulation · " + (w.tick + 1) + " → " + r.end,
+                        start,
+                      );
+                    else start();
                   },
                   policy:
                     saved && !loadError && !job
-                      ? (i) => {
-                          choose(newDoc(millennial(i)));
+                      ? (i, vendetta) => {
+                          choose(
+                            newDoc(millennial(i, undefined, true, vendetta)),
+                          );
                           go(7);
                         }
                       : undefined,
@@ -872,10 +1096,126 @@ function App({
       )}
       {show && (
         <Modal title="Mes projets" close={() => popup(false)}>
+          <div className="projectGrid">
+            <button onClick={() => inputTitle.current?.focus()}>
+              Nouveau projet <kbd>Ctrl N</kbd>
+            </button>
+            <button disabled={!saved && !loadError} onClick={importProject}>
+              Ouvrir un projet <kbd>Ctrl O</kbd>
+            </button>
+            <button
+              disabled={!saved || !!loadError}
+              onClick={() =>
+                choose(newDoc({ ...book, title: book.title + " · copie" }))
+              }
+            >
+              Dupliquer le projet
+            </button>
+            <button
+              disabled={!saved || !!loadError}
+              onClick={() => nameBranch(book.title + " · variante")}
+            >
+              Créer une variante
+            </button>
+            <button onClick={writeNow}>
+              Sauvegarder maintenant <kbd>Ctrl S</kbd>
+            </button>
+            <button onClick={() => openShelf(2)}>
+              Créer un point de restauration
+            </button>
+            <button onClick={() => openShelf(2)}>
+              Historique des sauvegardes
+            </button>
+            <button
+              onClick={() => {
+                popup(false);
+                void exportCopy();
+              }}
+            >
+              Exporter une copie complète <kbd>Ctrl ⇧ S</kbd>
+            </button>
+            {desktop && (
+              <button
+                onClick={() =>
+                  revealProject(doc.key).catch((err) => warn(String(err)))
+                }
+              >
+                Ouvrir le dossier du projet
+              </button>
+            )}
+          </div>
+          {branchName !== undefined && (
+            <form
+              className="row wrap"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!branchName.trim() || !saved) return;
+                const label = "Avant variante · " + branchName.trim();
+                popup(false);
+                safeguard(label, (at) =>
+                  choose(
+                    newDoc({
+                      ...book,
+                      format: 16,
+                      title: branchName.trim(),
+                      variant: {
+                        key: doc.key,
+                        title: book.title,
+                        point: label,
+                        at,
+                      },
+                    }),
+                  ),
+                );
+              }}
+            >
+              <label className="fill">
+                Nom de la variante
+                <input
+                  autoFocus
+                  value={branchName}
+                  onChange={(e) => nameBranch(e.target.value)}
+                />
+              </label>
+              <button
+                className="primary"
+                disabled={!saved || !branchName.trim()}
+              >
+                Ouvrir la variante
+              </button>
+              <button type="button" onClick={() => nameBranch(undefined)}>
+                Annuler
+              </button>
+            </form>
+          )}
+          {book.variant && (
+            <aside className="shelfNotice">
+              Variante de <strong>{book.variant.title}</strong> ·{" "}
+              {book.variant.point}
+              {others.some((d) => d.key === book.variant!.key) && (
+                <button
+                  disabled={!saved}
+                  onClick={() =>
+                    void retrieve(book.variant!.key).then(choose, (e) =>
+                      warn(String(e)),
+                    )
+                  }
+                >
+                  Revenir au projet source
+                </button>
+              )}
+            </aside>
+          )}
+          {before16 && (
+            <button
+              onClick={() => download(before16.title + "-original", before16)}
+            >
+              Exporter l’original · format {before16.format}
+            </button>
+          )}
           <button
             onClick={() => {
-              popup(false);
-              library(true);
+              openShelf();
             }}
           >
             <LibraryBig />
@@ -980,12 +1320,15 @@ function App({
           <hr />
           <h3>Créer ou importer</h3>
 
-          <Text
-            label="Nouveau projet"
-            value={name}
-            set={rename}
-            placeholder="Titre de mon roman"
-          />
+          <label>
+            Nouveau projet
+            <input
+              ref={inputTitle}
+              value={name}
+              onChange={(e) => rename(e.target.value)}
+              placeholder="Titre de mon roman"
+            />
+          </label>
           <div className="row wrap">
             <button
               className="primary"
@@ -1044,10 +1387,12 @@ function App({
                   <button
                     key={d.key}
                     disabled={!saved && !loadError}
-                    onClick={() => choose(d)}
+                    onClick={() =>
+                      void retrieve(d.key).then(choose, (e) => warn(String(e)))
+                    }
                   >
                     <FolderOpen />
-                    {d.book.title || "Sans titre"}
+                    {d.title || "Sans titre"}
                   </button>
                 ))}
                 {!found.length && (

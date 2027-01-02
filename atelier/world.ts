@@ -1,3 +1,4 @@
+import { caseSlot, feudAgenda, beginCase } from "./feuds";
 import { prepareScars } from "./scars";
 import { imprints, initiativeBias } from "./scarMemory";
 import { annualSlot, historicAgenda, register } from "./horizons";
@@ -862,6 +863,7 @@ function nextReview(w: World, groups: number) {
   }
   return Math.min(
     w.era ? annualSlot(w, next) : Infinity,
+    caseSlot(w, next),
     due(Math.max(1, Math.min(7, Math.floor(year / 12))), 0),
     next + year - 1 - window - day,
     w.plots.enabled ? due(cadence(w), 2) : Infinity,
@@ -907,6 +909,7 @@ function* simulate(
     const e =
       (state &&
         ((w.era && historicAgenda(w, state)) ||
+          (w.era?.feuds && feudAgenda(w, state)) ||
           sagaAgenda(b, w, state, where) ||
           plotAgenda(b, w, state) ||
           (w.society.houses.length
@@ -924,12 +927,14 @@ function* simulate(
     }
     if (w.era && state && e.affair && !e.plot && !e.saga) register(w, e, state);
     if (state && w.era?.version === 2 && e.affair) prepareScars(w, state, e);
+    if (state && w.era?.feuds && e.affair) beginCase(w, state, e);
     const modes =
       e.affair && state
         ? collectiveModes(w, state, e)
         : w.people
             .filter((p) => [e.actor, e.target].includes(p.who))
             .map((p) => p.mode || w.mode);
+    if (e.feud) modes.push(w.mode);
     if (e.scars) {
       modes.push(w.mode);
       for (const p of w.people)

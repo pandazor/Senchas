@@ -14,6 +14,7 @@ def public_source(root: Path, dest: Path, prefix: str) -> Path:
         "docs/essai-beta.md", "docs/beta.md",
         "atelier/horizons.test.ts", "atelier/portable.test.ts", "atelier/beta.test.ts", "atelier/centuries.test.ts",
         "atelier/history.browser.mjs", "atelier/portable.browser.mjs", "atelier/beta.browser.mjs", "atelier/build.mjs",
+        "atelier/projects.browser.mjs", "atelier/vendettas.browser.mjs", "atelier/feuds.test.ts",
         "atelier/tsconfig.json", "atelier/durImpressions.json", "atelier/durLong.json",
         "atelier/LISEZ-MOI.txt", "atelier/package.py",
     ]
