@@ -183,6 +183,7 @@ const grievances = projection(
 function witness(e: Incident, id: string) {
   if (!e.private) return true;
   if (e.plot) return e.plot.knows.includes(id);
+  if (e.court) return !!e.affair?.witnesses.includes(id);
   return e.affair
     ? e.affair.house === id || e.affair.witnesses.includes(id)
     : e.actor === id || e.target === id;

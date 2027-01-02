@@ -1,7 +1,7 @@
 import { it, expect } from "vitest";
 import { packBook, unpackBook } from "../atelier/portable";
 import { shift } from "../atelier/worldModel";
-import { enable } from "../atelier/dynasty";
+import { enable, openCourt } from "../atelier/dynasty";
 import { voyage, decide } from "../atelier/world";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -41,7 +41,14 @@ for (const [i, f] of files.entries()) {
         src.equals(bytes),
       );
       const w = again.worlds[0];
-      if (w && !w.pending) {
+      if (w?.pending) {
+        expect(w.pending).toEqual(b.worlds[0].pending);
+        const t = w.tick;
+        decide(again, w, true);
+        expect(w.tick).toBe(t + 1);
+        expect(unpackBook(packBook(again)).worlds[0].tick).toBe(w.tick);
+        console.log("Décision en attente reprise sur copie", w.tick);
+      } else if (w) {
         const before = w.tick;
         const prefix = w.log.length,
           journal = digest(w.log);
@@ -50,6 +57,16 @@ for (const [i, f] of files.entries()) {
           expect(w.mode).toBe("B");
           expect(again.format).toBe(17);
           expect(w.dynasty?.since).toBe(before);
+        }
+        if (
+          w.dynasty &&
+          w.dynasty.court === undefined &&
+          w.society.generations
+        ) {
+          expect(openCourt(again, w)).toBe(true);
+          expect(w.dynasty.court).toBe(before);
+          expect(again.format).toBe(18);
+          expect(w.mode).toBe("B");
         }
         if (w.tick === before && w.end === b.worlds[0].end)
           w.end = shift(w.clock, w.end, 365);

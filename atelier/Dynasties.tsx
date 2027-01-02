@@ -1,3 +1,6 @@
+import { CourtRoom } from "./CourtRoom";
+import { onCourt, slate } from "./court";
+import { Drama } from "lucide-react";
 import { useState, useMemo } from "react";
 import {
   Crown,
@@ -823,13 +826,16 @@ const pages = [
   "Lois de la maison",
   "Pactes et adoption",
   "Chronique",
+  "Salle des prétendants",
 ] as const;
-const icons = [GitFork, Crown, Scale, Handshake, BookOpen];
+const icons = [GitFork, Crown, Scale, Handshake, BookOpen, Drama];
 export function Dynasties({
+  open,
   desk,
   locked,
   split,
 }: {
+  open: (id: string) => void;
   desk: Desk;
   locked: boolean;
   split: (t: number) => void;
@@ -838,7 +844,9 @@ export function Dynasties({
   const [focus, center] = useState<string>(),
     [at, move] = useState<number>(),
     [chosen, select] = useState(""),
-    [page, go] = useState<string>("Arbre"),
+    [page, go] = useState<string>(
+      onCourt(w) ? "Salle des prétendants" : "Arbre",
+    ),
     [notice, tell] = useState("");
   const tick = Math.min(at ?? w.tick, w.tick);
   const s = useMemo(() => snapshot(w, tick), [w, tick]);
@@ -847,7 +855,13 @@ export function Dynasties({
     .sort((a, b) => Number(dynastic(s, b)) - Number(dynastic(s, a)));
   const h =
     groups.find((g) => g.id === chosen) ??
-    groups.find((g) => g.id === "maison-du-phare") ??
+    groups.find(
+      (g) =>
+        g.id ===
+        (onCourt(w) && !w.dynasty?.opening.some((a) => a.kind === "Union")
+          ? "maison-silas"
+          : "maison-du-phare"),
+    ) ??
     groups[0];
   const send: Send = (o) => {
     if (!contract(book, w, s, o)) {
@@ -1006,7 +1020,17 @@ export function Dynasties({
             })}
           </div>
           {notice && <p role="status">{notice}</p>}
-          {page === "Arbre" ? (
+          {page === "Salle des prétendants" ? (
+            <CourtRoom
+              key={w.path + h.id}
+              desk={desk}
+              s={s}
+              h={h}
+              open={open}
+              locked={locked}
+              split={split}
+            />
+          ) : page === "Arbre" ? (
             <Tree key={h.id} {...context} start={focus} />
           ) : page === "Successions" ? (
             <ClaimsPanel {...context} split={!locked ? split : undefined} />
@@ -1163,18 +1187,22 @@ export function Decision({ desk: { w, change }, s }: { desk: Desk; s: State }) {
           <Select
             text="Issue de la contestation"
             value={d.choice!}
-            list={settlements(s, h, prior)}
+            list={settlements(s, h, prior, w)}
             update={(choice) => replace("", choice)}
           />
         </div>
       )}
       {h &&
         d.claims &&
+        (d.kind !== "Verdict" || prior) &&
         ["Succession", "Majorité", "Régence", "Verdict"].includes(d.kind) && (
           <People
             text={d.kind === "Régence" ? "Régent retenu" : "Titulaire retenu"}
             s={s}
-            list={rank(w, s, h, d.former || "")
+            list={(onCourt(w)
+              ? slate(w, s, h, d.former || "")
+              : rank(w, s, h, d.former || "")
+            )
               .filter((c) => !c.minor)
               .map((c) => c.id)}
             value={d.who!}

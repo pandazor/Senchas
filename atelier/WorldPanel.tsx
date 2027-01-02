@@ -3,6 +3,7 @@ import { Observatory } from "./Observatory";
 import { Archives } from "./Archives";
 import type { Launch } from "./Journey";
 import { durTitles } from "./horizonModel";
+import { routes } from "./courtModel";
 import { Dynasties, Decision } from "./Dynasties";
 import { paths as crownPaths } from "./dynastyModel";
 import { Crown } from "lucide-react";
@@ -103,6 +104,7 @@ export function WorldPanel({
   open: Open;
   demo?: () => void;
 }) {
+  const [war, setWar] = useState(2);
   const [crown, setCrown] = useState(0);
   const [route, setRoute] = useState(0);
   const [policy, setPolicy] = useState(0);
@@ -193,6 +195,33 @@ export function WorldPanel({
         <small className="demoHint">
           Les cicatrices de Dûr · chaque exemple ouvre un projet indépendant.
         </small>
+        <label className="millennium">
+          Les guerres de la couronne de Dûr
+          <select value={war} onChange={(e) => setWar(+e.target.value)}>
+            {routes.map((r, i) => (
+              <option value={i} key={r}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </label>
+        <small className="demoHint">
+          {
+            [
+              "Deux rives se disputent l’éducation d’un héritier.",
+              "Une adoption cachée risque de diviser le conseil.",
+              "Iris a le titre, Soren l’armée, Lyra les archives. À qui donner votre voix ?",
+            ][war]
+          }{" "}
+          · B · climat équilibré
+        </small>
+        <button
+          className="block"
+          disabled={!journey.policy}
+          onClick={() => journey.policy?.(2, undefined, undefined, war)}
+        >
+          Ouvrir les guerres · 1 000 ans
+        </button>
         <label className="millennium">
           Les dynasties de Dûr
           <select value={crown} onChange={(e) => setCrown(+e.target.value)}>
@@ -366,7 +395,9 @@ function Run({
   extend?: () => void;
 }) {
   const { w, book, change } = desk;
-  const [tab, go] = useState("Journal"),
+  const [tab, go] = useState(
+      w.dynasty?.court !== undefined ? "Dynasties" : "Journal",
+    ),
     [person, choose] = useState(""),
     [text, write] = useState("");
   const [untilDate, setUntil] = useState<number>();
@@ -394,7 +425,7 @@ function Run({
     range = Math.min(total, span(w.clock, w.start, until) * units(w));
   const run = (n: number, next = false) => {
     info("");
-    go("Journal");
+    if (tab !== "Dynasties" || w.dynasty?.court === undefined) go("Journal");
     if (next && n > 1536) {
       play(total, true);
       return;
@@ -638,6 +669,18 @@ function Run({
                 {pending.feud && pending.feud.action !== "Ouverture" && (
                   <FeudDecision key={pending.feud.root} desk={desk} />
                 )}
+                {pending.court && (
+                  <aside>
+                    <b>
+                      {pending.court.stage} ·{" "}
+                      {pending.private ? "Secret" : "Public"}
+                    </b>
+                    <p>{pending.court.motive}</p>
+                    {pending.court.evidence && (
+                      <small>{pending.court.evidence}</small>
+                    )}
+                  </aside>
+                )}
                 {pending.dyn && (
                   <Decision key={pending.id} desk={desk} s={live} />
                 )}
@@ -712,6 +755,7 @@ function Run({
             {notice && <p role="status">{notice}</p>}
             {tab === "Dynasties" ? (
               <Dynasties
+                open={open}
                 desk={desk}
                 locked={busy || !!pending}
                 split={(tick) => split(tick, true)}

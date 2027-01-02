@@ -1,6 +1,13 @@
 # Versions de Sillage
 
-## 0.22.0 bêta 1 · En développement
+## 0.23.0 bêta 1 · En développement
+
+- La salle des prétendants distingue les droits de succession des soutiens politiques. Un personnage peut proclamer un candidat extérieur, le financer en secret ou rompre son serment.
+- Les complots laissent des indices. Un conseil peut négocier, se diviser et mener une guerre de succession. Les familles peuvent ensuite contester la version officielle d’une trahison.
+- Trois nouveaux livres de Dûr démarrent en B sous un climat équilibré. Le mode C laisse les maisons agir pendant mille ans.
+- Le format 18 s’active sur demande. Ouvrir un livre existant conserve ses règles et ses décisions en attente.
+
+## 0.22.0 bêta 1 · Dynasties
 
 - Chaque maison peut fixer sa loi, nouer des alliances par mariage et accueillir une personne déjà présente dans le récit. L’arbre daté distingue origines, adoption et tutelle.
 - Les successions séparent patrimoine, titre, commandement et archives. Un régent peut contester la majorité de son pupille. Les héritiers peuvent reprendre une revendication ancienne.

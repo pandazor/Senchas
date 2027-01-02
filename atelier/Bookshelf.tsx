@@ -671,7 +671,7 @@ export function Bookshelf({
                     create(
                       {
                         ...b,
-                        format: b.format === 17 ? 17 : 16,
+                        format: b.format >= 17 ? b.format : 16,
                         title: variant.trim(),
                         variant: {
                           key: doc.key,

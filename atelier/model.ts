@@ -620,15 +620,18 @@ const projectBase = z.strictObject({
       z.literal(15),
       z.literal(16),
       z.literal(17),
+      z.literal(18),
     ])
     .transform((n) =>
-      n === 17
-        ? (17 as const)
-        : n === 16
-          ? (16 as const)
-          : n === 15
-            ? (15 as const)
-            : (14 as const),
+      n === 18
+        ? (18 as const)
+        : n === 17
+          ? (17 as const)
+          : n === 16
+            ? (16 as const)
+            : n === 15
+              ? (15 as const)
+              : (14 as const),
     ),
   variant: z
     .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
@@ -855,6 +858,12 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       fail("Règles des vendettas manquantes");
     if (w.dynasty && (b.format < 17 || w.dynasty.since > w.tick))
       fail("Activation dynastique incompatible avec le livre");
+    const from = w.dynasty?.court;
+    if (
+      from !== undefined &&
+      (b.format < 18 || from < w.dynasty!.since || from > w.tick)
+    )
+      fail("Activation de la cour incompatible avec ce livre");
     const cases = new Map<string, string>();
     for (const e of [...w.log, ...(w.pending ? [w.pending] : [])]) {
       if (
@@ -866,6 +875,14 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
           (e.dyn.kind === "Adoption" && e.dyn.who === e.dyn.to))
       )
         fail("Acte dynastique incohérent");
+      if (
+        e.court &&
+        (from === undefined ||
+          e.tick < from ||
+          e.affair?.house !== e.court.home ||
+          (e.court.sealed && !e.private))
+      )
+        fail("Acte de cour incohérent");
       const f = e.feud;
       if (f) {
         const pair = JSON.stringify(f.sides.map((t) => t.house));

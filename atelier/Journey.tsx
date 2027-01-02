@@ -11,7 +11,12 @@ export type Launch = {
   busy: boolean;
   start: (r: Request) => void;
   arbitrate?: (path: string, tick: number, title: string) => void;
-  policy?: (i: number, vendetta?: number, dynasty?: number) => void;
+  policy?: (
+    i: number,
+    vendetta?: number,
+    dynasty?: number,
+    court?: number,
+  ) => void;
 };
 
 export function Journey({

@@ -1,3 +1,4 @@
+import { courtEvent } from "./courtModel";
 import { dynasty, dyn } from "./dynastyModel";
 import { caseFile } from "./feudModel";
 import { scar } from "./scarModel";
@@ -154,6 +155,7 @@ export type Speech = z.infer<typeof line>;
 export const event = z.object({
   history: historicalStep.optional(),
   dyn: dyn.optional(),
+  court: courtEvent.optional(),
   feud: caseFile.optional(),
   scars: z.array(scar).optional(),
   saga: crossing.optional(),

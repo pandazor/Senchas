@@ -79,6 +79,8 @@ export async function save(doc: Document, successor: string) {
         tx.objectStore("meta").put(prior.book, "avant15:" + doc.key);
       if (prior && prior.book.format < 16 && doc.book.format === 16)
         tx.objectStore("meta").put(prior.book, "avant16:" + doc.key);
+      if (prior && prior.book.format < 18 && doc.book.format === 18)
+        tx.objectStore("meta").put(prior.book, "avant18:" + doc.key);
       if (prior && prior.book.format < 17 && doc.book.format === 17)
         tx.objectStore("meta").put(prior.book, "avant17:" + doc.key);
       store.put({ ...doc, revision: successor, updated: Date.now() });

@@ -249,7 +249,13 @@ export function applyDeed(
   )
     v.relations.set(pair(h.id, d.other), e);
 }
-export function rank(w: World, s: State, h: House, former: string): Claim[] {
+export function rank(
+  w: World,
+  s: State,
+  h: House,
+  former: string,
+  nominees: Iterable<string> = [],
+): Claim[] {
   h = s.houses.find((g) => g.id === h.id) ?? h;
   const v = ledger(s),
     l = policy(s, h),
@@ -273,6 +279,12 @@ export function rank(w: World, s: State, h: House, former: string): Claim[] {
     }
   const heir = v.pretenders.get(h.id)?.dyn?.rival;
   if (heir) people.add(heir);
+  const strangers = new Set<string>();
+  for (const id of nominees)
+    if (!people.has(id)) {
+      people.add(id);
+      strangers.add(id);
+    }
   const out: Claim[] = [];
   for (const id of people) {
     const p = citizen(s, id);
@@ -307,19 +319,21 @@ export function rank(w: World, s: State, h: House, former: string): Claim[] {
         g.members.some((x) => x.who === id),
     );
     const backer = back.find((x) => x.family) ?? back[0];
-    const legitimacy = title
-      ? 100
-      : direct
-        ? 95
-        : designated
-          ? 85
-          : branch.has(id)
-            ? 78
-            : spouse === id
-              ? 72
-              : id === heir
-                ? 65
-                : 45;
+    const legitimacy = strangers.has(id)
+      ? 15
+      : title
+        ? 100
+        : direct
+          ? 95
+          : designated
+            ? 85
+            : branch.has(id)
+              ? 78
+              : spouse === id
+                ? 72
+                : id === heir
+                  ? 65
+                  : 45;
     const support = norm(
       Math.round(
         (m?.loyalty ?? 2) * 11 + (m?.influence ?? 15) * 0.4 + back.length * 4,
@@ -383,7 +397,9 @@ export function rank(w: World, s: State, h: House, former: string): Claim[] {
             ? "Conjoint"
             : id === heir
               ? "Droit transmis"
-              : "Conseil",
+              : strangers.has(id)
+                ? "Candidature extérieure"
+                : "Conseil",
       l.system,
     ]
       .filter(Boolean)

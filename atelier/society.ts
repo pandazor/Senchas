@@ -290,6 +290,10 @@ export function applyAffair(s: State, e: Incident, historical = false) {
   const h = s.houses.find((h) => h.id === a.house),
     other = s.houses.find((h) => h.id === a.other);
   if (!h) return;
+  if (e.court?.move === "Financer en secret") {
+    const patron = citizen(s, e.court.speaker);
+    if (patron) patron.wealth = Math.max(0, patron.wealth - 5);
+  }
   adjust(h, a.changes);
   const x = e.history;
   if (x) {
@@ -605,7 +609,8 @@ export function visibleEvents(
                 : e.plot
                   ? e.plot.knows.includes(pov)
                   : e.affair
-                    ? e.affair.house === pov || e.affair.witnesses.includes(pov)
+                    ? (!e.court && e.affair.house === pov) ||
+                      e.affair.witnesses.includes(pov)
                     : [e.actor, e.target].includes(pov))))),
   );
 }
@@ -617,6 +622,26 @@ export function archiveContext(
 ) {
   const s = snapshot(w, tick);
   const entries: { text: string; allowed: boolean }[] = [];
+  if (w.dynasty?.court !== undefined) {
+    const affiliated = new Set(
+      s.houses
+        .filter((h) => h.id === pov || roster(s, h).some((m) => m.who === pov))
+        .map((h) => h.id),
+    );
+    for (let i = w.log.length - 1; i >= 0 && entries.length < 4; i--) {
+      const e = w.log[i],
+        c = e.court;
+      if (
+        !c ||
+        !valid(e) ||
+        e.tick >= s.tick ||
+        e.private ||
+        (!affiliated.has(c.home) && ![c.candidate, c.speaker].includes(pov))
+      )
+        continue;
+      entries.push({ text: e.what, allowed: true });
+    }
+  }
   for (const h of s.houses)
     for (const r of h.records) {
       if (r.lost) continue;

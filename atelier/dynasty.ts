@@ -1,3 +1,14 @@
+import {
+  courtAgenda,
+  litigation,
+  onCourt,
+  duel,
+  slate,
+  balance,
+  attachResult,
+  canFight,
+  urgesWar,
+} from "./court";
 import { type Book } from "./model";
 import {
   type World,
@@ -59,7 +70,25 @@ export function enable(b: Book, w: World) {
     w.end = end;
   }
   w.dynasty = { since: w.tick, opening: [] };
-  b.format = 17;
+  if (b.format < 17) b.format = 17;
+  w.mode = w.plots.creation = w.saga.director = "B";
+  return true;
+}
+export function openCourt(b: Book, w: World) {
+  if (w.pending || !w.society.generations || w.dynasty?.court !== undefined)
+    return false;
+  if (!w.dynasty && !enable(b, w)) return false;
+  if (w.tick >= slots(w)) {
+    const end = shift(
+      w.clock,
+      w.end,
+      w.clock === "Année" ? 1 : w.clock === "Date" ? 365 : w.society.yearDays,
+    );
+    if (!slots({ ...w, end })) return false;
+    w.end = end;
+  }
+  b.format = 18;
+  w.dynasty!.court = w.tick;
   w.mode = w.plots.creation = w.saga.director = "B";
   return true;
 }
@@ -693,7 +722,7 @@ function succession(w: World, s: State, h: House) {
     former = reg?.former || v.vacancies.get(h.id) || "";
   if (!can(h, "Succession") || v.disputes.has(h.id)) return;
   if (h.leader && !reg) return;
-  const pool = rank(w, s, h, former);
+  const pool = onCourt(w) ? slate(w, s, h, former) : rank(w, s, h, former);
   const preferred = reg && pool.find((c) => c.id === reg.to);
   const top = preferred ?? pool[0];
   if (!top) return;
@@ -713,20 +742,26 @@ function succession(w: World, s: State, h: House) {
     d.to = top.id;
     return appoint(w, s, h, d, adult, l);
   }
-  const rival = pool.find(
-    (x) =>
-      x !== top &&
-      !x.minor &&
-      x.ambition >= 80 &&
-      (x.army >= top.army ||
-        x.support >= top.support ||
-        x.legitimacy >= top.legitimacy ||
-        x.id === reg?.who),
-  );
+  const backed = onCourt(w) && !reg ? duel(w, s, h, pool) : undefined;
+  const rival =
+    backed ??
+    pool.find(
+      (x) =>
+        x !== top &&
+        !x.minor &&
+        x.ambition >= 80 &&
+        (x.army >= top.army ||
+          x.support >= top.support ||
+          x.legitimacy >= top.legitimacy ||
+          x.id === reg?.who),
+    );
   if (
     rival &&
     (!reg || rival.id === reg.who) &&
-    (rival.id === reg?.who || hostility(h) >= 6 || rival.ambition === 100)
+    (backed ||
+      rival.id === reg?.who ||
+      hostility(h) >= 6 ||
+      rival.ambition === 100)
   ) {
     return claimCase(
       w,
@@ -739,7 +774,7 @@ function succession(w: World, s: State, h: House) {
   }
   return appoint(w, s, h, d, top, l);
 }
-export function settlements(s: State, h: House, prior: Incident) {
+export function settlements(s: State, h: House, prior: Incident, w?: World) {
   const d = prior.dyn!,
     g = s.houses.find((x) => x.id === d.other && x.enabled && !x.shield);
   const values: NonNullable<Order["choice"]>[] = [
@@ -755,7 +790,14 @@ export function settlements(s: State, h: House, prior: Incident) {
     h.members.some((m) => m.who === d.rival)
   )
     values.push("Scission");
-  if (g && can(h, "Guerre") && can(g, "Guerre"))
+  if (w && onCourt(w)) {
+    if (canFight(w, h, g)) {
+      values.push("Guerre civile");
+      if (g) values.push("Intervention étrangère");
+    }
+    if (w.era?.scars?.upheavals === false)
+      values.splice(values.indexOf("Exil"), 1);
+  } else if (g && can(h, "Guerre") && can(g, "Guerre"))
     values.push("Intervention étrangère", "Guerre civile");
   if (
     g &&
@@ -780,11 +822,20 @@ function settle(w: World, s: State, h: House, input?: Order) {
     l = policy(s, h);
   if (!prior || !can(h, "Succession")) return;
   const old = prior.dyn!,
-    choices = settlements(s, h, prior);
-  const available = rank(w, s, h, old.former || "").filter((x) => !x.minor);
+    choices = settlements(s, h, prior, w);
+  const enhanced = onCourt(w),
+    state = enhanced ? litigation(w, h) : undefined;
+  const available = (
+    enhanced
+      ? slate(w, s, h, old.former || "")
+      : rank(w, s, h, old.former || "")
+  ).filter((x) => !x.minor);
   const first = available.find((x) => x.id === old.who) ?? available[0];
   if (!first) return;
-  const rival = available.find((x) => x.id === old.rival && x !== first);
+  const race = enhanced ? balance(w, s, h, available) : [];
+  const rival =
+    race.find((x) => x.id !== first.id) ??
+    available.find((x) => x.id === old.rival && x !== first);
   const sum = (c: Claim) =>
     c.army + c.popularity + c.support + c.money + c.ambition;
   const stronger = !!rival && sum(rival) > sum(first) + 45;
@@ -797,13 +848,28 @@ function settle(w: World, s: State, h: House, input?: Order) {
         : rival && rival.ambition >= 80 && choices.includes("Scission")
           ? "Scission"
           : "Accord");
+  if (state && !input?.choice && rival) {
+    const margin = race[0].force - race[1].force;
+    const amicable = state.cease || hostility(h) < 6;
+    choice = amicable
+      ? "Codirection"
+      : margin > 50
+        ? race[0].id === first.id
+          ? "Accord"
+          : "Prise de pouvoir"
+        : choices.includes("Guerre civile") && urgesWar(w, h, margin)
+          ? "Guerre civile"
+          : "Partage";
+  }
   if (!choices.includes(choice)) return;
   if (!rival) choice = "Accord";
   const win = input?.who
     ? available.find((c) => c.id === input.who)
-    : choice === "Prise de pouvoir" && rival
-      ? rival
-      : first;
+    : enhanced && !input?.choice && race[0]
+      ? race[0]
+      : choice === "Prise de pouvoir" && rival
+        ? rival
+        : first;
   if (!win) return;
   const other =
     rival && rival !== win ? rival : first !== win ? first : undefined;
@@ -815,7 +881,7 @@ function settle(w: World, s: State, h: House, input?: Order) {
     choice,
     root: prior.id,
     rival: other?.id,
-    claims: old.claims,
+    claims: enhanced ? available : old.claims,
   };
   if (
     d.other &&
@@ -871,7 +937,50 @@ function settle(w: World, s: State, h: House, input?: Order) {
     a.split = branch;
     d.other = branch.id;
   }
+  if (enhanced) attachResult(w, s, h, e);
   return e;
+}
+// The provisional victor can lose the seat during a campaign.
+function warEnd(w: World, s: State, h: House) {
+  const state = litigation(w, h),
+    battle = state.battle;
+  if (!battle || state.blocked) return;
+  const elapsed = elapsedYears(w) - elapsedYears(w, battle.tick);
+  const g = s.houses.find((g) => g.id === battle.dyn?.other);
+  const treaty = state.peace || !canFight(w, h, g);
+  if (!treaty && elapsed < 3) return;
+  const c = battle.court!;
+  const list = rank(w, s, h, "", [c.candidate, c.target!]).filter(
+    (p) => !p.minor,
+  );
+  const sides = balance(
+    w,
+    s,
+    h,
+    list.filter((p) => [c.candidate, c.target].includes(p.id)),
+  );
+  const won = sides[0] ?? list[0];
+  if (!won) return;
+  const lost = sides[1];
+  const decree: Deed = {
+    home: h.id,
+    kind: "Verdict",
+    former: battle.dyn?.former,
+    root: battle.id,
+    claims: list,
+    rival: lost?.id,
+    choice: !lost
+      ? "Accord"
+      : treaty || state.cease || w.era?.scars?.upheavals === false
+        ? "Codirection"
+        : (citizen(s, won.id)?.honor ?? 0) >= 4
+          ? "Partage"
+          : "Exil",
+  };
+  const result = appoint(w, s, h, decree, won, policy(s, h));
+  result.affair!.changes.Stabilité = 10;
+  attachResult(w, s, h, result, true);
+  return result;
 }
 export function dynastyAgenda(b: Book, w: World, s: State) {
   const dyn = w.dynasty;
@@ -906,6 +1015,69 @@ export function dynastyAgenda(b: Book, w: World, s: State) {
     )
       continue;
     const dispute = v.disputes.get(h.id);
+    if (onCourt(w)) {
+      const action = courtAgenda(b, w, s, h, span);
+      if (action) {
+        const c = action.court!;
+        if (c.scheme === "Mariage clandestin" && c.force > 0) {
+          const mate = roster(s, h).find(
+            (m) =>
+              m.who !== c.speaker &&
+              m.who !== c.target &&
+              m.who !== h.leader &&
+              free(w, s, m.who, true) &&
+              !citizen(s, m.who)?.partner,
+          );
+          const union =
+            mate &&
+            contract(b, w, s, {
+              kind: "Union",
+              home: h.id,
+              other: h.id,
+              who: c.speaker,
+              to: mate.who,
+              form: "Secrète",
+            });
+          if (union?.dyn?.kind === "Union") {
+            action.dyn = union.dyn;
+            action.act = union.act;
+            action.affair = union.affair;
+            action.what = union.what + " en secret";
+          } else {
+            action.what = "Le mariage clandestin échoue";
+            action.affair!.changes = {};
+            c.force = -5;
+            c.motive = "Aucune union libre et consentie n’a pu être conclue.";
+          }
+        }
+        return action;
+      }
+      const state = litigation(w, h);
+      if (state.battle) {
+        const end = warEnd(w, s, h);
+        if (end) return end;
+        continue;
+      }
+      if (state.blocked) continue;
+      if (dispute && !state.challenged && year < (dispute.dyn!.until ?? 0) + 2)
+        continue;
+      if (!dispute && h.leader && (state.coup || state.restoration)) {
+        const trigger = (state.restoration ?? state.coup)!;
+        const pool = slate(w, s, h, "");
+        const a = pool.find((c) => c.id === h.leader && !c.minor),
+          r = pool.find((c) => c.id === trigger.court!.candidate && !c.minor);
+        if (a && r && r !== a)
+          return claimCase(
+            w,
+            s,
+            h,
+            "",
+            [a, r, ...pool.filter((p) => p !== a && p !== r)],
+            "Revendication",
+            trigger.id,
+          );
+      }
+    }
     if (dispute) {
       if (year >= (dispute.dyn!.until ?? 0)) {
         const result = settle(w, s, h);

@@ -111,7 +111,7 @@ export function arbitrationBook(
   const w = b.worlds.find((t) => t.path === path);
   if (
     !w?.dynasty ||
-    !w.log.some((e) => e.tick === tick && e.dyn?.claims?.length)
+    !w.log.some((e) => e.tick === tick && (e.dyn?.claims?.length || e.court))
   )
     throw Error("Décision introuvable");
   const copy = pastWorld(w, tick);
@@ -176,6 +176,8 @@ function pastWorld(w: World, tick: number) {
     else copy.era.stories = copy.era.stories.filter((t) => t.at <= copy.tick);
   }
   if (copy.dynasty && copy.dynasty.since > copy.tick) delete copy.dynasty;
+  if (copy.dynasty?.court !== undefined && copy.dynasty.court > copy.tick)
+    delete copy.dynasty.court;
   return copy;
 }
 function priorRows(b: Book, w: World, copy: World, ids: Set<string>) {
@@ -986,7 +988,7 @@ function* simulate(
         : w.people
             .filter((p) => [e.actor, e.target].includes(p.who))
             .map((p) => p.mode || w.mode);
-    if (e.feud || e.dyn) modes.push(w.mode);
+    if (e.feud || e.dyn || e.court) modes.push(w.mode);
     if (e.scars) {
       modes.push(w.mode);
       for (const p of w.people)

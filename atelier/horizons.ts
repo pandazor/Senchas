@@ -728,6 +728,8 @@ export function historicAgenda(w: World, s: State) {
         40 - Math.min(a.stock.Stabilité ?? 50, b.stock.Stabilité ?? 50),
       );
     info.war = opening.war;
+    if (w.dynasty?.court !== undefined && opening.dynasty)
+      info.dynasty = opening.dynasty;
     info.front = opening.front ?? front;
     info.motive = opening.motive;
     info.endYear = opening.endYear ?? opening.year;

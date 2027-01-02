@@ -138,6 +138,7 @@ export const dyn = order.extend({
 });
 export type Deed = z.infer<typeof dyn>;
 export const dynasty = z.object({
+  court: int.optional(),
   since: int,
   opening: z.array(order.extend({ after: int })).default([]),
 });

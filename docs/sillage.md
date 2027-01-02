@@ -2,9 +2,39 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.22.0 bêta 1
+## Versions bureau et Web portable 0.23.0 bêta 1
 
-Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Les guerres de la couronne de Dûr
+
+Dans **Vie du monde**, choisissez un récit sous **Les guerres de la couronne de Dûr**. Cliquez sur **Ouvrir les guerres · 1 000 ans**. Chaque essai crée un livre indépendant. Tous commencent en B, sous un climat équilibré, sans connexion à une IA.
+
+| Récit | Décision de départ | Ce qui peut diviser la cour |
+|---|---|---|
+| Le royaume impossible | Marier Arven et Lyra | Les deux maisons revendiquent l’héritage des deux rives. |
+| Le sang et le mensonge | Laisser Lyra adopter Mira en secret | La révélation de la filiation peut bouleverser les alliances. |
+| Les trois héritiers | Accepter le testament d’Osric | Iris reçoit le titre, Soren l’armée, Lyra le patrimoine et les archives. |
+
+### Donner sa voix à une quatrième personne
+
+1. Ouvrez **Les trois héritiers**. Avancez avec **Un an** et tranchez la proposition concernant le testament. Si une autre décision attend en haut de page, réglez-la avant d’intervenir.
+2. Dans **Dynasties → Salle des prétendants**, sélectionnez la **Maison de Silas**. Examinez le rang légal et les rapports de force. Sous **Incarner**, prenez **Lyra**. Choisissez **Arven** comme **Personne à soutenir**.
+3. **Proclamer** l’engage publiquement. **Financer en secret** coûte cinq unités de fortune personnelle et permet de garder un autre serment public. Inscrivez éventuellement un motif, cliquez sur **Soumettre mon geste**, puis choisissez **Autoriser** ou refusez la proposition. Même en C, vous confirmez vos propres interventions.
+4. Si vous avez choisi le financement, comparez **Regard sur la cour → Iris** et **Lyra**. Seuls les témoins voient ce geste dans la salle. Le regard d’un personnage fixe aussi l’identité que vous incarnez. Le reste de l’atelier, les archives et le fichier exporté restent des outils d’auteur.
+5. Le conseil peut choisir un candidat extérieur si sa coalition est assez forte. Le testament reste consultable. En cas d’échec, essayez **Négocier**, **Protéger**, **Dénoncer** ou **Changer de camp** selon vos engagements. Chaque initiative personnelle est limitée à une fois par succession. Une guerre déjà ouverte limite les interventions aux deux camps.
+
+### Suivre les conséquences
+
+En vue auteur, réunissez de deux à six convives à la table ronde après le premier pas. La conversation utilise les faits publics de la cour. Pour modifier la succession, utilisez les initiatives de la salle. Les personnages protégés ou indisponibles ne peuvent pas être imposés au conseil.
+
+La chronique relie préparatifs, indices, négociations et ultimatums. La guerre dépend de l’écart politique, du climat et des règles historiques. Une campagne peut provoquer une défection, un exil ou des blessures. Comparez les récits de la famille et de la cour avec la vérité de l’auteur. Des descendants peuvent faire réhabiliter un traître présumé.
+
+Le mode **A** demande chaque décision, **B** les décisions majeures. Pour observer le millénaire en autonomie, terminez l’arbitrage en cours, passez les trois réglages en **C** et lancez la simulation. Une variante permet de conserver la première issue avant d’en essayer une autre.
+
+### Continuer un ancien livre
+
+L’ouverture conserve les règles du livre. Pour ajouter la cour, exportez une copie pour 0.22, activez les dynasties si nécessaire et choisissez **Activer la cour en B** à la date courante. Sur une simulation achevée, **Prolonger d’un an et activer la cour** permet de poursuivre. Le format 18 conserve le journal antérieur et un point de sécurité précède la conversion. Vous pouvez aussi importer une archive de démonstration dans **Mes livres → Ouvrir un fichier**.
 
 ## Les dynasties de Dûr
 

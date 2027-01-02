@@ -1,0 +1,142 @@
+.courtRoom,
+.courtCamp,
+.courtPlay,
+.courtFact,
+.courtClaim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+.courtRoom {
+  gap: 17px;
+}
+.courtRoom :is(h3, h4, p) {
+  margin: 0;
+}
+.courtRoom h4,
+.courtRoom legend,
+.courtHead small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+}
+.courtHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.courtHead > div {
+  display: grid;
+  gap: 5px;
+  flex: 1 1 270px;
+  min-width: 0;
+}
+.courtHead > label {
+  max-width: 100%;
+  flex: 0 1 255px;
+}
+.courtHead h3 {
+  font:
+    1.55rem Georgia,
+    serif;
+}
+.courtRoom p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.courtPeople {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 10px;
+}
+.courtClaim,
+.courtPlay,
+.courtFact,
+.courtCamp {
+  padding: 15px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel, #171e2b);
+}
+.courtClaim {
+  gap: 8px;
+  background: linear-gradient(130deg, #1d2739, #151d2b);
+}
+.courtClaim.fav {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #312c28, #191f2c 80%);
+}
+.courtScore {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+.courtScore span {
+  font-size: 0.76rem;
+  color: var(--dim);
+}
+.courtMeter {
+  display: grid;
+  grid-template-columns: 76px 1fr 22px;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.78rem;
+}
+.courtMeter meter {
+  width: 100%;
+  height: 11px;
+  min-width: 0;
+  accent-color: var(--teal);
+}
+.courtMeter meter::-webkit-meter-optimum-value {
+  background: var(--teal);
+}
+.courtMeter meter::-webkit-meter-bar {
+  background: #0d1420;
+  border: none;
+}
+.courtMeter span:last-child {
+  text-align: right;
+}
+.courtVow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.courtVow b,
+.courtFact > small:first-child {
+  color: var(--teal);
+}
+.courtPlay {
+  margin: 0;
+  background: #171e2d;
+}
+.courtPlay input,
+.courtPlay select {
+  width: 100%;
+  min-width: 0;
+}
+.courtPlay legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
+.courtFact {
+  border-left: 2px solid var(--teal);
+  gap: 6px;
+}
+.courtFact details p {
+  margin-block: 8px;
+}
+.courtRoom > button {
+  justify-self: start;
+}

@@ -1,5 +1,6 @@
 import { millennial } from "./centuries";
-import { enable } from "./dynasty";
+import { routes } from "./courtModel";
+import { enable, openCourt } from "./dynasty";
 import { law, pact, paths } from "./dynastyModel";
 import { life, member, house, archive } from "./societyModel";
 
@@ -100,5 +101,21 @@ export function crowns(route = 0) {
       }),
     });
   }
+  return b;
+}
+
+export function crownWars(route = 2) {
+  const b = crowns(route),
+    w = b.worlds[0];
+  openCourt(b, w);
+  b.title = "Dûr · " + routes[route];
+  b.tracks.find((t) => t.id === w.path)!.name = b.title;
+  for (const p of w.society.lives)
+    if (
+      ["arven", "lyra", "elde", "osric", "mira", "soren", "iris"].includes(
+        p.who,
+      )
+    )
+      p.born = 0;
   return b;
 }

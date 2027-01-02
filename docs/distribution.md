@@ -98,6 +98,20 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.23 · Les guerres de la couronne de Dûr
+
+[Incarner un personnage et comparer les points de vue](sillage.md#les-guerres-de-la-couronne-de-dûr). Le format 18 est facultatif. Pour éprouver un ancien livre, indiquez avec `RESUME_FOLDER` un dossier de copies locales et lancez `npx --no-install vitest run checks/resume.test.ts`. L’essai utilise la mémoire et laisse les fichiers intacts.
+
+Pour reproduire les essais longs, créez un dossier vide pour `OUT` puis lancez `npm run test:courts`. Prévoyez 500 Mio libres pour les six livres. Le test vérifie les réglages initiaux B et le climat équilibré, active C, rouvre les livres après 500 et 1 000 ans et vérifie les dirigeants et les liens entre les actes. Utilisez `SHORT=1` pour 60 ans. Après compilation, `npm run test:courts:browser` contrôle la salle, l’incarnation, la confidentialité, l’arbitrage, la réouverture et le conseil à la table ronde.
+
+Résultats des trois essais locaux au bout de 1 000 ans. Les guerres comptent les ouvertures de conflits dynastiques, y compris les interventions étrangères. Ces nombres décrivent les archives de contrôle, chaque partie peut évoluer différemment.
+
+| Parcours | Entrées du journal | Complots | Guerres | Défections | Exils | Réhabilitations |
+|---|---:|---:|---:|---:|---:|---:|
+| Le royaume impossible | 48 332 | 180 | 58 | 38 | 38 | 9 |
+| Le sang et le mensonge | 54 584 | 199 | 59 | 37 | 34 | 12 |
+| Les trois héritiers | 39 269 | 72 | 22 | 13 | 10 | 6 |
+
 ### Développement 0.22 · Les dynasties de Dûr
 
 [Découvrir les trois parcours](sillage.md#les-dynasties-de-dûr). Le format 17 reste facultatif sur un ancien projet. Pour préparer les livres de contrôle en local, lancez `npm run test:dynasties`. Si la variable `OUT` désigne un dossier existant, le test y écrit une archive par parcours aux années 500 et 1 000. La variable `SHORT=1` réduit l’essai à 60 ans. Les archives de test restent hors des paquets publics.

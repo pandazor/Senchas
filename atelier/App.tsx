@@ -3,7 +3,7 @@ import { interrupted, flagPending, updates } from "./beta";
 import { Journey, type Job } from "./Journey";
 import { attach } from "./passage";
 import { arbitrationBook } from "./world";
-import { crowns } from "./crowns";
+import { crowns, crownWars } from "./crowns";
 import { millennial } from "./centuries";
 import "./beta.css";
 import { Bookshelf } from "./Bookshelf";
@@ -160,7 +160,8 @@ function App({
   const [panel, toggle] = useState(false);
   const [show, popup] = useState(false);
   const [docs, refresh] = useState<Summary[]>([]);
-  const [before17, retain16] = useState<Book>(),
+  const [before18, retain17] = useState<Book>(),
+    [before17, retain16] = useState<Book>(),
     [before16, retain15] = useState<Book>(),
     [shelfSection, showSection] = useState(0),
     [guard, guarding] = useState(""),
@@ -559,6 +560,13 @@ function App({
     rename("");
     popup(true);
     refresh([]);
+    retain17(undefined);
+    originalProject(doc.key, 18).then(
+      (b) => {
+        if (head.current.key === doc.key) retain17(b);
+      },
+      () => retain17(undefined),
+    );
     retain16(undefined);
     originalProject(doc.key, 17).then(
       (b) => {
@@ -1010,12 +1018,14 @@ function App({
                       : undefined,
                   policy:
                     saved && !loadError && !job
-                      ? (i, vendetta, dynasty) => {
+                      ? (i, vendetta, dynasty, court) => {
                           choose(
                             newDoc(
-                              dynasty !== undefined
-                                ? crowns(dynasty)
-                                : millennial(i, undefined, true, vendetta),
+                              court !== undefined
+                                ? crownWars(court)
+                                : dynasty !== undefined
+                                  ? crowns(dynasty)
+                                  : millennial(i, undefined, true, vendetta),
                             ),
                           );
                           go(7);
@@ -1197,7 +1207,7 @@ function App({
                   choose(
                     newDoc({
                       ...book,
-                      format: book.format === 17 ? 17 : 16,
+                      format: book.format >= 17 ? book.format : 16,
                       title: branchName.trim(),
                       variant: {
                         key: doc.key,
@@ -1246,6 +1256,13 @@ function App({
                 </button>
               )}
             </aside>
+          )}
+          {before18 && (
+            <button
+              onClick={() => download(before18.title + "-original", before18)}
+            >
+              Exporter l’original · format {before18.format}
+            </button>
           )}
           {before17 && (
             <button
