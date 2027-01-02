@@ -903,6 +903,15 @@ export function Bookshelf({
 function Delta({ current, previous }: { current: Book; previous: Book }) {
   const before = summary(newDoc(previous)),
     after = summary(newDoc(current));
+  const olderScenes = new Map(previous.scenes.map((s) => [s.id, s]));
+  const modifiedScenes = current.scenes.filter((s) => {
+    const old = olderScenes.get(s.id);
+    olderScenes.delete(s.id);
+    return JSON.stringify(s) !== JSON.stringify(old);
+  });
+  const campaignsChanged =
+    JSON.stringify(previous.campaigns ?? []) !==
+    JSON.stringify(current.campaigns ?? []);
   const earlier = new Map(previous.manuscript.pages.map((p) => [p.id, p]));
   const changed = current.manuscript.pages.flatMap((p) => {
     const q = earlier.get(p.id);
@@ -915,6 +924,26 @@ function Delta({ current, previous }: { current: Book; previous: Book }) {
     changed.push({ title: p.title, old: p.text, now: "" });
   return (
     <div className="shelfPoint">
+      {!!(
+        previous.scenes.length ||
+        current.scenes.length ||
+        campaignsChanged
+      ) && (
+        <section>
+          <h3>Scènes et campagnes</h3>
+          <p>
+            Copie · {previous.scenes.length} scène(s). Aujourd’hui ·{" "}
+            {current.scenes.length} scène(s).
+          </p>
+          {campaignsChanged && <p>Organisation des campagnes modifiée.</p>}
+          {modifiedScenes.map((s) => (
+            <p key={s.id}>Ajout ou modification · {s.title}</p>
+          ))}
+          {[...olderScenes.values()].map((s) => (
+            <p key={s.id}>Retrait · {s.title}</p>
+          ))}
+        </section>
+      )}
       {!!(previous.worlds.length || current.worlds.length) && (
         <div className="shelfGrid">
           {[previous, current].map((b, i) => {

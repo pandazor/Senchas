@@ -16,6 +16,8 @@ for name in ("react", "react-dom", "scheduler", "lucide-react", "zod", "fflate")
 with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
     bundle.writestr("Sillage/Sillage.html", html)
     bundle.write(here.parent / "docs" / "essai-beta.md", "Sillage/Guide-beta.md")
+    for item in ("quetes.md", "bac.png", "phare.png", "preuve.png"):
+        bundle.write(here.parent / "docs" / item, "Sillage/" + item)
     bundle.write(here / "LISEZ-MOI.txt", "Sillage/LISEZ-MOI.txt")
     bundle.write(here.parent / "LICENSE", "Sillage/LICENSE")
     bundle.writestr("Sillage/Licences-tierces.txt", "\n\n".join(notices))

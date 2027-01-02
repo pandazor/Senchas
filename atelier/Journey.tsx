@@ -9,6 +9,7 @@ export type Job = Request & { book: Book };
 export type Launch = {
   path?: string;
   busy: boolean;
+  saving?: boolean;
   start: (r: Request) => void;
   arbitrate?: (path: string, tick: number, title: string) => void;
   policy?: (

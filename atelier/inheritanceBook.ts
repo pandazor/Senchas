@@ -23,7 +23,7 @@ export function inheritanceBook(source: Book, path: string) {
     );
     if (w.tick >= slots(w)) throw Error("Fin du calendrier disponible.");
   }
-  b.format = 20;
+  if (b.format < 20) b.format = 20;
   b.title += " · Héritages";
   w.heritage = { since: w.tick };
   w.play.auto = false;

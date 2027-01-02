@@ -25,8 +25,8 @@ export const tabs = [
     title: "Scènes",
     icon: Clapperboard,
     task: "Écrire une quête à choix",
-    help: "Choisissez une scène dans la bibliothèque. Posez la situation dans Écriture et rédigez les répliques dans Dialogues. Dans Arbre des choix, ouvrez une branche puis jouez-la avec Aperçu.",
-    keys: "événement condition conséquence parcours embranchement scénario",
+    help: "Choisissez une scène dans la bibliothèque. Posez la situation dans Écriture et rédigez les répliques dans Dialogues. Dans Graphe global, choisissez Organiser pour créer une campagne. Reliez les choix ou fixez une fin dans Arbre des choix. Testez le parcours avec Lire du début.",
+    keys: "événement condition conséquence parcours embranchement scénario campagne graphe boucle fin contrôle phare",
   },
   {
     title: "Fiches",

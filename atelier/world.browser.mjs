@@ -56,10 +56,8 @@ const details = async (text) =>
   page.locator(".world summary").filter({ hasText: text }).first().click();
 try {
   await page.goto(
-    new URL(
-      "../build/atelier/Sillage.html#jours-incertains",
-      import.meta.url,
-    ).href,
+    new URL("../build/atelier/Sillage.html#jours-incertains", import.meta.url)
+      .href,
   );
   await expect(page.locator("nav [aria-current]")).toHaveText("Vie du monde");
   await expect(section.locator("h1")).toHaveText("Les jours incertains");
@@ -114,6 +112,7 @@ try {
   await shot("attente");
   await click("Autoriser");
   await mode(2).click();
+  await expect(mode(2)).toHaveAttribute("aria-pressed", "true");
   await click("Simuler jusqu’au jour 30");
   await expect(section).toContainText("Terminé", { timeout: 12000 });
   const done = await json();

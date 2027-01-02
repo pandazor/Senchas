@@ -115,6 +115,7 @@ const choiceSchema = choiceBase.extend({
   learn: z.array(discovery).default([]),
   later: str.default(""),
   next: str.default(""),
+  end: z.literal(true).optional(),
   route: str.default(""),
   access: z.enum(["", "Ouvrir", "Fermer"]).default(""),
   set: z.array(str).default([]),
@@ -624,22 +625,26 @@ const projectBase = z.strictObject({
       z.literal(18),
       z.literal(19),
       z.literal(20),
+      z.literal(21),
     ])
     .transform((n) =>
-      n === 20
-        ? (20 as const)
-        : n === 19
-          ? (19 as const)
-          : n === 18
-            ? (18 as const)
-            : n === 17
-              ? (17 as const)
-              : n === 16
-                ? (16 as const)
-                : n === 15
-                  ? (15 as const)
-                  : (14 as const),
+      n >= 14 ? (n as 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21) : (14 as const),
     ),
+  campaigns: z
+    .array(
+      z.strictObject({
+        id: uid,
+        title: str,
+        quests: z.array(
+          z.strictObject({
+            id: uid,
+            title: str,
+            scenes: z.array(uid),
+          }),
+        ),
+      }),
+    )
+    .optional(),
   variant: z
     .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
     .optional(),
@@ -765,9 +770,23 @@ export const removeScene = (b: Book, k: string) => {
   for (const m of b.meetings) if (m.scene === k) m.scene = "";
   b.views = b.views.filter(({ view }) => view.scene !== k);
   b.scenes = b.scenes.filter((s) => s.id !== k);
+  for (const campaign of b.campaigns ?? [])
+    for (const q of campaign.quests)
+      q.scenes = q.scenes.filter((id) => id !== k);
   for (const s of b.scenes) {
     if (s.after === k) s.after = "";
-    for (const c of s.choices) if (c.next === k) c.next = "";
+    for (const c of s.choices)
+      if (c.next === k) {
+        c.next = "";
+        // Une suppression ne doit pas faire bifurquer une branche vers la suite commune.
+        if (
+          b.format >= 21 ||
+          b.scenes.some((n) => n.after === s.id && n.chapter > 0)
+        ) {
+          b.format = 21;
+          c.end = true;
+        }
+      }
   }
 };
 export function dependents(b: Book) {
@@ -789,6 +808,19 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
   const cards = ids(b.cards),
     scenes = ids(b.scenes),
     facts = ids(paragraphs(b));
+  if (b.campaigns) {
+    if (b.format < 21) fail("Campagne sans format 21");
+    ids(b.campaigns);
+    const quests = b.campaigns.flatMap((c) => c.quests);
+    ids(quests);
+    const members = new Set<string>();
+    for (const q of quests)
+      for (const key of q.scenes) {
+        if (!scenes.has(key) || members.has(key))
+          fail("Scène inconnue ou déjà rattachée à une quête");
+        members.add(key);
+      }
+  }
   ids(b.links);
   ids(b.examples);
   ids(b.timeline);
@@ -1121,6 +1153,8 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
     )
       fail("Scène incomplète");
     for (const c of s.choices) {
+      if (c.end && (b.format < 21 || c.next))
+        fail("Fin de parcours incohérente");
       ids(c.learn);
       if (c.learn.some((r) => !cards.has(r.who) || !facts.has(r.fact)))
         fail("Transmission sans fiche ou paragraphe");
@@ -1222,7 +1256,7 @@ export function canSpeak(b: Book, line: Line, trusted = false) {
 // Le parcours ne touche jamais au lore de référence. Une rumeur ne vaut pas une preuve.
 export function learn(b: Book, list: Discovery[]) {
   if (!list.length) return b;
-  const copy = structuredClone(b);
+  const copy = { ...b, parts: structuredClone(b.parts) };
   const facts = paragraphs(copy);
   for (const { id: _id, fact, ...data } of list) {
     const { who, level, version, share } = data;
@@ -1262,8 +1296,11 @@ export function usable(c: Choice, flags: string[], stock: number) {
   return allowed(c.need, flags) && stock >= c.cost;
 }
 export const nextScene = (b: Book, s: Scene, c: Choice) =>
-  b.scenes.find((n) => n.id === c.next) ||
-  b.scenes.find((n) => n.after === s.id && n.chapter > 0);
+  c.end
+    ? undefined
+    : c.next
+      ? b.scenes.find((n) => n.id === c.next)
+      : b.scenes.find((n) => n.after === s.id && n.chapter > 0);
 export function effects(c: Choice) {
   return [
     c.cost && "−" + c.cost + " biens",

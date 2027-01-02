@@ -12,6 +12,7 @@ import {
   Download,
   ChevronRight,
   ListTree,
+  Network,
   Copy,
 } from "lucide-react";
 import {
@@ -50,6 +51,8 @@ import { gate, gates } from "./gates";
 import { Tree, BranchIndex } from "./Tree";
 import { Dialogue } from "./Dialogue";
 import { Discoveries } from "./Knowledge";
+import { QuestMap } from "./QuestMap";
+import { ending, campaignOf, questOf } from "./quests";
 import { Preview } from "./Preview";
 
 type Patch<T> = (change: Partial<T>, key?: string) => void;
@@ -182,6 +185,7 @@ function Lines({
 }
 function ChoiceEditor({
   b,
+  route,
   c,
   patch,
   remove,
@@ -189,6 +193,7 @@ function ChoiceEditor({
 }: {
   b: Book;
   c: Choice;
+  route: (key: string) => void;
   patch: Patch<Choice>;
   remove: () => void;
   clone: () => void;
@@ -226,13 +231,23 @@ function ChoiceEditor({
         />
         <Combo
           label="Suite dans l’atelier"
-          blank="Suite commune ou fin"
-          options={b.scenes.map((s) => [s.id, s.title])}
-          value={c.next}
-          set={(next) => patch({ next })}
+          blank="Automatique · suite commune ou fin"
+          options={[
+            ["@end", "Fin du parcours"],
+            ...b.scenes.map(
+              (s) => [s.id, "Scène · " + s.title] as [string, string],
+            ),
+          ]}
+          value={c.end ? "@end" : c.next}
+          set={route}
         />
       </div>
       <section>
+        <p>
+          En automatique, le premier chapitre qui suit cette scène prend le
+          relais. « Fin du parcours » arrête la lecture même si cette suite
+          existe.
+        </p>
         <h3>Conditions</h3>
         <p>
           Toutes les conditions d’une ligne doivent être remplies. Une seule
@@ -518,7 +533,7 @@ function Writing({
 const isDraft = (s: Scene) => s.draft;
 const groups = [
   ["Brouillons", FileText, isDraft],
-  ["Quêtes", BookOpen, (s: Scene) => !isDraft(s) && !!s.chapter],
+  ["Chapitres", BookOpen, (s: Scene) => !isDraft(s) && !!s.chapter],
   ["Événements", Archive, (s: Scene) => !isDraft(s) && !s.chapter],
 ] as const;
 export function Scenes({
@@ -536,7 +551,10 @@ export function Scenes({
 }) {
   const [q, filter] = useState(""),
     [mode, view] = useState("Arbre des choix"),
+    [origin, setOrigin] = useState(""),
     [choice, focus] = useState("");
+  const start =
+    (mode === "Aperçu" && b.scenes.find((n) => n.id === origin)) || s;
   const current = s?.choices.find((c) => c.id === choice);
   function patch(change: Partial<Scene>, key?: string) {
     edit(
@@ -551,6 +569,7 @@ export function Scenes({
   function pick(k: string) {
     focus("");
     select(k);
+    setOrigin(k);
     if (mode === "Parcours") view("Arbre des choix");
   }
   function create() {
@@ -568,17 +587,49 @@ export function Scenes({
   const found = b.scenes.filter((c) =>
     matches(c.title + " " + c.category + " " + c.body, q),
   );
+  const bound = new Set(
+    b.campaigns?.flatMap((g) => g.quests.flatMap((t) => t.scenes)),
+  );
+  const selectedGroup = s && campaignOf(b, s.id);
+  const selectedQuest = s && questOf(selectedGroup, s.id);
+  const grouped = (b.campaigns ?? []).map((g) => {
+    const entries = g.quests.flatMap((t) =>
+      t.scenes
+        .map((key) => found.find((n) => n.id === key))
+        .filter((v): v is Scene => !!v),
+    );
+    return entries.length ? (
+      <details key={g.id} open>
+        <summary>
+          {g.title || "Campagne sans titre"}
+          <span>{entries.length}</span>
+        </summary>
+        {entries.map((v) => (
+          <button
+            key={v.id}
+            className={"item " + (s === v ? "active" : "")}
+            onClick={() => pick(v.id)}
+          >
+            <BookOpen />
+            <span>{v.title || "Sans titre"}</span>
+          </button>
+        ))}
+      </details>
+    ) : null;
+  });
   const modes = [
     ["Écriture", PenLine],
     ["Arbre des choix", Split],
     ["Dialogues", MessagesSquare],
     ["Parcours", ListTree],
+    ["Graphe global", Network],
   ] as const;
   return (
     <>
       <Library title="Bibliothèque" query={q} set={filter} create={create}>
+        {grouped}
         {groups.map(([title, Icon, test]) => {
-          const entries = found.filter(test);
+          const entries = found.filter((x) => !bound.has(x.id) && test(x));
           return entries.length ? (
             <details key={title} open>
               <summary>
@@ -622,8 +673,12 @@ export function Scenes({
             <div className="row wrap">
               <div className="fill">
                 <div className="eyebrow">
-                  {s.category} <span> / </span>{" "}
-                  {s.chapter ? "Chapitre " + s.chapter : "Événement"}
+                  {selectedGroup?.title || s.category} <span> / </span>{" "}
+                  {selectedQuest
+                    ? "Quête · " + selectedQuest.title
+                    : s.chapter
+                      ? "Chapitre " + s.chapter
+                      : "Événement"}
                   {s.duration > 0 && (
                     <>
                       <Clock3 />
@@ -639,9 +694,10 @@ export function Scenes({
               </button>
               <button
                 className={mode === "Aperçu" ? "" : "primary"}
-                onClick={() =>
-                  view(mode === "Aperçu" ? "Arbre des choix" : "Aperçu")
-                }
+                onClick={() => {
+                  setOrigin(s.id);
+                  view(mode === "Aperçu" ? "Arbre des choix" : "Aperçu");
+                }}
               >
                 <Play />
                 {mode === "Aperçu" ? "Quitter l’aperçu" : "Aperçu"}
@@ -665,7 +721,10 @@ export function Scenes({
               </span>
             </div>
           </div>
-          <div className="content" key={s.id + mode}>
+          <div
+            className="content"
+            key={mode === "Graphe global" ? mode : start!.id + mode}
+          >
             {mode === "Écriture" ? (
               <Writing
                 {...{ s, b, patch, add, focus, openCard }}
@@ -681,13 +740,23 @@ export function Scenes({
                 }}
               />
             ) : mode === "Aperçu" ? (
-              <Preview b={b} start={s} />
+              <Preview b={b} start={start!} s={s} go={select} />
             ) : mode === "Dialogues" ? (
               <Dialogue
                 b={b}
                 s={s}
                 edit={edit}
                 write={(k) => (k ? focus(k) : view("Écriture"))}
+              />
+            ) : mode === "Graphe global" ? (
+              <QuestMap
+                book={b}
+                {...{ s, edit, pick }}
+                open={(k, m, c) => {
+                  pick(k);
+                  view(m);
+                  if (c) focus(c);
+                }}
               />
             ) : mode === "Parcours" ? (
               <BranchIndex b={b} select={pick} />
@@ -710,6 +779,17 @@ export function Scenes({
                 key={choice}
                 b={b}
                 c={current}
+                route={(key) =>
+                  edit((d) =>
+                    ending(
+                      d,
+                      d.scenes
+                        .find((n) => n.id === s.id)!
+                        .choices.find((c) => c.id === choice)!,
+                      key,
+                    ),
+                  )
+                }
                 patch={(change, k) =>
                   patch(
                     {

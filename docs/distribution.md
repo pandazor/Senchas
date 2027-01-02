@@ -98,6 +98,10 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.26 · Scènes et campagnes
+
+La version Web et le bureau partagent les mêmes six exemples. Ouvrez [les deux quêtes du Nord](quetes.md) dans **Exemples**. Les nouvelles campagnes et fins explicites utilisent le format 21. Le premier passage à ce format crée un point de sécurité. Avant de mettre à niveau une copie, gardez un export externe lisible par l’ancienne version. Les deux exemples sont autonomes et ne nécessitent aucune connexion IA.
+
 ### Développement 0.25 · Les héritages de Dûr
 
 [Décisions, legs et variantes](sillage.md#les-héritages-de-dûr). Le format 20 conserve les origines, les transmissions et les choix en attente. L’activation crée une copie.

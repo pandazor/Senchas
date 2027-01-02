@@ -1,10 +1,16 @@
 # Sillage · atelier narratif
 
-[Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
+[Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Guide illustré des quêtes](quetes.md)
 
-## Versions bureau et Web portable 0.25.0 bêta 1
+## Versions bureau et Web portable 0.26.0 bêta 1
 
-Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Le format 19 apporte l’incarnation, le 20 les héritages et le 21 les campagnes et les fins explicites. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Les quêtes et les campagnes
+
+Dans la bibliothèque, choisissez **Exemples → Le passage du Nord** pour un choix à trois issues ou **La clef du phare** pour cinq quêtes reliées. Ouvrez **Scènes → Graphe global**. **Organiser** permet de classer les scènes, **Contrôle des parcours** révèle les impasses et **Lire du début** teste les effets de vos choix.
+
+[Le guide pas à pas](quetes.md) explique le choix caché, le point de vue d’Ysée et la reprise d’une ancienne quête. [Le bilan des essais](audit-49-50.md) précise les limites de l’analyse.
 
 ## Les héritages de Dûr
 
@@ -633,6 +639,8 @@ Ces règles filtrent les données envoyées. Le contrôle des reprises littéral
 
 ## Essayer La huitième caisse
 
+Cet exemple du catalogue du jeu et **Un témoin embarrassant** sont réservés à l’atelier de développement. Dans l’édition publique, ouvrez [La clef du phare](quetes.md) pour essayer les choix secrets et les connaissances partielles.
+
 1. Dans **Scènes**, ouvrir le brouillon. Cliquer sur la scène pour lire son texte intégral. Ouvrir **Écriture** pour modifier le texte et les personnages. Cliquer sur une branche pour écrire son choix, son résultat et d’éventuelles répliques. **Parcours** recense les liens vers les autres scènes.
 2. Choisir **Aperçu**. Comparer les bordereaux est libre. Les 20 biens disponibles ne suffisent à remplacer la caisse que si **60 s consécutives de besoins couverts au siège** est coché dans **Contexte d’essai**. Demander conseil à Dagna, puis au secrétaire.
 3. Cocher **Repaire pirate** ou réunir **Information du receleur** et **Fragment confié au réseau**. La troisième piste apparaît. À 600 secondes écoulées, l’offre expire. **Rejouer** réinitialise cette simulation.
@@ -677,7 +685,7 @@ Dans **Tic de langage**, cliquer sur **Expression ou geste**. Essayer « Patron�
 
 ## Table ronde
 
-1. Choisir **Essayer La huitième caisse** pour réunir Dagna, Nélo, le secrétaire et le manutentionnaire si sa fiche existe. Ou partir de **Scènes → Réunir les personnages**. Pour une rencontre indépendante, utiliser **Nouvelle rencontre** ou le bouton + de la bibliothèque.
+1. Dans l’édition publique, ouvrir **La dernière auberge** depuis les exemples. Dans l’atelier de développement, choisir **Essayer La huitième caisse** pour réunir Dagna, Nélo, le secrétaire et le manutentionnaire si sa fiche existe. Ou partir de **Scènes → Réunir les personnages**. Pour une rencontre indépendante, utiliser **Nouvelle rencontre** ou le bouton + de la bibliothèque.
 2. Préparer un sujet public. Vérifier les connaissances dans le panneau dépliable. L’intention guide la décision de parler. Le texte de l’objectif privé aide à classer les sujets par mots communs. Un observateur garde le silence. Décocher la présence initiale prépare une arrivée tardive. **Commencer** enregistre la rencontre et les liens de départ. Le chapitre sert à choisir les liens actifs, zéro réunit toutes les périodes.
 3. **Une réplique** laisse parler un personnage. **Un tour** donne au maximum une prise de parole à chacun. **Automatique** limite la série à 2–50 interventions, 8 par défaut. Une demande directe, un désaccord sur des quantités, une accusation ou un soutien peuvent changer la priorité. La séance peut s’arrêter avant la limite. Ajouter une intervention pour la relancer. La reprise se fait en pause, en mode classique.
 4. **Intervenir** suspend la lecture. Dans **Incarnation**, interpréter un invité et éventuellement interpeller quelqu’un devant la salle. Dans **Narration**, introduire un événement public. **Aparté** restreint l’audience aux destinataires présents. **Direction** change l’intention, l’objectif ou l’émotion sans ajouter de parole. Utiliser **Entrer**, **Sortir** ou **Inviter en cours de séance** pour modifier la distribution.
@@ -724,7 +732,7 @@ Cocher **Relation secrète** sur un lien puis indiquer les témoins. Changer de 
 
 ## Du brouillon au jeu
 
-L’atelier ne modifie ni une campagne ni le serveur. L’aperçu suit la branche choisie et la suite commune des chapitres. Il simule les délais saisis, coûts, récompenses, ouvertures et fermetures de routes, changements de réputation et conditions acquises. Il neutralise les tirages aléatoires et ne simule ni toute la chronologie ni les décisions des agents Go. Les conséquences différées restent des notes.
+L’aperçu laisse le projet et le serveur de jeu intacts. Il suit une destination précise, s’arrête en cas de fin explicite ou recherche la suite commune en mode automatique. Il simule les délais saisis, coûts, récompenses, ouvertures et fermetures de routes, changements de réputation et conditions acquises. Il neutralise les tirages aléatoires et ne simule ni toute la chronologie ni les décisions des agents Go. Les conséquences différées restent des notes.
 
 **Écriture → Extrait de la scène** fournit un objet pour le [catalogue](../examples/galaxtrein/intrigues.json). Le format de projet complet est distinct. Une scène de jeu doit conserver son identifiant et respecter l’ordre des chapitres, les conditions et les règles du moteur. Seuls les champs reconnus sont exportés. Les effets propres à l’atelier, le lore et les dialogues supplémentaires nécessitent une adaptation avant intégration au jeu. Après vérification dans une copie, reconstruire le jeu pour intégrer le catalogue.
 

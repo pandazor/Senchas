@@ -401,7 +401,7 @@ export function FamilyPanel({
         <small>
           {w.pending
             ? "Terminez la décision en cours."
-            : "L’original reste disponible. La copie démarre en B au format 20."}
+            : "L’original reste disponible. La copie démarre en B au format 20 ou supérieur."}
         </small>
       </div>
     );

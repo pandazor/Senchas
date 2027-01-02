@@ -4,6 +4,8 @@ import { person, actAs, storyOf } from "./incarnation";
 import { life, member } from "./societyModel";
 import { advance, decide, beforeTrace } from "./world";
 import { packBook, unpackBook } from "./portable";
+import { createCampaign } from "./quests";
+import { freshScene } from "./model";
 import { bookSchema } from "./model";
 import { snapshot, citizen } from "./society";
 import { inheritanceBook, heirsOfDur } from "./inheritanceBook";
@@ -18,6 +20,16 @@ import {
   reputation,
   viewpoint,
 } from "./heritage";
+
+it("conserve la campagne et le format du livre lors du passage aux héritages", () => {
+  const b = livesOfDur(0),
+    s = freshScene();
+  b.scenes.push(s);
+  createCampaign(b, s);
+  const c = inheritanceBook(b, b.worlds[0].path);
+  expect(unpackBook(packBook(c)).campaigns).toEqual(b.campaigns);
+  expect(c.format).toBe(21);
+});
 
 function family() {
   const original = livesOfDur(0),

@@ -49,7 +49,7 @@ if args.platform in ["windows", "all"]:
         loader = release / "WebView2Loader.dll"
         if loader.exists() or b"webview2loader.dll" in (release / "sillage.exe").read_bytes().lower():
             out.write(loader, "Sillage/WebView2Loader.dll")
-        for item in ["Guide-beta.md", "LISEZ-MOI.txt", "LICENSE", "Licences-tierces.txt"]:
+        for item in ["Guide-beta.md", "quetes.md", "bac.png", "phare.png", "preuve.png", "LISEZ-MOI.txt", "LICENSE", "Licences-tierces.txt"]:
             out.writestr("Sillage/" + item, guides.read("Sillage/" + item))
     files.append(portable)
 with (dest / "SHA256SUMS").open("w", encoding="utf-8", newline="\n") as sums:

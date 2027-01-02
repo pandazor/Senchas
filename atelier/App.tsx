@@ -1,3 +1,4 @@
+import { sceneDraft } from "./quests";
 import { Notice } from "./Help";
 import { interrupted, flagPending, updates } from "./beta";
 import { Incarnation } from "./Incarnation";
@@ -282,12 +283,14 @@ function App({
     };
     void protect();
   }
-  const edit: Edit = (fn, key) => {
+  const edit = (fn: Parameters<Edit>[0], key?: string, scenesOnly = false) => {
     if (locked()) return;
     // La saisie dans le manuscrit ne modifie aucun objet de la simulation.
-    const next = key?.startsWith("novel:")
-      ? { ...doc.book, manuscript: structuredClone(doc.book.manuscript) }
-      : structuredClone(doc.book);
+    const next = scenesOnly
+      ? sceneDraft(doc.book)
+      : key?.startsWith("novel:")
+        ? { ...doc.book, manuscript: structuredClone(doc.book.manuscript) }
+        : structuredClone(doc.book);
     fn(next);
     const applyChange = () => {
       if (
@@ -1038,9 +1041,10 @@ function App({
                 journey={{
                   path: resultPath,
                   busy: !!job,
+                  saving: !!guard,
                   start: runJourney,
                   arbitrate:
-                    saved && !loadError && !job
+                    saved && !loadError && !job && !guard
                       ? (path, tick, title) => {
                           const point = "Avant arbitrage · " + title;
                           safeguard(point, (at) => {
@@ -1160,7 +1164,8 @@ function App({
               />
             ) : tab === 0 ? (
               <Scenes
-                {...data}
+                book={book}
+                edit={(fn, key) => edit(fn, key, true)}
                 rehearse={() => {
                   navigate(5);
                   start(active.id);

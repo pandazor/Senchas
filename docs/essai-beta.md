@@ -1,4 +1,4 @@
-# Tester Sillage 0.20.0 bêta 1
+# Tester Sillage 0.26.0 bêta 1
 
 Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq téléchargements sont indépendants. Choisissez-en un seul. Cette bêta vise les ordinateurs x64. Gardez une copie séparée de vos textes.
 
@@ -8,6 +8,13 @@ Vous pouvez essayer l’atelier sans compte, sans serveur et sans IA. Les cinq t
 2. Sous Linux, rendez l’AppImage exécutable dans les propriétés du fichier. Sur Debian, vous pouvez aussi utiliser le gestionnaire de paquets pour installer le DEB. Pour le ZIP Web, extrayez le dossier puis ouvrez Sillage.html dans un navigateur récent hors navigation privée.
 3. Dans la bibliothèque, ouvrez **Premiers pas**. Choisissez **Explorer une œuvre**, puis **Les mémoires de Dûr**. Changez une phrase, attendez **Enregistré**, fermez et relancez. Retrouvez-vous la phrase ?
 4. La plume en haut à gauche rouvre la bibliothèque. **Guide** ou **Ctrl + K** permet de retrouver une fonction.
+
+## 10 minutes pour retrouver la clef
+
+1. Dans **Exemples**, ouvrez **Le passage du Nord**. Choisissez **Aperçu → Céder ma place**. Le septième passager vous lance la clef.
+2. Ouvrez ensuite **La clef du phare** depuis les exemples. Dans **Scènes → Graphe global**, choisissez **Lire du début → Détruire**. La lecture se termine. **Rejouer → Revendre** propose une seule quête supplémentaire.
+3. Rejouez avec **Enquêter**, examinez les bottes puis comparez la liste au registre. Lisez la réaction d’Ysée. Que se passe-t-il si vous allez directement aux archives ?
+4. Dans le ZIP portable, consultez le guide illustré `quetes.md`. Il explique aussi comment transformer vos scènes en campagne et résoudre les impasses.
 
 ## 15 minutes pour protéger un texte
 

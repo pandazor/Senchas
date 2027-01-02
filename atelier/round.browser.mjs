@@ -115,7 +115,10 @@ try {
   await field("Titre de la variante").fill("Autre version");
   await click("Ouvrir la variante");
   await click("Intervenir");
-  await click("Incarnation");
+  await page
+    .getByRole("dialog", { name: "Intervention de l’auteur" })
+    .getByRole("button", { name: "Incarnation", exact: true })
+    .click();
   await combo("J’incarne", "dagna");
   await combo("Interpeller", "desk");
   await field("Ma réplique").fill("Vous mentez !");

@@ -160,6 +160,11 @@ export function Tree({
                 <span>{c.result || "Résultat à écrire"}</span>
                 <em>{effects(c) || c.later}</em>
               </button>
+              {c.end && (
+                <button className="follow" onClick={() => focus(c.id)}>
+                  Fin du parcours
+                </button>
+              )}
               {n && (
                 <button className="follow" onClick={() => select(n.id)}>
                   <ArrowRight />

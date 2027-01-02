@@ -1,12 +1,13 @@
 {
   "name": "senchas",
-  "version": "0.25.0-beta.1",
+  "version": "0.26.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc -p atelier && node atelier/build.mjs",
     "test": "vitest run --config atelier/vitest.config.ts",
     "lint": "eslint atelier --quiet",
+    "test:quests": "node atelier/quests.browser.mjs",
     "test:portable": "node atelier/portable.browser.mjs",
     "test:beta": "node atelier/beta.browser.mjs",
     "test:millennium": "vitest run checks/millennium.test.ts --reporter=verbose --silent=false",

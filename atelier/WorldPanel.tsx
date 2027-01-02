@@ -416,7 +416,7 @@ function Run({
     !live.lives.some((p) => p.who === id && p.died !== undefined);
   const total = slots(w),
     done = w.tick >= total,
-    busy = journey.busy,
+    busy = journey.busy || !!journey.saving,
     pending = w.pending;
   const actor =
     w.people.find((p) => p.who === person && alive(p.who)) ||
@@ -607,7 +607,11 @@ function Run({
                 Prochain événement
               </button>
               {busy ? (
-                <small>Calcul en cours · commandes en haut de la fenêtre</small>
+                <small>
+                  {journey.saving
+                    ? "Enregistrement du point de sécurité…"
+                    : "Calcul en cours · commandes en haut de la fenêtre"}
+                </small>
               ) : (
                 <button
                   className="primary"
@@ -699,15 +703,19 @@ function Run({
                   <button
                     className="primary"
                     disabled={
-                      !!pending.plot?.hire &&
-                      (!pending.affair?.child?.name.trim() ||
-                        !pending.plot.hire.skill.trim())
+                      busy ||
+                      (!!pending.plot?.hire &&
+                        (!pending.affair?.child?.name.trim() ||
+                          !pending.plot.hire.skill.trim()))
                     }
                     onClick={() => change((d, b) => decide(b, d, true))}
                   >
                     Autoriser
                   </button>
-                  <button onClick={() => change((d, b) => decide(b, d, false))}>
+                  <button
+                    disabled={busy}
+                    onClick={() => change((d, b) => decide(b, d, false))}
+                  >
                     Refuser
                   </button>
                 </div>

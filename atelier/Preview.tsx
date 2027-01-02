@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { ArrowRight, LockKeyhole, RotateCcw, Hourglass } from "lucide-react";
 import {
   type Book,
@@ -14,6 +14,7 @@ import {
   who,
   nextScene,
 } from "./model";
+import { campaignOf, questOf, initialGoods } from "./quests";
 import { gate } from "./gates";
 import { recommend, reaction, spoken } from "./agents";
 import { Avatar, NumberBox, Combo, options } from "./ui";
@@ -45,26 +46,37 @@ function Talk({
 const initial = {
   flags: [] as string[],
   history: [] as Discovery[],
-  goods: 20,
+  goods: initialGoods,
   credits: 0,
   trade: 0,
   under: 0,
   seconds: 0,
   elapsed: 0,
+  count: 0,
   done: [] as string[],
   routes: {} as Record<string, string>,
 };
-export function Preview({ b, start }: { b: Book; start: Scene }) {
+export function Preview({
+  b,
+  start,
+  s,
+  go,
+}: {
+  b: Book;
+  start: Scene;
+  s: Scene;
+  go: (id: string) => void;
+}) {
   const [state, set] = useState(initial);
-  const [current, go] = useState(start.id);
   const [answer, reply] = useState("");
   const [advisor, choose] = useState("");
   const [trusted, trust] = useState(false);
   const [response, react] = useState("");
-  const context = learn(b, state.history);
-  const s = b.scenes.find((n) => n.id === current) || start;
+  const context = useMemo(() => learn(b, state.history), [b, state.history]);
   const c = s.choices.find((x) => x.id === answer);
   const n = c && nextScene(b, s, c);
+  const group = campaignOf(b, s.id),
+    quest = questOf(group, s.id);
   const flags = state.flags;
   const agent = b.cards.find((o) => o.id === advisor && o.agent);
   const recommended = agent && recommend(agent, s, flags, state.goods);
@@ -92,7 +104,8 @@ export function Preview({ b, start }: { b: Book; start: Scene }) {
             }
           : state.routes,
       flags: [...new Set([...flags, ...choice.set])],
-      done: [...state.done, s.id],
+      count: state.count + 1,
+      done: state.done.includes(s.id) ? state.done : [...state.done, s.id],
     });
   }
   const keys = [
@@ -120,6 +133,11 @@ export function Preview({ b, start }: { b: Book; start: Scene }) {
           Rejouer
         </button>
       </div>
+      {group && quest && (
+        <p className="caption">
+          {group.title} · {quest.title} · {state.count} choix effectués
+        </p>
+      )}
       <label className="check">
         <input
           type="checkbox"
@@ -196,6 +214,14 @@ export function Preview({ b, start }: { b: Book; start: Scene }) {
           <h2>{s.title}</h2>
           <p className="story">{s.body}</p>
           <Talk b={context} lines={s.lines} trusted={trusted} />
+          {!expired &&
+            !answer &&
+            !s.choices.some((c) => usable(c, flags, state.goods)) && (
+              <p role="alert">
+                Aucun choix disponible. Vérifiez le contexte d’essai ou rejouez
+                depuis le début.
+              </p>
+            )}
           {!expired && !answer && b.cards.some((o) => o.agent) && (
             <>
               <Combo
@@ -244,6 +270,11 @@ export function Preview({ b, start }: { b: Book; start: Scene }) {
                 </div>
               )}
               <p className="accent">{effects(c)}</p>
+              {c.learn.map((item) => (
+                <p key={item.id} className="caption">
+                  Transmission · {who(b, item.who)} · {item.level}
+                </p>
+              ))}
               {n ? (
                 <button
                   className="primary"

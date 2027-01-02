@@ -1,0 +1,233 @@
+.qmap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 420px;
+  background: #0f1521;
+}
+.qtools,
+.qstatus,
+.qlegend {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  padding: 9px clamp(14px, 2.3vw, 48px);
+}
+.qtools {
+  align-items: flex-end;
+  background: var(--blue);
+}
+.qtools label {
+  flex: 1 1 152px;
+  gap: 4px;
+}
+.qtools select,
+.qtools input,
+.qtools button {
+  height: 38px;
+}
+.qstatus,
+.qlegend {
+  font-size: 0.84rem;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+}
+.qstatus {
+  gap: 6px;
+  padding-block: 6px;
+}
+.qstatus button {
+  padding: 5px 8px;
+  font-size: 0.84rem;
+}
+.qstatus .ok {
+  color: var(--teal);
+  margin-right: 6px;
+}
+.qstatus .warn {
+  color: var(--gold);
+  margin-right: 6px;
+}
+.qstatus .fill {
+  min-width: 132px;
+}
+.qstatus svg,
+.qlegend svg,
+.qnode svg {
+  width: 15px;
+  height: 15px;
+}
+.qviewport {
+  flex: 1;
+  min-height: 270px;
+  overflow: auto;
+  display: flex;
+  background: radial-gradient(circle, #2e3547 1px, transparent 1.3px) 0 0/19px
+    19px;
+}
+.qplot {
+  position: relative;
+  transform-origin: top left;
+}
+.qplot > svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.qplot .qnode {
+  display: block;
+  position: absolute;
+  background: var(--panel);
+  box-shadow: 0 6px 20px #0002;
+  outline: 1px solid #49546e;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.qplot .qnode.current {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.qnode button {
+  width: 100%;
+  background: transparent;
+  justify-content: flex-start;
+  border-radius: 0;
+  border: 0;
+  padding: 0 13px;
+}
+.qnode button:focus-visible {
+  outline-offset: -3px;
+}
+.qnode .qtitle {
+  height: 82px;
+  align-items: start;
+  gap: 5px;
+  flex-direction: column;
+  justify-content: center;
+  background: #202b3e;
+}
+.qtitle small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  color: var(--gold);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.qtitle strong {
+  font:
+    500 19px/1.14 Georgia,
+    serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.qnode .qchoice {
+  height: 43px;
+  gap: 8px;
+  font-size: 14px;
+  border-top: 1px solid var(--rule);
+}
+.qchoice b {
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.26;
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--ink);
+}
+.qchoice span:first-child {
+  width: 15px;
+  text-align: center;
+  font-size: 12px;
+}
+.qchoice small {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.qchoice small svg {
+  width: 12px;
+}
+.qchoice .sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.qlegend {
+  border-top: 1px solid var(--rule);
+  border-bottom: 0;
+  font-size: 0.82rem;
+  gap: 5px;
+}
+.qlegend span {
+  flex: 1;
+}
+.qlegend svg {
+  color: var(--gold);
+  margin-left: 7px;
+}
+.bar .tabs:has(button:nth-child(5)) {
+  flex-wrap: wrap;
+  column-gap: clamp(8px, 1.35vw, 22px);
+  row-gap: 0;
+}
+@media (max-width: 850px) {
+  .qmap {
+    min-height: 590px;
+  }
+  .qtools,
+  .qlegend {
+    gap: 6px;
+  }
+  .qtools label {
+    flex-basis: 128px;
+  }
+  .qtools button {
+    padding: 6px 9px;
+  }
+  .qlegend span {
+    flex-basis: 100%;
+  }
+  .qviewport {
+    min-height: 340px;
+  }
+}
+@media (max-width: 550px) {
+  .qmap {
+    height: auto;
+    min-height: 720px;
+  }
+  .qtools label:last-of-type {
+    flex-basis: 100%;
+  }
+  .qviewport {
+    flex-basis: 420px;
+  }
+  .qtools button {
+    flex: auto;
+    font-size: 0.83rem;
+  }
+  .qstatus .fill {
+    min-width: 108px;
+  }
+}

@@ -241,12 +241,12 @@ export const trails = [
   ],
   [
     "Écrire une quête",
-    "Dans Scènes, écrivez une situation, deux choix et leurs conséquences. Vérifiez le parcours dans l’aperçu.",
+    "Dans Scènes, écrivez une situation, deux choix et leurs conséquences. Dans Graphe global, organisez vos quêtes et vérifiez leurs fins.",
     0,
   ],
   [
     "Explorer une œuvre",
-    "Choisissez une des cinq démonstrations. Chaque ouverture crée une copie modifiable.",
+    "Choisissez une des six démonstrations. Chaque ouverture crée une copie modifiable.",
     -1,
   ],
 ] as const;
@@ -276,7 +276,7 @@ export function Welcome({
       <p>{trails[path][1]}</p>
       <button className="primary" disabled={!ready} onClick={() => open(path)}>
         {path === 5
-          ? "Voir les cinq exemples"
+          ? "Voir les six exemples"
           : "Démarrer dans un nouveau projet"}{" "}
         <ArrowRight />
       </button>

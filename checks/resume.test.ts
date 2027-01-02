@@ -1,5 +1,7 @@
 import { it, expect } from "vitest";
 import { packBook, unpackBook } from "../atelier/portable";
+import { freshScene } from "../atelier/model";
+import { createCampaign, ending } from "../atelier/quests";
 import { shift } from "../atelier/worldModel";
 import { enable, openCourt } from "../atelier/dynasty";
 import { inheritanceBook } from "../atelier/inheritanceBook";
@@ -43,6 +45,24 @@ for (const [i, f] of files.entries()) {
         "archive identique",
         src.equals(bytes),
       );
+      // Migrer uniquement le premier exemplaire en mémoire. La reprise se fait sur le second.
+      const previousFormat = b.format;
+      const probe = freshScene();
+      b.scenes.push(probe);
+      const group = createCampaign(b, probe, "Contrôle de reprise");
+      ending(b, probe.choices[0], "@end");
+      const migrated = unpackBook(packBook(b));
+      expect(migrated.format).toBe(21);
+      expect(migrated.campaigns?.at(-1)).toEqual(group);
+      expect(migrated.scenes.at(-1)?.choices[0].end).toBe(true);
+      // Zod place les nouveaux champs selon l’ordre du schéma. Retirer seulement
+      // les ajouts contrôlés avant la comparaison exacte avec le projet initial.
+      expect(migrated.scenes.pop()).toEqual(probe);
+      migrated.campaigns!.pop();
+      if (!again.campaigns) delete migrated.campaigns;
+      migrated.format = previousFormat;
+      expect(digest(migrated)).toBe(old);
+      expect(digest(again)).toBe(old);
       const w = again.worlds[0];
       if (env.PLAY && w?.society.generations && !w.pending && !w.play) {
         const first = eligibleLives(w)[0];
@@ -81,7 +101,7 @@ for (const [i, f] of files.entries()) {
         if (!w.dynasty && w.society.generations) {
           expect(enable(again, w)).toBe(true);
           expect(w.mode).toBe("B");
-          expect(again.format).toBe(17);
+          expect(again.format).toBe(Math.max(17, previousFormat));
           expect(w.dynasty?.since).toBe(before);
         }
         if (
@@ -91,7 +111,7 @@ for (const [i, f] of files.entries()) {
         ) {
           expect(openCourt(again, w)).toBe(true);
           expect(w.dynasty.court).toBe(before);
-          expect(again.format).toBe(18);
+          expect(again.format).toBe(Math.max(18, previousFormat));
           expect(w.mode).toBe("B");
         }
         if (w.tick === before && w.end === b.worlds[0].end)

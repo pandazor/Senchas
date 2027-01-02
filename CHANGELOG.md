@@ -1,6 +1,15 @@
 # Versions de Sillage
 
-## 0.25.0 bêta 1 · En développement
+## 0.26.0 bêta 1 · Campagnes et quêtes
+
+- Dans **Scènes**, le graphe global réunit campagnes, quêtes, scènes et fins. Un clic sur un choix permet d’en modifier la suite. Organiser permet de classer les scènes existantes.
+- Une fin explicite interrompt aussi les suites communes. Les choix automatiques des anciens projets conservent leur interprétation. L’ajout de campagnes ou de fins explicites déclenche le format 21 et un point de sécurité.
+- Le contrôle vérifie les prérequis, les coûts, les impasses, les boucles sans issue et les scènes inaccessibles. L’aperçu indique les blocages et les transmissions.
+- Les exemples publics **Le passage du Nord** et **La clef du phare** permettent de découvrir l’atelier sans IA. [Tutoriel illustré](docs/quetes.md).
+- Dans **Vie du monde**, les commandes de simulation attendent la fin de la sauvegarde après arbitrage. L’édition d’une scène évite de recopier les journaux du monde.
+- Le test de la table ronde distingue l’intervention « Incarnation » de l’espace du même nom. L’activation des héritages préserve le format d’une campagne.
+
+## 0.25.0 bêta 1 · Les héritages de Dûr
 
 - **Incarnation** accueille les héritages de Dûr. Trois dilemmes ouvrent trois parcours de 1 000 ans en climat équilibré. Le mode B est présélectionné. Le relais automatique en C reste facultatif.
 - Le journal relie les actes, les récits transmis, les legs conditionnels, les réputations et les réponses des descendants. Un héritier peut perpétuer la tradition, la rompre ou publier les faits.
