@@ -4,6 +4,7 @@ on:
     branches: [test/linux-0.20.0-beta.1]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: preview-linux-020
   cancel-in-progress: false
@@ -22,22 +23,41 @@ jobs:
         run: |
           test "$(git rev-parse windows-0.20.0-beta.1^{commit})" = 49778773463c942b863fc33b1f7652a8d377d2cc
           git diff --exit-code windows-0.20.0-beta.1 HEAD -- atelier package.json package-lock.json src-tauri/src src-tauri/Cargo.toml src-tauri/Cargo.lock
+      - name: Réutiliser les paquets déjà compilés si seules les vérifications ont changé
+        id: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=84ee7c7dcca9c4356e675b5e553d6193c3804b2e
+          if git diff --quiet "$source" HEAD -- . ':!.github/workflows/test-linux.yml' ':!tools/launch-linux.sh' ':!tools/check-linux.py' ':!LINUX.md'; then
+            zip="$RUNNER_TEMP/sillage-linux.zip"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18457323560/zip" > "$zip"; then
+              echo "47a79ce275156a2054741e89659bee508fc3466395a938f7099824a34fb35f1d  $zip" | sha256sum -c -
+              unzip -q "$zip" -d release
+              (cd release && sha256sum --strict -c SHA256SUMS-Linux)
+              echo "restored=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/setup-node@v6
+        if: steps.packages.outputs.restored != 'true'
         with:
           node-version: 24
           package-manager-cache: false
       - name: Préparer WebKitGTK et les outils de compilation
+        if: steps.packages.outputs.restored != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev libfuse2 patchelf
           rustup toolchain install stable --profile minimal
           rustup default stable
       - name: Installer les dépendances verrouillées et vérifier le code
+        if: steps.packages.outputs.restored != 'true'
         run: |
           npm ci --no-fund --no-audit
           npm run lint
           python3 tools/notices-linux.py
       - name: Compiler l’application et créer les deux paquets Linux
+        if: steps.packages.outputs.restored != 'true'
         env:
           APPIMAGE_EXTRACT_AND_RUN: '1'
           NO_STRIP: 'true'
@@ -48,6 +68,7 @@ jobs:
             exit 1
           fi
       - name: Contrôler le contenu du .deb et de l’AppImage
+        if: steps.packages.outputs.restored != 'true'
         run: bash -ex tools/package-linux.sh
       - uses: actions/upload-artifact@v6
         with:
@@ -72,7 +93,8 @@ jobs:
         run: |
           (cd release && sha256sum --strict -c SHA256SUMS-Linux)
           sudo apt-get update
-          sudo apt-get install -y xvfb xauth xdotool dbus-x11 libfuse2t64
+          sudo apt-get install -y xvfb xauth xdotool dbus-x11 libfuse2t64 fonts-dejavu-core \
+            libgtk-3-0t64 libegl1 libegl-mesa0 libgbm1 libgl1 libgl1-mesa-dri libglx-mesa0 libgles2
       - name: Lancer l’AppImage avec un profil vierge
         run: |
           chmod +x release/*.AppImage
@@ -124,7 +146,7 @@ jobs:
           ./Sillage-0.20.0-beta.1-Linux-x64.AppImage
           ```
 
-          Si FUSE est indisponible, ajoutez `--appimage-extract-and-run` à la commande de lancement.
+          Si FUSE est indisponible, ajoutez `--appimage-extract-and-run` à la commande de lancement. Sur un système minimal, la bibliothèque graphique `libEGL.so.1` est nécessaire (paquet `libegl1` sous Ubuntu).
 
           **Paquet Debian/Ubuntu** — Depuis le même dossier, installez l’application puis lancez « Sillage Test Linux » depuis le menu ou avec la seconde commande.
 
