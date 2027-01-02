@@ -85,7 +85,8 @@ it("conserve secours, jours, semaines et mois distincts en plus des points manue
     ).size,
   ).toBe(500);
   expect(filterTabs("Romancier")).toContain(8);
-  expect(filterTabs("Expert")).toHaveLength(9);
+  expect(filterTabs("Expert")).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  expect(filterTabs("Interprète")).toEqual([9, 7, 8]);
 });
 it("un choix de modèle par usage ne transporte pas la confiance du réseau", () => {
   const cfg = sessionAccess(

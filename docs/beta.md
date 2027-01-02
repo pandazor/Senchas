@@ -1,4 +1,4 @@
-# Sillage 0.23.0 bêta 1 · Les guerres de la couronne de Dûr
+# Sillage 0.24.0 bêta 1 · Les mille vies de Dûr
 
 Bienvenue dans la première bêta de Sillage destinée aux testeurs. Vous pouvez écrire un roman, explorer les relations d’un univers, essayer les voix de personnages et faire évoluer leurs familles pendant mille ans. L’atelier fonctionne hors ligne avec cinq exemples et six parcours de démarrage.
 
@@ -8,15 +8,17 @@ Cette version est en cours de test local. Les noms ci-dessous servent à identif
 
 | Usage | Fichier |
 |---|---|
-| Installer sous Windows x64 | Sillage-0.23.0-beta.1-Windows-x64.exe |
-| Essayer sous Windows x64 sans installateur | Sillage-0.23.0-beta.1-Windows-portable.zip |
-| Essayer sous Linux x64 | Sillage-0.23.0-beta.1-Linux-x64.AppImage |
-| Installer sous Debian ou une distribution compatible | Sillage-0.23.0-beta.1-Linux-x64.deb |
-| Utiliser le navigateur | Sillage-0.23.0-beta.1-Web-portable.zip |
+| Installer sous Windows x64 | Sillage-0.24.0-beta.1-Windows-x64.exe |
+| Essayer sous Windows x64 sans installateur | Sillage-0.24.0-beta.1-Windows-portable.zip |
+| Essayer sous Linux x64 | Sillage-0.24.0-beta.1-Linux-x64.AppImage |
+| Installer sous Debian ou une distribution compatible | Sillage-0.24.0-beta.1-Linux-x64.deb |
+| Utiliser le navigateur | Sillage-0.24.0-beta.1-Web-portable.zip |
 
 Pour vérifier un fichier, comparez son SHA-256 à la ligne correspondante de SHA256SUMS. Les sources de cette édition accompagnent les téléchargements dans Sources.zip. Le guide de test propose quatre parcours de 5 à 45 minutes.
 
 ## Un premier essai
+
+Dans **Incarnation**, choisissez **Incarner Iris**, puis **Écrire** et un destinataire. Préparez et confirmez la lettre. Réglez **Autonomie** sur C, laissez le relais automatique décoché puis cliquez sur **Jusqu’à la fin**. Vérifiez le partage du patrimoine et prenez le relais avec un autre personnage. À la réouverture, contrôlez son identité et son courrier.
 
 Ouvrez **Premiers pas → Simuler un monde**. Dans **Vie du monde**, choisissez de former les soignants, d’unir les quais ou de fermer le port. Le mode B vous laisse trancher les décisions majeures. Essayez aussi les trois réglages en C. Pendant le calcul, explorez d’autres espaces en lecture seule. **Examiner** vous rend la main. Le volet **Mémoire** permet de parcourir les époques.
 
@@ -30,7 +32,7 @@ Essayez ensuite **Les vendettas de Dûr** dans la colonne de gauche de Vie du mo
 
 ## Avant de changer de version
 
-Conservez l’ancienne installation et exportez votre travail en .sillage et en JSON. Sillage ouvre les formats 1 à 18. Activer la cour exige la version 0.23 et enregistre un point de sécurité. Activer les dynasties requiert la version 0.22 et crée un point de sécurité avant migration. Les anciennes simulations conservent leurs règles. Les simulations historiques classiques utilisent le format 15. Les variantes de projet et les vendettas utilisent le format 16 et nécessitent Sillage 0.21. Gardez votre copie pour les versions antérieures. L’ajout d’une simulation avec les héritages nécessite Sillage 0.20, même si le format du livre était déjà 15. Après ouverture, vérifiez le dernier texte et les images, attendez **Enregistré**, puis fermez et relancez. Pour passer entre le Web et le bureau, importez le fichier dans **Mes livres**.
+Conservez l’ancienne installation et exportez votre travail en .sillage et en JSON. Sillage ouvre les formats 1 à 19. Une incarnation crée un livre indépendant au format 19 qui demande Sillage 0.24. Activer la cour exige la version 0.23 et enregistre un point de sécurité. Activer les dynasties requiert la version 0.22 et crée un point de sécurité avant migration. Les anciennes simulations conservent leurs règles. Les simulations historiques classiques utilisent le format 15. Les variantes de projet et les vendettas utilisent le format 16 et nécessitent Sillage 0.21. Gardez votre copie pour les versions antérieures. L’ajout d’une simulation avec les héritages nécessite Sillage 0.20, même si le format du livre était déjà 15. Après ouverture, vérifiez le dernier texte et les images, attendez **Enregistré**, puis fermez et relancez. Pour passer entre le Web et le bureau, importez le fichier dans **Mes livres**.
 
 ## Limites de cette bêta
 

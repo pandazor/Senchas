@@ -621,17 +621,20 @@ const projectBase = z.strictObject({
       z.literal(16),
       z.literal(17),
       z.literal(18),
+      z.literal(19),
     ])
     .transform((n) =>
-      n === 18
-        ? (18 as const)
-        : n === 17
-          ? (17 as const)
-          : n === 16
-            ? (16 as const)
-            : n === 15
-              ? (15 as const)
-              : (14 as const),
+      n === 19
+        ? (19 as const)
+        : n === 18
+          ? (18 as const)
+          : n === 17
+            ? (17 as const)
+            : n === 16
+              ? (16 as const)
+              : n === 15
+                ? (15 as const)
+                : (14 as const),
     ),
   variant: z
     .object({ key: uid, title: str, point: str, at: z.int().nonnegative() })
@@ -864,8 +867,71 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       (b.format < 18 || from < w.dynasty!.since || from > w.tick)
     )
       fail("Activation de la cour incompatible avec ce livre");
+    const campaign = w.play;
+    if (
+      campaign &&
+      (b.format < 19 ||
+        !w.dynasty ||
+        campaign.since > w.tick ||
+        !w.society.generations)
+    )
+      fail("Incarnation incompatible avec ce livre");
+    let played = campaign?.founder;
+    const people = new Map<string, number>(),
+      deaths = new Set<string>();
+    if (campaign) {
+      for (const p of w.society.lives) {
+        people.set(p.who, p.born ?? 0);
+        if (p.died !== undefined && p.died <= campaign.since) deaths.add(p.who);
+      }
+      if (!w.society.houses.some((h) => h.id === campaign.home))
+        fail("Maison de départ inconnue");
+    }
     const cases = new Map<string, string>();
     for (const e of [...w.log, ...(w.pending ? [w.pending] : [])]) {
+      if (
+        campaign &&
+        e !== w.pending &&
+        e.kind !== "Auteur" &&
+        e.result === "Réussite"
+      ) {
+        const child = e.affair?.child;
+        if (child) people.set(child.who, e.tick);
+        if (e.act === "Décès" && e.affair) deaths.add(e.affair.subject);
+      }
+      if (e.lived) {
+        if (
+          (people.get(e.actor) ?? Infinity) > e.tick ||
+          (e.target && (people.get(e.target) ?? Infinity) > e.tick) ||
+          e.target === e.actor ||
+          e.act !== e.lived.verb
+        )
+          fail("Personne ou geste inconnu");
+        if (
+          !campaign ||
+          e.tick < campaign.since ||
+          !e.private ||
+          e.actor !== played ||
+          e.affair ||
+          e.plot ||
+          e.court ||
+          e.dyn ||
+          e.saga
+        )
+          fail("Acte personnel incompatible");
+        if (e.lived.verb === "Relais") {
+          if (
+            !e.target ||
+            !deaths.has(e.actor) ||
+            deaths.has(e.target) ||
+            e.target === played ||
+            e === w.pending ||
+            e.result !== "Réussite"
+          )
+            fail("Relais impossible");
+          played = e.target;
+        } else if (deaths.has(e.actor)) fail("Geste posthume");
+      }
       if (
         e.dyn &&
         (!w.dynasty ||
@@ -906,6 +972,8 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
       if (e.history?.feud && !cases.has(e.history.feud))
         fail("Cause familiale inconnue");
     }
+    if (campaign && (people.get(campaign.founder) ?? Infinity) > campaign.since)
+      fail("Personnage initial inconnu");
     ids(w.places);
     ids(w.signals);
     ids(w.actions);
@@ -964,6 +1032,7 @@ export const bookSchema = projectBase.superRefine((b, ctx) => {
     if (
       w.pending &&
       !w.pending.affair &&
+      !w.pending.lived &&
       !w.pending.plot &&
       !w.pending.saga &&
       (!cards.has(w.pending.actor) ||

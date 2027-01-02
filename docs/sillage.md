@@ -2,9 +2,59 @@
 
 [Accueil](../README.md) · [Guide de démarrage](../atelier/LISEZ-MOI.txt) · [Scènes de démonstration](../examples/galaxtrein/intrigues.json)
 
-## Versions bureau et Web portable 0.23.0 bêta 1
+## Versions bureau et Web portable 0.24.0 bêta 1
 
 Le [guide de distribution](distribution.md) couvre les téléchargements, la migration depuis le Web, les points de restauration, les profils et les essais sur plusieurs systèmes. Les simulations historiques classiques utilisent le format 15. Les vendettas et les variantes indépendantes demandent au minimum le format 16. Les dynasties utilisent le format 17 et la cour le format 18. Les projets 0.18 restent au format 14 tant que vous n’ajoutez pas de simulation historique. La plume ouvre la bibliothèque. **Mes livres → Ouvrir un fichier** accepte les anciens JSON et les archives .sillage. Chaque import crée une copie.
+
+## Les mille vies de Dûr
+
+### 45.1 · Commencer une vie
+
+Le profil **Interprète** donne accès à Incarnation, Vie du monde et Manuscrit. Le profil **Expert** garde tous les espaces. Dans **Incarnation**, choisissez **Iris** pour défendre votre place face à Soren, **Noé** pour relever la branche de sa mère ou **Alix** pour partir sans fortune. Les trois livres commencent en B sous un climat équilibré.
+
+**Commencer une autre vie** permet de créer un personnage, de naître dans une famille disponible, de partir d’une fiche du livre ou de rejoindre un monde avec une personne déjà en vie. Un nouveau foyer sans famille disponible peut commencer avec un parent nommé Camille. Les nouveaux personnages commencent au premier jour. Dans un monde déjà avancé, terminez d’abord la décision en cours et activez les générations. Une simulation arrivée au dernier jour est prolongée de cent ans sur la copie.
+
+Chaque départ crée un livre séparé au format 19 qui demande Sillage 0.24. L’original reste disponible dans la bibliothèque. Exportez le livre complet pour conserver les choix en attente, les secrets et la chaîne des personnages joués.
+
+### 45.2 · Adopter son regard
+
+**Mon journal** distingue nouvelles, courrier et souvenirs privés. Une lettre se retrouve chez ses deux correspondants. Une confidence reste entre la personne qui la formule et celle qui la reçoit. Un journal intime reste personnel. Les informations de la cour dépendent des témoins. Le point de vue limite la lecture dans Incarnation. L’auteur peut ouvrir les coulisses et les autres espaces pour consulter les archives.
+
+### 45.3 · Proposer et confirmer
+
+Dans **Mon prochain geste**, choisissez une activité, un destinataire si nécessaire et le texte du message. **Préparer mon geste** donne un aperçu. Confirmez ou refusez. La décision occupe un pas de simulation. Une action confirmée produit ses effets puis réserve votre temps. **Finir mon activité** fait avancer le monde jusqu’à votre prochaine disponibilité, sauf interruption.
+
+Les études sont gratuites avant la majorité. Le travail fournit des pièces et fatigue. Le repos restaure la santé. Une patrouille demande un engagement et dix points de compétence. Les sentiments des proches comptent pour les réponses. Les unions, adoptions, testaments et gestes de cour suivent les règles des dynasties. L’enquête peut retrouver une trace publique. Les secrets ne deviennent pas consultables sur simple demande.
+
+**Intention libre** est facultative. Connectez LM Studio dans ce volet, saisissez une intention et vérifiez le texte avant l’envoi. Le modèle reçoit le texte saisi et les noms des actions. Il suggère un libellé. Seul un geste proposé par Sillage et confirmé par vous peut modifier le livre. Le reste de la simulation fonctionne hors ligne.
+
+### 45.4 · Avancer le temps
+
+Les étapes de la vie suivent la majorité et la longévité du peuple. Observez santé, fortune, influence et réputation. Avancez par jour, mois ou année selon le calendrier, cherchez le prochain événement personnel ou choisissez **Jusqu’à la fin**.
+
+| Mode | Ce que vous décidez |
+|---|---|
+| A | Chaque initiative personnelle proposée attend votre réponse. |
+| B · par défaut | Le personnage gère sa routine. Les grandes initiatives personnelles et certains engagements familiaux ou politiques vous reviennent. |
+| C | Le personnage agit librement. Le relais après décès reste manuel tant que vous ne cochez pas l’option. |
+
+Les autres personnages et maisons continuent à décider de leur côté. Pour laisser passer plusieurs générations, choisissez **C**, cochez **Relais automatique au décès**, puis **Jusqu’à la fin**. Utilisez **Examiner** pour reprendre la main. Le passage à A ou B dans Incarnation désactive le relais automatique.
+
+### 46.1 · Préparer la relève
+
+Choisissez un proche plus jeune. **Prendre sous son aile** en fait un protégé et **Former** augmente ses compétences. Une leçon, une lettre et une confidence peuvent modifier la vie suivante. Une adoption légale suit les règles familiales. Une protection seule ne confère aucun titre.
+
+### 46.2 · Changer de personnage
+
+Au décès, lisez le bilan et le partage du patrimoine. Vous pouvez incarner un enfant, une personne adoptée, un petit-enfant, un protégé, un conjoint ou un autre membre du monde, y compris quelqu’un qui a perdu le titre. L’ordre automatique privilégie les enfants, puis les générations suivantes et les proches. Sans proche disponible, il peut rejoindre une autre maison. Sans candidat, la simulation s’arrête. Un enfant reste soumis aux limites de son âge et aux règles de régence.
+
+### 46.3 · Conserver le récit
+
+Le personnage qui prend le relais conserve son âge, ses biens, ses liens, ses leçons et sa correspondance. Les anciennes vies se relisent dans **Coulisses de l’auteur**. Dans **Récit**, exportez une vie en Markdown ou ajoutez-la comme tome au manuscrit. Les chapitres sont constitués à partir des événements disponibles. Ils peuvent révéler des confidences. Vérifiez le texte avant de le partager.
+
+### 46.4 · Rejouer le millénaire
+
+Pour reprendre en cours de route, importez le fichier de l’an 500 dans **Mes livres → Ouvrir un fichier**, puis choisissez B pour intervenir. Les fichiers de l’an 1 000 ouvrent le bilan final. Le bouton **Autre départ** crée un livre indépendant. Pour bifurquer sans perdre la suite d’un projet, utilisez les variantes de sauvegarde.
 
 ## Les guerres de la couronne de Dûr
 

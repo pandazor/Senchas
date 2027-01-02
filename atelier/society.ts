@@ -285,6 +285,19 @@ function connect(s: State, l: Pact) {
   s.links.push(l);
 }
 export function applyAffair(s: State, e: Incident, historical = false) {
+  if (e.lived && valid(e)) {
+    const d = e.lived,
+      p = citizen(s, e.actor),
+      q = citizen(s, e.target);
+    if (p) p.wealth = Math.max(0, p.wealth + d.money);
+    if (q && d.verb === "Faire un don") q.wealth += 5;
+    const h = s.houses.find((g) => g.id === d.home);
+    const m = h?.members.find((x) => x.who === e.actor);
+    if (m) m.influence = norm(m.influence + d.influence);
+    if (q && d.lesson)
+      q.education = "Formation auprès de " + (p?.name || "son mentor");
+    return;
+  }
   const a = e.affair;
   if (!a || !valid(e)) return;
   const h = s.houses.find((h) => h.id === a.house),
@@ -559,7 +572,7 @@ export function snapshot(w: World, t = w.tick): State {
   offspring.set(s, families);
   census.set(s, new Map(lives.map((l) => [l.who, l])));
   for (const e of w.log)
-    if (e.tick < through && e.affair)
+    if (e.tick < through && (e.affair || e.lived))
       applyAffair(s, e, !!w.era && e.tick >= w.era.since);
   for (const h of s.houses)
     h.records = h.records.filter((r) => r.since <= through);

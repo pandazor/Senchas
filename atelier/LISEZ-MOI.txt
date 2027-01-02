@@ -1,4 +1,4 @@
-SILLAGE 0.23.0 bêta 1   •   Atelier narratif hors ligne
+SILLAGE 0.24.0 bêta 1   •   Atelier narratif hors ligne
 
 PREMIÈRE OUVERTURE
 • Windows x64, lancez l’installateur ou extrayez le ZIP Windows complet
@@ -23,6 +23,13 @@ la main. Attendez Enregistré avant de fermer l’atelier.
 Dans Aide et diagnostic, la vérification des versions sur GitHub reste
 facultative. Le téléchargement est manuel. Le fichier Guide-beta.md
 contient le parcours de test et les questions pour les premiers lecteurs.
+
+LES MILLE VIES DE DÛR
+Ouvrez Incarnation avec le profil Expert ou Interprète. Choisissez Iris,
+Noé ou Alix. Chaque départ crée un livre séparé. Le mode B délègue
+la routine. Pour traverser mille ans en C, cochez Relais automatique
+au décès puis choisissez Jusqu’à la fin. Sinon vous choisissez le relais.
+Les coulisses de l’auteur et le récit exporté contiennent des secrets.
 
 LES GUERRES DE LA COURONNE DE DÛR
 Dans Vie du monde, choisissez Les trois héritiers et ouvrez les guerres.
@@ -63,7 +70,8 @@ REPRENDRE UN PROJET EXISTANT
    L’application de bureau a sa propre bibliothèque. Pour passer de l’une
    à l’autre, choisissez Mes livres → Ouvrir un fichier puis votre JSON.
 3. Vérifiez le dernier texte et les annotations. Enregistrez une copie
-   .sillage sur un deuxième support. Les formats JSON 1 à 18 sont acceptés.
+   .sillage sur un deuxième support. Les formats JSON 1 à 19 sont acceptés.
+   Une incarnation exige la version 0.24 et laisse le livre source intact.
    Les vendettas et les variantes indépendantes demandent au moins le format 16.
    Les guerres de la couronne utilisent le format 18. Gardez une copie pour 0.22.
    Les dynasties utilisent le format 17. Gardez une copie pour 0.21.

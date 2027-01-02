@@ -87,7 +87,7 @@ export function openCourt(b: Book, w: World) {
     if (!slots({ ...w, end })) return false;
     w.end = end;
   }
-  b.format = 18;
+  if (b.format < 18) b.format = 18;
   w.dynasty!.court = w.tick;
   w.mode = w.plots.creation = w.saga.director = "B";
   return true;

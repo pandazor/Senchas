@@ -1,6 +1,7 @@
 import { Notice } from "./Help";
 import { interrupted, flagPending, updates } from "./beta";
-import { Journey, type Job } from "./Journey";
+import { Incarnation } from "./Incarnation";
+import { Journey, type Job, type Launch } from "./Journey";
 import { attach } from "./passage";
 import { arbitrationBook } from "./world";
 import { crowns, crownWars } from "./crowns";
@@ -360,7 +361,13 @@ function App({
         if (book) {
           if (active && head.current === doc) {
             choose(newDoc(book));
-            go(book.manuscript.pages.length ? 8 : 0);
+            go(
+              book.worlds.some((w) => w.play)
+                ? 9
+                : book.manuscript.pages.length
+                  ? 8
+                  : 0,
+            );
           } else
             notice(
               "Enregistrement en cours. Rouvrez le fichier via la bibliothèque.",
@@ -663,12 +670,34 @@ function App({
     );
   }
   function navigate(i: number) {
+    if (
+      tab === 9 &&
+      i !== 9 &&
+      book.worlds.some((w) => w.play) &&
+      !window.confirm(
+        "Les espaces d’auteur peuvent révéler les secrets des autres personnages. Quitter le point de vue du personnage ?",
+      )
+    )
+      return;
     stage(undefined);
     start("");
     fromSaga("");
     go(i);
     toggle(false);
   }
+  const runJourney: Launch["start"] = (r) => {
+    if (locked()) return;
+    const start = () => {
+      working.current = true;
+      locate(r.path);
+      explain("");
+      launch({ ...r, book });
+    };
+    const w = book.worlds.find((w) => w.path === r.path);
+    if (w && r.end - w.tick >= 365 && !r.seek)
+      safeguard("Avant simulation · " + (w.tick + 1) + " → " + r.end, start);
+    else start();
+  };
   const active = book.scenes.find((s) => s.id === scene) || book.scenes[0];
   const activeCfg = useMemo(
     () =>
@@ -676,7 +705,7 @@ function App({
         cfg,
         tab === 5
           ? "table"
-          : tab === 7
+          : tab === 7 || tab === 9
             ? "simulation"
             : tab === 8
               ? "ecriture"
@@ -719,7 +748,9 @@ function App({
         <nav aria-label="Espaces de travail">
           {tabs.map(
             ({ title: t, icon: Icon, task }, i) =>
-              (settings.tabs.includes(i) || i === tab) && (
+              (settings.tabs.includes(i) ||
+                i === tab ||
+                (i === 9 && book.worlds.some((w) => w.play))) && (
                 <button
                   key={t}
                   title={task}
@@ -875,7 +906,7 @@ function App({
                   : "",
             );
             if (error && saved && head.current === doc) setPending(false);
-            if (order === "Examiner") {
+            if (order === "Examiner" && tab !== 9) {
               locate(job.path);
               navigate(7);
             }
@@ -916,14 +947,16 @@ function App({
           }}
         />
       )}
-      <button
-        className="mobileToggle"
-        aria-expanded={panel}
-        onClick={() => toggle(!panel)}
-      >
-        <PanelLeft />
-        {panel ? "Retour" : tab === 8 ? "Plan du manuscrit" : "Bibliothèque"}
-      </button>
+      {tab !== 9 && (
+        <button
+          className="mobileToggle"
+          aria-expanded={panel}
+          onClick={() => toggle(!panel)}
+        >
+          <PanelLeft />
+          {panel ? "Retour" : tab === 8 ? "Plan du manuscrit" : "Bibliothèque"}
+        </button>
+      )}
       <NovelSource.Provider
         value={(path) => {
           navigate(8);
@@ -939,7 +972,18 @@ function App({
                 toggle(false);
             }}
           >
-            {tab === 8 ? (
+            {tab === 9 ? (
+              <Incarnation
+                {...data}
+                busy={!!job || !!guard}
+                start={runJourney}
+                open={(b) => {
+                  choose(newDoc(b));
+                  go(9);
+                }}
+                author={navigate}
+              />
+            ) : tab === 8 ? (
               <ManuscriptTab
                 goal={settings.goal}
                 id={page}
@@ -973,22 +1017,7 @@ function App({
                 journey={{
                   path: resultPath,
                   busy: !!job,
-                  start: (r) => {
-                    if (locked()) return;
-                    const start = () => {
-                      working.current = true;
-                      locate(r.path);
-                      explain("");
-                      launch({ ...r, book });
-                    };
-                    const w = book.worlds.find((w) => w.path === r.path);
-                    if (w && r.end - w.tick >= 365 && !r.seek)
-                      safeguard(
-                        "Avant simulation · " + (w.tick + 1) + " → " + r.end,
-                        start,
-                      );
-                    else start();
-                  },
+                  start: runJourney,
                   arbitrate:
                     saved && !loadError && !job
                       ? (path, tick, title) => {

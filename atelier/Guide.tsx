@@ -13,6 +13,7 @@ import {
   BookOpenText,
   FolderOpen,
   Radio,
+  Fingerprint,
   Compass,
 } from "lucide-react";
 import { Modal, matches } from "./ui";
@@ -82,6 +83,13 @@ export const tabs = [
     task: "Écrire et relire le roman",
     help: "Commencez un roman ou ouvrez Dûr · version longue. Sélectionnez une scène dans le plan. Le Lecteur virtuel réagit à la prose. La bible vous aide à suivre les fils du récit. Utilisez Étoffer pour enrichir une scène. Réviser ouvre le carnet, la carte de lecture et les variantes. Dans Éditer et publier, comparez les extraits de Dûr · édition imparfaite ou ouvrez Publication pour exporter l’édition définitive en EPUB.",
     keys: "livre tome chapitre relecture réécriture version révision profil intention fausse piste roman comparaison conséquences PDF Markdown Word exporter coécriture EPUB publier publication cohérence épreuve",
+  },
+  {
+    title: "Incarnation",
+    icon: Fingerprint,
+    task: "Vivre et transmettre une histoire",
+    help: "Commencez une vie sur une copie de votre livre ou essayez une des trois familles de Dûr. Une action proposée attend votre accord. En B, la routine suit son cours. En C, cochez le relais automatique pour traverser les générations. À votre décès, vous pouvez choisir un autre personnage indépendamment du titre.",
+    keys: "mille vies rôle jeu héritiers incarnation succession relais mémoire journal",
   },
 ] as const;
 const tools = [

@@ -2,6 +2,8 @@ import { it, expect } from "vitest";
 import { packBook, unpackBook } from "../atelier/portable";
 import { shift } from "../atelier/worldModel";
 import { enable, openCourt } from "../atelier/dynasty";
+import { lifeBook } from "../atelier/lifetimes";
+import { person, eligibleLives } from "../atelier/incarnation";
 import { voyage, decide } from "../atelier/world";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -41,6 +43,26 @@ for (const [i, f] of files.entries()) {
         src.equals(bytes),
       );
       const w = again.worlds[0];
+      if (env.PLAY && w?.society.generations && !w.pending && !w.play) {
+        const first = eligibleLives(w)[0];
+        if (first) {
+          const game = lifeBook(again, 0, { who: first.who }),
+            path = game.worlds[0];
+          const go = voyage(game, path, 365, false, 48);
+          while (!go().done) {}
+          const after = unpackBook(packBook(game)).worlds[0];
+          expect(after.tick > w.tick || !!after.pending).toBe(true);
+          expect(person(after).who).toBe(first.who);
+          expect(digest(after.log.slice(0, w.log.length))).toBe(digest(w.log));
+          expect(digest(again)).toBe(old);
+          console.log(
+            "Incarnation sur copie",
+            w.tick,
+            after.tick,
+            !!after.pending,
+          );
+        }
+      }
       if (w?.pending) {
         expect(w.pending).toEqual(b.worlds[0].pending);
         const t = w.tick;

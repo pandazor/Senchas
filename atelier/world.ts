@@ -4,6 +4,13 @@ import { prepareScars } from "./scars";
 import { imprints, initiativeBias } from "./scarMemory";
 import { annualSlot, historicAgenda, register } from "./horizons";
 import { citizen } from "./society";
+import {
+  personalTurn,
+  relayOptions,
+  takeOver,
+  concerns,
+  needsConsent,
+} from "./incarnation";
 import { indexed } from "./indexes";
 import { sagaAgenda, concludeSaga } from "./sagas";
 import { inherit } from "./relics";
@@ -176,6 +183,7 @@ function pastWorld(w: World, tick: number) {
     else copy.era.stories = copy.era.stories.filter((t) => t.at <= copy.tick);
   }
   if (copy.dynasty && copy.dynasty.since > copy.tick) delete copy.dynasty;
+  if (copy.play && copy.play.since > copy.tick) delete copy.play;
   if (copy.dynasty?.court !== undefined && copy.dynasty.court > copy.tick)
     delete copy.dynasty.court;
   return copy;
@@ -390,7 +398,7 @@ function commit(
     if (e.saga) concludeSaga(b, w, e);
     else if (e.plot) concludePlot(b, w, e);
     else if (e.affair) conclude(b, w, e);
-    else progress(b, w, e);
+    else if (!e.lived) progress(b, w, e);
   }
   w.log.push(e);
   w.tick++;
@@ -955,6 +963,28 @@ function* simulate(
       yield state;
       checkpoint = w.tick + quantum;
     }
+    if (state && w.play) {
+      state.tick = w.tick;
+      state.at = dayAt(w);
+      const turn = personalTurn(w, state);
+      if (turn === "death") {
+        if (w.mode !== "C" || !w.play.auto) return;
+        const heir = relayOptions(w, state)[0];
+        if (!heir || !takeOver(w, heir.who, state, true)) return;
+        if (untilEvent) return;
+        continue;
+      }
+      if (turn) {
+        if (w.mode === "A" || (w.mode === "B" && turn.major)) {
+          w.pending = turn;
+          return;
+        }
+        commit(b, w, turn, state);
+        applyAffair(state, turn);
+        if (untilEvent && turn.major) return;
+        continue;
+      }
+    }
     const e =
       (state &&
         ((w.dynasty && dynastyAgenda(b, w, state)) ||
@@ -1023,22 +1053,29 @@ function* simulate(
           modes.push(p.mode);
     }
     if (
-      (e.saga && e.saga.stage !== "Décision" && w.saga.director === "B") ||
-      (w.saga.enabled &&
-        e.affair?.child &&
-        e.affair.automatic &&
-        ["Adoption", "Recrutement"].includes(e.act) &&
-        w.plots.creation === "B") ||
-      (e.plot?.hire && w.plots.creation === "B") ||
-      modes.includes("A") ||
-      (e.major && modes.includes("B"))
+      w.play
+        ? needsConsent(w, e)
+        : (e.saga && e.saga.stage !== "Décision" && w.saga.director === "B") ||
+          (w.saga.enabled &&
+            e.affair?.child &&
+            e.affair.automatic &&
+            ["Adoption", "Recrutement"].includes(e.act) &&
+            w.plots.creation === "B") ||
+          (e.plot?.hire && w.plots.creation === "B") ||
+          modes.includes("A") ||
+          (e.major && modes.includes("B"))
     ) {
       w.pending = e;
       return;
     }
     commit(b, w, e, state);
     if (state && e.affair) applyAffair(state, e, !!w.era);
-    if (untilEvent || (e.major && w.pauseMajor)) return;
+    if (
+      w.play
+        ? (untilEvent || w.pauseMajor) && concerns(w, e)
+        : untilEvent || (e.major && w.pauseMajor)
+    )
+      return;
     if (
       w.tick < end &&
       (e.plot ||

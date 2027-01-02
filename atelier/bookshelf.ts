@@ -5,19 +5,26 @@ import { open, type Document } from "./storage";
 import { words } from "./manuscript";
 
 const n = z.int().min(1).max(120);
-const schema = z.object({
-  updates: z.boolean().default(false),
-  profile: z.string().default("Expert"),
-  tabs: z.array(z.int().min(0).max(8)).min(1).default(filterTabs("Expert")),
-  star: z.array(z.string()).default([]),
-  archived: z.array(z.string()).default([]),
-  limits: z
-    .object({ minutes: n, recent: n, days: n, weeks: n, months: n })
-    .default(defaults),
-  goal: z.int().min(0).max(10000000).default(0),
-});
+const schema = z
+  .object({
+    updates: z.boolean().default(false),
+    profile: z.string().default("Expert"),
+    tabs: z.array(z.int().min(0).max(9)).min(1).default(filterTabs("Expert")),
+    star: z.array(z.string()).default([]),
+    archived: z.array(z.string()).default([]),
+    limits: z
+      .object({ minutes: n, recent: n, days: n, weeks: n, months: n })
+      .default(defaults),
+    goal: z.int().min(0).max(10000000).default(0),
+  })
+  .transform((p) =>
+    p.profile === "Expert" && !p.tabs.includes(9)
+      ? { ...p, tabs: [...p.tabs, 9] }
+      : p,
+  );
 export type Prefs = z.infer<typeof schema>;
 export function startingTab(book: Book, tabs: number[]) {
+  if (book.worlds.some((w) => w.play)) return 9;
   // Un roman sans scène de jeu doit retrouver ses pages en profil Expert.
   if (
     tabs[0] === 0 &&

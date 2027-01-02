@@ -98,6 +98,10 @@ Le [workflow de distribution](../.github/workflows/distribution.yml) se déclenc
 
 ## Essais sur mille ans
 
+### Développement 0.24 · Les mille vies de Dûr
+
+[Incarnation, transmission et reprise](sillage.md#les-mille-vies-de-dûr). Le format 19 est réservé aux livres contenant une incarnation. Les commandes `npm run test:lives` et `npm run test:lives:browser` vérifient les trois départs et le relais. Pour tester une migration sans changer les originaux, définissez `RESUME_FOLDER` sur un répertoire de copies et `PLAY=1` avant la commande de reprise ci-dessous. Les exemples de simulation longue ne font pas partie des paquets publics.
+
 ### Développement 0.23 · Les guerres de la couronne de Dûr
 
 [Incarner un personnage et comparer les points de vue](sillage.md#les-guerres-de-la-couronne-de-dûr). Le format 18 est facultatif. Pour éprouver un ancien livre, indiquez avec `RESUME_FOLDER` un dossier de copies locales et lancez `npx --no-install vitest run checks/resume.test.ts`. L’essai utilise la mémoire et laisse les fichiers intacts.

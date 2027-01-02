@@ -1,3 +1,4 @@
+import { roles, lived } from "./incarnationModel";
 import { courtEvent } from "./courtModel";
 import { dynasty, dyn } from "./dynastyModel";
 import { caseFile } from "./feudModel";
@@ -153,6 +154,7 @@ const news = z.object({
 const line = z.object({ speaker: key, text });
 export type Speech = z.infer<typeof line>;
 export const event = z.object({
+  lived: lived.optional(),
   history: historicalStep.optional(),
   dyn: dyn.optional(),
   court: courtEvent.optional(),
@@ -211,6 +213,7 @@ export const event = z.object({
 });
 export type Incident = z.infer<typeof event>;
 export const worldSchema = z.object({
+  play: roles.optional(),
   dynasty: dynasty.optional(),
   era: era.optional(),
   saga: sagaSettings.prefault({}),

@@ -81,7 +81,7 @@ try {
   await click("Fermer");
   for (const width of [1920, 1440, 1280, 1024, 840, 768, 690, 390, 320]) {
     await page.setViewportSize({ width, height: 800 });
-    await expect(page.locator("nav button")).toHaveCount(9);
+    await expect(page.locator("nav button")).toHaveCount(10);
     expect(
       await page
         .locator("nav button")
@@ -107,6 +107,7 @@ try {
     0,
   );
   await click("Fermer");
+  await page.locator("nav").getByRole("button", { name: "Manuscrit" }).click();
   await click("Lecteur virtuel");
   await click("Chapitre précédent");
   expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(

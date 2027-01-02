@@ -1,0 +1,379 @@
+.lvSpace {
+  grid-column: 1/-1;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  background:
+    radial-gradient(ellipse at 50% 0, #1d273b80, transparent 58%), #101521;
+}
+.lvSpace fieldset {
+  margin: 0 auto;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.lvSpace .lvShell {
+  width: min(1240px, 94%);
+  padding: 24px 0 90px;
+}
+.lvSpace h1,
+.lvSpace h2,
+.lvDate strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+.lvSpace h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.18em 0;
+}
+.lvSpace h2 {
+  font-size: 1.54rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lvSpace p {
+  line-height: 1.6;
+  color: #bac5d8;
+  overflow-wrap: anywhere;
+}
+.lvSpace small,
+.lvHead span {
+  color: var(--dim);
+}
+.lvBar,
+.lvHead,
+.lvRow,
+.lvFoot,
+.lvPerson,
+.lvTime fieldset,
+.lvBar span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lvBar,
+.lvHead,
+.lvPerson {
+  justify-content: space-between;
+}
+.lvBar {
+  border-bottom: 1px solid var(--rule);
+  padding: 0 0 16px;
+}
+.lvBar span {
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+.lvHeading {
+  padding: clamp(20px, 4vw, 52px) 0 30px;
+  text-align: center;
+}
+.lvHeading p {
+  max-width: 640px;
+  margin: auto;
+}
+.lvKicker {
+  font-size: 0.77rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.lvTales,
+.lvMetrics,
+.lvColumns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.lvTale,
+.lvBox,
+.lvMetrics > div {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 14px;
+}
+.lvTale {
+  --accent: #f0c37f;
+  --wash: #62462e;
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    radial-gradient(ellipse 100% 80% at 50% -10%, var(--wash), transparent),
+    linear-gradient(180deg, #1b2232, #151d2b);
+  border-color: color-mix(in srgb, var(--accent) 25%, #151d2b);
+}
+.lvT1 {
+  --accent: #bfaff1;
+  --wash: #453860;
+}
+.lvT2 {
+  --accent: #80d2bc;
+  --wash: #214f52;
+}
+.lvTale::before,
+.lvTale::after {
+  content: "";
+  position: absolute;
+  top: -126px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0.21;
+  pointer-events: none;
+}
+.lvTale::before {
+  left: -68px;
+  box-shadow:
+    0 0 0 7px var(--panel),
+    0 0 0 8px var(--accent);
+}
+.lvTale::after {
+  right: -68px;
+  box-shadow:
+    0 0 0 7px var(--panel),
+    0 0 0 8px var(--accent);
+}
+.lvSeal {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: #1118268c;
+  outline: 1px solid #ffffff22;
+  outline-offset: 5px;
+  margin: 6px auto 18px;
+}
+.lvSeal svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.45;
+}
+.lvTale .lvKicker {
+  color: var(--accent);
+}
+.lvTale p {
+  flex: 1;
+  margin-bottom: 12px;
+}
+.lvTale button {
+  background: var(--accent);
+  color: var(--blue);
+  justify-content: space-between;
+  padding: 11px 16px;
+  font-weight: 600;
+}
+.lvFoot {
+  color: var(--dim);
+  font-size: 0.9rem;
+  justify-content: center;
+  margin: 20px auto 30px;
+}
+.lvFoot svg,
+.lvBox h2 svg,
+.lvMetrics svg {
+  color: var(--gold);
+}
+.lvBox {
+  padding: clamp(16px, 2vw, 25px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.lvRow label,
+.lvSpace .lvRow h2 {
+  flex: 1 1 152px;
+}
+.lvSpace label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: #bdc7da;
+  gap: 6px;
+}
+.lvSpace select,
+.lvSpace textarea,
+.lvSpace input:not([type="checkbox"]) {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+}
+.lvSpace textarea {
+  min-height: 66px;
+}
+.lvSpace [role="alert"] {
+  color: #ffb79b;
+}
+.lvHead {
+  padding: 24px 2px;
+}
+.lvHead span {
+  font-size: 0.64em;
+}
+.lvDate {
+  text-align: right;
+}
+.lvDate strong {
+  color: var(--gold);
+  font-size: 1.85rem;
+}
+.lvDate small,
+.lvPerson small {
+  display: block;
+}
+.lvIntro {
+  margin-bottom: 20px;
+  padding-left: 17px;
+  border-left: 2px solid var(--gold);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+.lvMetrics {
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 18px;
+}
+.lvMetrics > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 20px;
+}
+.lvMetrics svg {
+  width: 21px;
+  height: 21px;
+}
+.lvMetrics strong {
+  display: block;
+  font-size: 1.28rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.lvColumns {
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.lvStack {
+  display: grid;
+  gap: 18px;
+}
+.lvTime fieldset {
+  width: 100%;
+  gap: 8px;
+}
+.lvTime p,
+.lvSpace .lvCheck {
+  font-size: 0.92rem;
+}
+.lvSpace .lvCheck {
+  flex-direction: row;
+  align-items: center;
+  color: var(--teal);
+}
+.lvSpace details {
+  background: none;
+  border: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+.lvSpace details[open] > *:not(summary) {
+  margin: 12px 0;
+}
+.lvSpace details summary {
+  padding: 12px 0 0;
+  margin: 0;
+  color: var(--gold);
+  cursor: pointer;
+}
+.lvSpace details svg {
+  vertical-align: middle;
+}
+.lvSpace pre,
+.lvText {
+  max-height: 300px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.lvDecision {
+  background: linear-gradient(110deg, #28283a, #1b2231);
+  border-color: #89714e;
+}
+.lvLog .lvRow select {
+  width: auto;
+}
+.lvEntry,
+.lvPerson {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.lvEntry small,
+.lvPerson strong {
+  color: var(--teal);
+}
+.lvEntry p {
+  margin: 5px 0;
+  white-space: pre-wrap;
+}
+.lvEntry p:first-of-type {
+  color: var(--ink);
+}
+@media (max-width: 900px) {
+  .lvTale {
+    padding: 16px;
+  }
+  .lvTales,
+  .lvMetrics,
+  .lvColumns {
+    gap: 12px;
+  }
+  .lvMetrics > div {
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .lvTales,
+  .lvColumns {
+    grid-template-columns: 1fr;
+  }
+  .lvMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lvDate {
+    text-align: left;
+  }
+  .lvSpace .lvShell {
+    padding-top: 12px;
+  }
+  .lvSpace .lvBar {
+    padding-bottom: 10px;
+  }
+  .lvSeal {
+    margin: 3px auto 8px;
+  }
+  .lvTime fieldset button {
+    flex: auto;
+  }
+}
+.lvTime .lvRow h2 {
+  flex: 0 1 auto;
+}
+.lvTime .lvRow label {
+  flex: 1 1 232px;
+}
+.lvBox .lvRow button {
+  max-width: 100%;
+}

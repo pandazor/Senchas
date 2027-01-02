@@ -1,6 +1,13 @@
 # Versions de Sillage
 
-## 0.23.0 bêta 1 · En développement
+## 0.24.0 bêta 1 · En développement
+
+- Le nouvel espace Incarnation permet de jouer un personnage, de sa jeunesse à son décès, et de transmettre le récit à un proche. L’héritage des biens et le choix de la prochaine vie sont indépendants.
+- Iris, Noé et Alix ouvrent trois parcours de mille ans sous un climat équilibré. Le mode B attend les choix importants. Le mode C propose un relais automatique facultatif.
+- Le journal, la correspondance et les témoignages peuvent rejoindre le manuscrit ou être exportés en Markdown.
+- Le format 19 concerne les livres avec incarnation. Les anciennes simulations se rouvrent avec leurs réglages. Le départ depuis un projet crée une copie.
+
+## 0.23.0 bêta 1 · Les guerres de la couronne
 
 - La salle des prétendants distingue les droits de succession des soutiens politiques. Un personnage peut proclamer un candidat extérieur, le financer en secret ou rompre son serment.
 - Les complots laissent des indices. Un conseil peut négocier, se diviser et mener une guerre de succession. Les familles peuvent ensuite contester la version officielle d’une trahison.

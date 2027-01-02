@@ -1,7 +1,7 @@
 # Senchas
 Atelier de création narrative pour écrivains et créateurs de jeux. Tracez la chronologie de vos récits et les ramifications de vos quêtes selon les choix du joueur. Connectez un LLM via LM Studio pour faire dialoguer vos personnages entre eux ou avec le joueur, selon leur vécu, leurs relations et ce qu’ils savent.
 
-## Sillage 0.23.0 bêta 1 · développement
+## Sillage 0.24.0 bêta 1 · développement
 
 **[Installer Sillage, reprendre un projet et le sauvegarder](docs/distribution.md)** · [Essais de 5 à 45 minutes](docs/essai-beta.md) · [Nouveautés](CHANGELOG.md)
 
@@ -10,6 +10,10 @@ La version bureau est prévue pour Windows x64 (installateur et ZIP) et Linux x6
 [Guide d’utilisation](docs/sillage.md) · [Connexion à LM Studio](docs/distribution.md#ia-facultative) · [Notes de bêta](docs/beta.md)
 
 Senchas contient les sources de **Sillage**. Le jeu et LM Studio sont facultatifs. Les paquets destinés aux lecteurs proposent cinq exemples indépendants. Le catalogue du jeu reste réservé à la construction de développement.
+
+### Les mille vies de Dûr
+
+Ouvrez **Incarnation** en profil **Expert** ou **Interprète**. Commencez avec Iris, Noé ou Alix sur un livre indépendant. En B, vous décidez aux moments clés. Pour suivre plusieurs générations en C, cochez **Relais automatique au décès** et choisissez **Jusqu’à la fin**. [Jouer une vie et préparer la relève](docs/sillage.md#les-mille-vies-de-dûr).
 
 ### Les guerres de la couronne de Dûr
 
@@ -60,12 +64,13 @@ npm run build
 
 Ouvrir `build/atelier/Sillage.html`. Sous Linux, `./Atelier.sh` ouvre ce fichier ou le construit s’il manque. Après une modification, utiliser `./Atelier.sh --build`.
 
-Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.23.0-beta.1-Web-portable.zip`.
+Pour fabriquer le paquet portable avec Python 3, exécuter `npm run package`. Sous Windows, si Python est accessible via `py`, exécuter `npm run build`, puis `py -3 atelier/package.py`. Le résultat se trouve dans `build/public/Sillage-0.24.0-beta.1-Web-portable.zip`.
 
 Pour le bureau, suivez les [étapes de construction Tauri](docs/distribution.md#compilation). La commande de développement qui ouvre le HTML existant garde son emplacement.
 
 ### Vérifier l’atelier
 
+- `npm run test:lives` vérifie les trois millénaires, réouvre chaque livre à 500 et 1 000 ans et contrôle les relais. Définissez `OUT` pour enregistrer ces six archives. Après compilation, `npm run test:lives:browser` teste le jeu et la reprise hors ligne.
 - Après compilation, `npm run test:portable` contrôle les sauvegardes, la restauration, un fichier tronqué et le démarrage hors ligne. La variable `SILLAGE_PREVIOUS` peut pointer vers le HTML 0.17.0 bêta 1 pour exercer la reprise.
 - `npm run test:beta` contrôle le guide, le diagnostic, la vérification des versions simulée et la reprise de Dûr.
 - `npm run test:millennium` simule trois histoires en mode C. Pour garder les trois fichiers finaux, donner à la variable d’environnement `OUT` le chemin d’un dossier vide existant.

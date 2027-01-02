@@ -214,6 +214,7 @@ export const profiles: Record<string, number[]> = {
   "Scénariste de jeux": [0, 1, 2, 3, 4, 5],
   Expérimentateur: [6, 4, 5, 7],
   Historien: [3, 1, 2, 6, 5],
-  Expert: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+  Interprète: [9, 7, 8],
+  Expert: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 };
 export const filterTabs = (name: string) => profiles[name] || profiles.Expert;
