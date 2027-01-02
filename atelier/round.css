@@ -1,0 +1,266 @@
+.roomHome {
+  background: radial-gradient(ellipse at 50% 34%, #21293a, transparent 58%);
+  overflow: auto;
+}
+.roomHome p {
+  max-width: 530px;
+}
+.roomHome .row {
+  justify-content: center;
+}
+.round .bar {
+  padding-block: 16px;
+}
+.round .bar h1 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.roomNav button[aria-pressed="true"] {
+  background: #e5ba7717;
+  border-color: #e4bb752e;
+}
+.round .prep {
+  max-width: 1230px;
+}
+.seatGrid {
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.seatGrid article {
+  gap: 9px;
+}
+.invited {
+  border-top: 2px solid #80d2bc;
+}
+.roundBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(254px, 23vw, 370px);
+  min-height: 0;
+}
+.floor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.roomLog {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 0 clamp(12px, 2.1vw, 38px) 24px;
+}
+.roomLog .empty {
+  min-height: 100%;
+}
+.situation {
+  border-bottom: 1px solid var(--rule);
+  padding: 14px clamp(12px, 2.1vw, 38px);
+  max-height: 23%;
+  overflow: auto;
+  background: var(--blue);
+}
+.situation small {
+  color: var(--gold);
+}
+.roomLine {
+  max-width: 840px;
+  margin: 20px auto 0;
+  background: var(--panel);
+  border-radius: 4px 14px 14px 14px;
+  border: 1px solid var(--rule);
+  padding: 14px 19px;
+}
+.roomLine strong {
+  color: var(--gold);
+}
+.roomLine .avatar {
+  width: 26px;
+  height: 26px;
+}
+.roomLine summary,
+.participant summary {
+  font-size: 0.82rem;
+  padding-bottom: 0;
+  color: var(--teal);
+}
+.roomLine details {
+  font-size: 0.88rem;
+  color: #c1cdde;
+}
+.statement {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin-block: 8px 4px;
+}
+.roomLine.confidential {
+  background: #292339;
+  border-color: #57456f;
+}
+.roomLine.confidential strong {
+  color: #d5b9ef;
+}
+.roomLine.storyEvent {
+  background: #172326;
+  border-color: #2b4046;
+}
+.roomLine.storyEvent .statement {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+.wings {
+  border-left: 1px solid var(--rule);
+  padding: 18px 20px;
+  overflow: auto;
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wings > * {
+  flex-shrink: 0;
+}
+.participant {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+.participant button {
+  font-size: 0.82rem;
+  padding: 6px 9px;
+}
+.participant small {
+  display: block;
+}
+.transport {
+  border-top: 1px solid var(--rule);
+  padding: 10px 20px 20px;
+  background: var(--blue);
+}
+.transport .subtle {
+  font-size: 0.8rem;
+  padding: 6px;
+}
+.transport .row {
+  gap: 7px;
+}
+.transport .row + .row {
+  margin-top: 5px;
+}
+.transport .intervene {
+  color: var(--teal);
+  border-color: #497368;
+  background: #1a3033;
+  margin-left: auto;
+}
+.roomPayload {
+  max-height: 48vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.86rem;
+}
+.reviewTools {
+  display: grid;
+  gap: 10px;
+  padding-block: 14px;
+  border-block: 1px solid var(--rule);
+  background: #101521;
+  z-index: 1;
+}
+.gain {
+  color: var(--teal);
+}
+.bond {
+  padding-block: 10px;
+  border-top: 1px solid var(--rule);
+}
+.bond .row {
+  justify-content: space-between;
+}
+.excerpt {
+  gap: 3px;
+}
+@media (min-height: 780px) and (min-width: 1220px) {
+  .reviewTools {
+    position: sticky;
+    top: 0;
+  }
+}
+@media (max-width: 1380px) {
+  .transport button {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 1120px) {
+  .roundBody {
+    display: block;
+    overflow: auto;
+  }
+  .floor {
+    height: 100%;
+    min-height: 440px;
+  }
+  .wings {
+    border-top: 1px solid var(--rule);
+    padding-bottom: 38px;
+  }
+  .roomLog {
+    padding: 0 12px 12px;
+  }
+  .transport {
+    padding: 8px 12px;
+  }
+  .round .bar {
+    padding-block: 9px;
+  }
+}
+@media (max-width: 640px) {
+  .round .bar > .fill {
+    flex-basis: 100%;
+  }
+  .round .bar .roomNav {
+    gap: 5px;
+  }
+  .round .roomNav button {
+    padding: 7px;
+    font-size: 0.8rem;
+  }
+  .transport .intervene {
+    margin-left: 0;
+  }
+  .roomLine {
+    padding: 10px;
+    margin-top: 12px;
+  }
+  .transport .row {
+    gap: 5px;
+  }
+  .transport button {
+    padding: 7px;
+    font-size: 0.8rem;
+  }
+  .transport .subtle {
+    max-width: 45%;
+  }
+  .round .bar h1 {
+    -webkit-line-clamp: 1;
+  }
+  .roomHome {
+    justify-content: safe center;
+  }
+  .transport .row > .fill {
+    flex-basis: 45%;
+  }
+}
+@media (max-width: 420px) {
+  .situation {
+    font-size: 0.87rem;
+    padding: 8px 11px;
+    max-height: 30%;
+  }
+  .roomLine .statement {
+    font-size: 0.91rem;
+  }
+}

@@ -1,0 +1,100 @@
+.voyage {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(12px, 3vw, 40px);
+  background: linear-gradient(110deg, #163131, #182235 65%);
+  border-bottom: 1px solid #446265;
+  font-size: 0.92rem;
+  max-height: 36dvh;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.voyage progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 6px 0;
+  accent-color: var(--teal);
+}
+.voyage b,
+.voyage strong {
+  color: var(--teal);
+}
+.voyage .fill {
+  min-width: min(100%, 260px);
+}
+.voyage small,
+.millennium select {
+  display: block;
+}
+.voyage .fill {
+  line-height: 1.55;
+}
+.voyage .row {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.millennium {
+  margin: 12px 0 6px;
+}
+.millennium select {
+  margin-top: 5px;
+  width: 100%;
+}
+.betaBox {
+  padding: 18px;
+  border: 1px solid #344356;
+  border-radius: 12px;
+  background: #151e2b;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.betaBox h3,
+.betaBox p {
+  margin: 0;
+}
+.betaBox small,
+.folderBeta {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.betaReport {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #0e1420;
+  padding: 16px;
+  border-radius: 8px;
+  color: var(--teal);
+}
+.pathsBeta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 7px;
+  margin-top: 12px;
+}
+.welcomeBeta summary {
+  font-weight: 600;
+  color: var(--gold);
+}
+.shelfNav,
+.shelfNotice {
+  flex-wrap: wrap;
+}
+@media (max-width: 550px) {
+  .voyage {
+    gap: 7px;
+  }
+  .voyage button {
+    font-size: 0.84rem;
+    padding: 5px;
+  }
+  .shelf .betaBox {
+    padding: 10px;
+  }
+}

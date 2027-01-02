@@ -1,0 +1,281 @@
+dialog:has(.ed) {
+  width: min(96vw, 1150px);
+}
+.ed {
+  --light: #d7deec;
+  gap: 18px;
+}
+.ed p {
+  color: var(--light);
+}
+.ed .edTop,
+.edNav,
+.edLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+.edTop > .edTarget {
+  flex: 1 1 270px;
+}
+.edTop > label:has(input) {
+  max-width: 118px;
+}
+.edNav {
+  gap: 5px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+.edNav button {
+  flex: auto;
+  background: none;
+  border-color: transparent;
+  padding: 9px;
+  color: var(--dim);
+}
+.edNav button[aria-pressed="true"] {
+  background: #e8c18a14;
+  border-color: #967346;
+  color: var(--gold);
+}
+.edColumns {
+  display: grid;
+  grid-template-columns: minmax(265px, 34%) minmax(0, 1fr);
+  gap: 30px;
+}
+.edColumns > div + div {
+  padding-left: 25px;
+  border-left: 1px solid var(--rule);
+}
+.edCards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow: auto;
+  max-height: 45vh;
+  padding: 4px;
+}
+.edCards button {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  justify-content: stretch;
+  line-height: 1.55;
+}
+.edCards button span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ed .edWelcome {
+  align-self: center;
+  align-items: flex-start;
+  margin: 22px;
+}
+.edWelcome svg {
+  height: 28px;
+  width: 28px;
+  color: var(--gold);
+}
+.ed .edQueue,
+.edGraph {
+  padding: 16px;
+  background: #111825;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.ed .edQueue {
+  border-left: 3px solid var(--teal);
+}
+.ed .edQueue strong {
+  flex-basis: 260px;
+}
+.ed .edProtect {
+  border-left: 2px solid var(--gold);
+  padding-left: 11px;
+  color: var(--gold);
+}
+.ed .edRange {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(45px, 1.4fr) 30px;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--light);
+}
+.ed .edRange input {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.ed .edRange span,
+.edScore span {
+  font-variant-numeric: tabular-nums;
+}
+.ed .nvLine textarea:not(.edBody) {
+  min-height: 75px;
+}
+.ed textarea.edBody {
+  font:
+    17px/1.65 Georgia,
+    serif;
+  min-height: 210px;
+  color: var(--ink);
+  resize: vertical;
+}
+.ed .edStyles label {
+  flex: 0 1 auto;
+  padding: 4px 2px;
+}
+.ed .edStyles {
+  gap: 17px;
+}
+.ed .edScores {
+  display: grid;
+  grid-template-columns: minmax(112px, 1fr) repeat(2, minmax(0, 1.4fr));
+  gap: 7px 12px;
+  align-items: center;
+}
+.ed .edScore {
+  display: contents;
+}
+.ed .edScore > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.92rem;
+}
+.ed .edScore > span + span {
+  justify-content: end;
+}
+.ed meter {
+  flex: 1;
+  max-width: calc(100% - 34px);
+  height: 12px;
+}
+.ed meter::-webkit-meter-bar {
+  background: #333a4f;
+  border: 0;
+}
+.ed meter::-webkit-meter-optimum-value {
+  background: var(--gold);
+}
+.ed span:last-child > meter::-webkit-meter-optimum-value {
+  background: var(--teal);
+}
+.edLegend {
+  font-size: 0.92rem;
+  color: var(--dim);
+  margin-bottom: 10px;
+  gap: 20px;
+}
+.edLegend span:first-child {
+  color: var(--teal);
+}
+.edLegend span:nth-child(2) {
+  color: var(--gold);
+}
+.edOverflow {
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+.edGraph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.edIndex h3 {
+  margin: 12px 0;
+  color: var(--gold);
+}
+.ed .edIndexRow {
+  display: grid;
+  grid-template-columns: 28px 1.5fr 88px 2fr;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 11px 6px;
+}
+.edIndexRow span {
+  color: var(--dim);
+  font-size: 0.88rem;
+}
+.edIndexRow span:nth-child(3) {
+  color: var(--teal);
+}
+.edMix {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 15px;
+  align-items: center;
+  margin: 15px 0;
+}
+.edFooter {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+.edFooter small {
+  flex-basis: 265px;
+}
+@media (max-width: 780px) {
+  .edColumns,
+  .edMix {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .edColumns > div + div {
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .edCards {
+    max-height: 160px;
+  }
+  .edNav button {
+    padding: 7px;
+    font-size: 0.84rem;
+  }
+  .ed .edIndexRow {
+    grid-template-columns: 24px 1fr 68px;
+  }
+  .edIndexRow span:last-child {
+    grid-column: 2/-1;
+  }
+  .ed .row.wrap > .fill {
+    flex-basis: 210px;
+  }
+  .ed .edStyles {
+    gap: 5px 12px;
+  }
+  .ed .edScores {
+    gap: 6px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .edGraph {
+    padding: 10px;
+  }
+  .ed .edRange {
+    font-size: 0.82rem;
+  }
+  .ed .edQueue,
+  .ed .nvLine {
+    padding: 10px;
+  }
+  .ed .edScore > span {
+    font-size: 0.83rem;
+  }
+}
+@media (max-width: 520px) {
+  .ed meter {
+    display: none;
+  }
+  .ed .edScores small:not(:first-child) {
+    text-align: right;
+  }
+  .edTop > label {
+    flex: 1 1 130px;
+  }
+}

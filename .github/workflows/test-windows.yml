@@ -1,0 +1,92 @@
+name: Test de lancement Windows x64
+on:
+  push:
+    branches: [test/windows-0.20.0-beta.1]
+permissions:
+  contents: read
+concurrency:
+  group: preview-windows-020
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    if: github.repository == 'pandazor/Senchas' && github.actor == 'pandazor'
+    runs-on: windows-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Préparer les outils
+        run: |
+          rustup toolchain install stable --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustup default stable
+      - name: Installer les dépendances verrouillées
+        run: npm ci --no-fund --no-audit
+      - name: Vérifier le code
+        run: npm run lint
+      - name: Compiler Sillage et créer le programme d’installation NSIS
+        run: |
+          npm run desktop -- --bundles nsis -- --locked 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/desktop.log"
+          if ($LASTEXITCODE) {
+            Get-Content "$env:RUNNER_TEMP/desktop.log" -Tail 16 | ForEach-Object { Write-Host "::error::$($_)" }
+            exit 1
+          }
+      - name: Tester la bibliothèque vierge et la reprise avec Edge
+        run: |
+          $env:CHROMIUM = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+          node tools/check-ui.mjs
+      - name: Vérifier le binaire et préparer les deux téléchargements
+        run: python tools/windows.py
+      - name: Démarrer le ZIP extrait et vérifier la fenêtre et WebView2
+        run: ./tools/launch.ps1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sillage-win-test
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+
+  prerelease:
+    needs: windows
+    if: github.repository == 'pandazor/Senchas' && github.actor == 'pandazor'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: sillage-win-test
+          path: release
+      - name: Vérifier les empreintes des fichiers reçus
+        working-directory: release
+        run: sha256sum --strict -c SHA256SUMS
+      - name: Créer uniquement la préversion de test Windows
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          **Test de démarrage sous Windows 10 et 11 x64.** La bibliothèque de test est séparée et ne contient aucun scénario, manuscrit ou projet fourni.
+
+          1. Téléchargez le **ZIP portable** et extrayez-le en entier.
+          2. Ouvrez **Sillage/Sillage.exe**. Vérifiez que **Votre première histoire** apparaît.
+          3. Créez un livre d'essai, fermez Sillage puis relancez-le pour vérifier la sauvegarde.
+
+          L'autre fichier .exe est l'**installateur**. Les deux formats partagent la bibliothèque de test sur votre PC. Utilisez des copies de vos livres.
+
+          Le [runtime Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) est nécessaire. Les exécutables ne sont pas signés et Windows peut afficher un avertissement. Les empreintes SHA-256 sont jointes. Les archives de code source sont réservées à la reconstruction de cette édition.
+          NOTES
+          gh release create windows-0.20.0-beta.1 \
+            Sillage-0.20.0-beta.1-Windows-portable.zip \
+            Sillage-0.20.0-beta.1-Windows-x64.exe SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --latest=false \
+            --title "Sillage 0.20.0 bêta 1 · Test Windows x64 sans données" \
+            --notes-file "$RUNNER_TEMP/notes.md"

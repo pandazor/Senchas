@@ -1,0 +1,253 @@
+.wIntro {
+  max-width: 860px;
+  margin: 2vh auto;
+  border: 0;
+  padding: 24px;
+}
+.wIntro > .eyebrow svg,
+.wTag,
+.wStats b,
+.wChain {
+  color: var(--teal);
+}
+.wLayout {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(295px, 32%);
+  gap: 22px;
+  padding: 24px clamp(14px, 2.4vw, 48px) 90px;
+  align-items: start;
+}
+.wLayout :is(p, button, summary, h1, h2, h3),
+.world h1 {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.wControl,
+.wBox,
+.wEntry,
+.wDecision {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  border-radius: 11px;
+  padding: 18px;
+}
+.wControl {
+  grid-column: 1/-1;
+  background: linear-gradient(112deg, #1d2739, #13252e);
+  gap: 9px;
+}
+.wControl progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--teal);
+}
+.wControl .wActions {
+  padding-top: 6px;
+}
+.wActions button,
+.wNav button,
+.wModes button {
+  flex: 1 0 auto;
+}
+.wLayout summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 0.94rem;
+}
+.wLayout details[open] > summary {
+  margin-bottom: 14px;
+}
+.wTag {
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #80d2bc10;
+  font-size: 0.81rem;
+}
+.wEntry.important,
+.wDecision {
+  border-color: #b69364;
+}
+.wDecision,
+.wEntry {
+  background: #151c2a;
+  gap: 10px;
+}
+.wTag.gold,
+.wEntry.important h3 {
+  color: var(--gold);
+}
+.wStats,
+.wGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wStats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.wStats > div {
+  border-bottom: 1px solid var(--rule);
+  padding: 5px 3px 11px;
+}
+.wStats b {
+  font-size: 1.55rem;
+  display: block;
+  font-weight: 500;
+}
+.wPerson {
+  justify-content: space-between;
+  padding: 0 0 7px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  text-align: left;
+  min-height: 0;
+}
+.wPerson small {
+  text-align: right;
+}
+.wModes {
+  gap: 4px;
+}
+.wModes button {
+  padding: 9px 5px;
+  flex-direction: column;
+  font-size: 0.81rem;
+  gap: 2px;
+}
+.wModes b {
+  font-size: 1.08rem;
+}
+.wLayout fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wLayout fieldset:disabled {
+  opacity: 0.68;
+}
+.wChain {
+  border-left: 2px solid #80d2bc66;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+}
+.wChain p {
+  color: var(--dim);
+}
+.wEntry details p {
+  margin-block: 8px;
+}
+.wNav {
+  gap: 6px;
+}
+.wLayout .wNav button {
+  padding: 9px 8px;
+}
+.wLayout .wSide .wBox {
+  padding: 14px;
+}
+.wLayout small {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1180px) {
+  .wLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wSide {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .wSide > .wBox:nth-child(2) {
+    grid-row: span 3;
+  }
+}
+@media (max-width: 780px) {
+  .wLayout {
+    gap: 14px;
+    padding-top: 12px;
+  }
+  .wSide {
+    display: flex;
+  }
+  .wSide > .wBox:nth-child(2) {
+    display: none;
+  }
+  .wLayout .wBox,
+  .wControl,
+  .wEntry {
+    padding: 12px;
+  }
+  .wNav,
+  .wActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .wGrid {
+    grid-template-columns: 1fr;
+  }
+  .wStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wActions {
+    display: flex;
+  }
+  .wLayout .wActions button {
+    flex: 1 0 100%;
+  }
+}
+
+.wIntro > button {
+  align-self: flex-start;
+}
+.worldDemos {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  margin-top: 8px;
+}
+.worldDemos small {
+  display: block;
+  line-height: 1.55;
+  margin-top: 6px;
+}
+.worldDemos > div {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+}
+.worldDemos button {
+  align-items: start;
+  gap: 4px;
+  padding: 18px;
+  flex-direction: column;
+}
+.worldDemos button small {
+  flex: 1;
+  margin: 0;
+}
+.worldDemos button span {
+  display: flex;
+  align-items: center;
+  color: var(--teal);
+  gap: 8px;
+  margin-top: 8px;
+}
+.worldDemos button strong {
+  color: var(--gold);
+  font:
+    1.2rem Georgia,
+    serif;
+}
+@media (max-width: 600px) {
+  .wIntro {
+    padding: 14px;
+  }
+}

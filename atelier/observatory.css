@@ -1,0 +1,224 @@
+.observatory {
+  scroll-margin-top: 12px;
+  min-width: 0;
+  gap: 16px;
+}
+.observatory h2,
+.observatory h3 {
+  margin: 0;
+}
+.observatory h3 {
+  margin-top: 8px;
+  font-size: 1.04rem;
+}
+.observatory small {
+  display: block;
+  color: var(--dim);
+  line-height: 1.55;
+}
+.observatory nav {
+  gap: 5px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+}
+.observatory nav button {
+  border-color: transparent;
+  background: transparent;
+  padding: 7px 10px;
+  color: var(--dim);
+}
+.observatory button[aria-pressed="true"],
+.observatory nav button:hover {
+  color: var(--gold);
+  background: #352f29;
+  border-color: #716048;
+}
+.observatory fieldset {
+  margin: 0;
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+.ohGrid,
+.ohStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ohStats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ohStats > div,
+.ohRow,
+.ohFoundation,
+.ohFocus {
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: #111825;
+  overflow-wrap: anywhere;
+}
+.ohStats strong {
+  font:
+    500 1.65rem Georgia,
+    serif;
+  color: #f6eee0;
+  font-variant-numeric: tabular-nums;
+}
+.ohFoundation,
+.ohFocus {
+  background: linear-gradient(112deg, #302c28, #1c2332);
+  border-color: #605540;
+}
+.ohFoundation p,
+.ohFocus p,
+.ohRow p {
+  margin: 6px 0;
+}
+.ohBar {
+  height: 6px;
+  margin: 9px 0 7px;
+  background: #303b50;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.ohBar span {
+  display: block;
+  height: 100%;
+}
+.ohHot {
+  color: #ffae9e;
+}
+.ohTable,
+.ohScroll,
+.ohBars {
+  max-width: 100%;
+  overflow: auto;
+}
+.ohScroll {
+  max-height: 420px;
+  display: grid;
+  gap: 8px;
+}
+.ohTable table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.ohTable th,
+.ohTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+.ohTable thead th {
+  color: var(--teal);
+  font-weight: 500;
+}
+.ohTable th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  min-width: 170px;
+  max-width: 195px;
+  white-space: normal;
+  background: var(--panel);
+}
+.ohTrace {
+  display: grid;
+  gap: 12px;
+}
+.ohFork {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+  gap: 6px;
+}
+.ohJump,
+.ohNode {
+  width: 100%;
+  text-align: left;
+  padding: 11px;
+  gap: 10px;
+  justify-content: flex-start;
+}
+.ohJump small {
+  flex-shrink: 0;
+  color: var(--teal);
+}
+.ohNode {
+  display: block;
+  border-top: 2px solid #6abfaf;
+}
+.ohNode small {
+  color: var(--teal);
+}
+.ohBattle {
+  border-left: 2px solid #bb7964;
+  padding-left: 12px;
+}
+.ohBars {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+}
+.ohBars button {
+  padding: 5px 3px;
+  flex: 1 0 49px;
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.ohBars small {
+  font-size: 0.73rem;
+}
+.ohBars button > div {
+  height: 95px;
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  justify-content: center;
+}
+.ohBars i {
+  background: var(--gold);
+  width: 10px;
+  border-radius: 3px 3px 0 0;
+}
+.ohBars i + i {
+  background: #ed907a;
+}
+.ohCompare th:first-child {
+  min-width: 122px;
+}
+.ohCompare thead th {
+  white-space: normal;
+  overflow-wrap: break-word;
+  min-width: 145px;
+  vertical-align: bottom;
+}
+.ohCompare thead small {
+  font-weight: 400;
+  font-size: 0.78rem;
+  margin-top: 8px;
+}
+.ohCompare tbody tr:nth-child(odd) {
+  background: #111826;
+}
+.ohCompare tbody tr:nth-child(2) td {
+  color: var(--gold);
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  .ohGrid {
+    grid-template-columns: 1fr;
+  }
+  .ohStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ohTable th:first-child {
+    min-width: 110px;
+    max-width: 130px;
+  }
+}

@@ -1,0 +1,196 @@
+.plots,
+.plotFile,
+.plotTree,
+.plotList,
+.plotNode,
+.plotBody > *,
+.plotCreation {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plotHeader,
+.plotHouse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.plotHeader label {
+  width: min(100%, 310px);
+}
+.plotHeader h2,
+.plotFile h2 {
+  font:
+    normal 1.65rem Georgia,
+    serif;
+}
+.plotBody {
+  display: grid;
+  grid-template-columns: minmax(230px, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.plotList {
+  max-height: 70vh;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+  position: sticky;
+  top: 10px;
+  padding: 3px;
+}
+.plotList button {
+  display: grid;
+  justify-content: stretch;
+  text-align: left;
+  gap: 6px;
+  padding: 14px;
+}
+.plotList button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #322d29;
+  color: #f7d8a4;
+}
+.plotCause {
+  border-left: 2px solid var(--gold);
+  padding: 6px 12px;
+  background: #ffffff05;
+}
+.plots p {
+  margin: 4px 0;
+}
+.plotStats,
+.plotDecades {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+}
+.plotStats > div,
+.plotDecades details {
+  display: grid;
+  gap: 6px;
+  background: #101624;
+  padding: 12px;
+  border-radius: 8px;
+}
+.plotStats strong {
+  font-size: 1.28rem;
+  color: var(--teal);
+}
+.plotDecades {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  align-items: start;
+}
+.plotSteps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.plotSteps li {
+  border-top: 3px solid var(--rule);
+  padding: 10px 0 0;
+  color: var(--dim);
+  font-size: 0.87rem;
+}
+.plotSteps b {
+  display: block;
+  margin-bottom: 6px;
+}
+.plotSteps li.complete {
+  color: var(--teal);
+  border-color: currentColor;
+}
+.plotSteps li.current {
+  color: var(--gold);
+  border-color: currentColor;
+}
+.plotTree {
+  border-left: 1px solid #53627a;
+  margin-left: 6px;
+  padding: 0 0 1px 18px;
+  display: grid;
+  gap: 18px;
+}
+.plotNode {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+.plotNode:before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #172536;
+  border: 1px solid var(--teal);
+}
+.plotNode .plotBranch,
+.plotBranch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  color: #c3b9ff;
+  border-left: 2px solid;
+  padding: 7px;
+}
+.plotNode details summary {
+  font-size: 0.82rem;
+}
+.plotCreation {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.plots fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+.plotPreview {
+  max-height: 32vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .plotBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plotList {
+    position: static;
+    max-height: 245px;
+  }
+  .plotSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.plotFork {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+.plotFork span {
+  color: var(--teal);
+  font-size: 0.86rem;
+}
+.plotFork span:nth-child(3) {
+  color: var(--gold);
+  grid-column: 2;
+  grid-row: 1;
+}
+.plotFork p {
+  border-left: 1px solid var(--rule);
+  padding: 4px 9px;
+  font-size: 0.92rem;
+}
+.plotNode details small {
+  display: block;
+  margin: 4px 0;
+}

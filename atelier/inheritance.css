@@ -1,0 +1,150 @@
+.inheritance,
+.inheritance * {
+  min-width: 0;
+}
+.inheritance {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.inheritance .ohFoundation h3 {
+  font:
+    500 1.65rem Georgia,
+    serif;
+  color: #fff4d9;
+  margin-top: 8px;
+}
+.scarNumbers {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #554837;
+  margin-top: 16px;
+}
+.scarNumbers span {
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+.scarNumbers strong {
+  display: block;
+  color: var(--gold);
+  font:
+    500 1.5rem Georgia,
+    serif;
+}
+.scarDate {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+.scarDate input[type="range"] {
+  margin-bottom: 10px;
+  width: 100%;
+}
+.ancestry {
+  text-align: center;
+}
+.ancestry > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  max-height: 225px;
+  overflow: auto;
+  padding: 6px;
+}
+.ancestry > i {
+  display: block;
+  width: 1px;
+  height: 20px;
+  margin: 2px auto;
+  background: var(--gold);
+}
+.ancestry button {
+  display: block;
+  min-width: 130px;
+  max-width: 100%;
+  border-top: 2px solid var(--teal);
+}
+.scarNode {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 14px;
+  position: relative;
+  padding-bottom: 12px;
+}
+.scarNode::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 71px;
+  background: var(--rule);
+  width: 1px;
+}
+.scarNode::after {
+  content: "";
+  background: var(--teal);
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  position: absolute;
+  top: 21px;
+  left: 67px;
+}
+.scarNode > small {
+  margin-top: 15px;
+  color: var(--teal);
+}
+.scarNode blockquote {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--gold);
+  font:
+    italic 1.04rem/1.5 Georgia,
+    serif;
+}
+.scarNode .row:last-child {
+  margin-top: 8px;
+}
+.powerSplit {
+  display: flex;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  margin: 14px 0;
+}
+.inheritance details {
+  margin-top: 5px;
+}
+@container (max-width:680px) {
+  .scarNumbers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .inheritance .ohGrid {
+    grid-template-columns: 1fr;
+  }
+  .scarDate {
+    grid-template-columns: 90px 1fr;
+  }
+  .scarDate button {
+    grid-column: span 2;
+  }
+  .scarNode {
+    display: block;
+    padding-left: 16px;
+  }
+  .scarNode::before {
+    left: 4px;
+  }
+  .scarNode::after {
+    left: 0;
+    top: 5px;
+  }
+  .inheritance button {
+    white-space: normal;
+    max-width: 100%;
+  }
+}

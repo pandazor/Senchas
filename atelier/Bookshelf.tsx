@@ -1,0 +1,783 @@
+import { version } from "./beta";
+import { Help, Welcome, trails } from "./Help";
+import { LifeBuoy } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  Archive,
+  ArchiveRestore,
+  Star,
+  Copy,
+  FolderOpen,
+  Download,
+  ArrowRight,
+  Plus,
+  Clock3,
+  Library,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import { type Book, blank } from "./model";
+import { open, newDoc, download, type Document } from "./storage";
+import {
+  packBook,
+  unpackBook,
+  maxBytes,
+  profiles,
+  filterTabs,
+  type defaults,
+} from "./portable";
+import {
+  desktop,
+  folder,
+  fromDisk,
+  deliver,
+  checkpoint,
+  points,
+  recover,
+  type Point,
+} from "./desktop";
+import {
+  prefs,
+  startingTab,
+  scan,
+  retrieve,
+  summary,
+  type Summary,
+  type Prefs,
+} from "./bookshelfCore";
+import { Modal, matches } from "./ui";
+import { tabs } from "./Guide";
+import { ConnectionDialog } from "./Connection";
+import {
+  initialConnection,
+  uses,
+  type Connection,
+  type Usage,
+} from "./inference";
+import "./bookshelf.css";
+
+const sections = [
+  "Mes livres",
+  "Sauvegardes",
+  "Espaces",
+  "Intelligence artificielle",
+  "Aide et diagnostic",
+];
+const labels = [
+  "Intervalle (min)",
+  "Secours récents",
+  "Jours",
+  "Semaines",
+  "Mois",
+];
+const icons = [Library, Clock3, SlidersHorizontal, Sparkles, LifeBuoy];
+const showDate = (v: number) =>
+  v
+    ? new Date(v).toLocaleString("fr-FR", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      })
+    : "";
+export function Bookshelf({
+  doc,
+  ready,
+  revision,
+  select,
+  close,
+  settings,
+  apply,
+  cfg,
+  connect,
+  first,
+  failure,
+  interrupted,
+}: {
+  failure: boolean;
+  interrupted: boolean;
+  doc: Document;
+  ready: boolean;
+  revision: string;
+  select: (d: Document, tab?: number) => void;
+  close: () => void;
+  settings: Prefs;
+  apply: (v: Prefs) => void;
+  cfg: Connection;
+  connect: (v: Connection) => void;
+  first: boolean;
+}) {
+  const [section, goto] = useState(0),
+    [needle, filter] = useState(""),
+    [name, rename] = useState(""),
+    [rows, list] = useState<Summary[]>([]),
+    [label, write] = useState(""),
+    [copies, show] = useState<Point[]>([]),
+    [message, notify] = useState(""),
+    [archive, browse] = useState(false),
+    [busy, wait] = useState(false),
+    [configure, setup] = useState(false),
+    [dir, setDir] = useState(""),
+    [profile, setProfile] = useState(
+      first
+        ? "Romancier"
+        : profiles[settings.profile]
+          ? settings.profile
+          : "Expert",
+    ),
+    [compare, inspect] = useState<Book>();
+  const ok = ready && !busy;
+  function report(e: unknown) {
+    notify(e instanceof Error ? e.message : String(e));
+  }
+  async function run(task: () => Promise<unknown>) {
+    if (busy) return;
+    wait(true);
+    notify("");
+    try {
+      await task();
+    } catch (e) {
+      report(e);
+    } finally {
+      wait(false);
+    }
+  }
+  const current = { ...doc, revision };
+  const book = doc.book;
+  const loadCopies = async () => show(await points(await open(), doc.key));
+  useEffect(() => {
+    scan().then(list, report);
+    if (desktop) folder().then(setDir, report);
+  }, [doc.key]);
+  useEffect(() => {
+    if (section === 1 && ready)
+      open()
+        .then((db) => points(db, doc.key))
+        .then(show, report);
+  }, [section, doc.key, ready]);
+  const visible = rows
+    .filter(
+      (q) =>
+        settings.archived.includes(q.key) === archive &&
+        matches(q.title, needle),
+    )
+    .sort(
+      (a, b) =>
+        Number(settings.star.includes(b.key)) -
+          Number(settings.star.includes(a.key)) || b.date - a.date,
+    );
+  const toggle = (s: "star" | "archived", id: string) =>
+    apply({
+      ...settings,
+      [s]: settings[s].includes(id)
+        ? settings[s].filter((k) => k !== id)
+        : [...settings[s], id],
+    });
+  const create = (b: Book, tab = 8) => select(newDoc(b), tab);
+  const refresh = async () => {
+    await checkpoint(await open(), current, settings.limits, label);
+    write("");
+    await loadCopies();
+  };
+  return (
+    <Modal title="Bibliothèque d’auteur" close={close}>
+      <div className="shelf">
+        <div className="shelfNav">
+          {sections.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={s}
+                aria-pressed={section === i}
+                onClick={() => {
+                  goto(i);
+                  notify("");
+                }}
+              >
+                <Icon />
+                {s}
+              </button>
+            );
+          })}
+        </div>
+        {message && (
+          <div role="alert" className="shelfNotice">
+            {message}
+          </div>
+        )}
+        {section === 4 && (
+          <Help
+            book={book}
+            connected={!!cfg.model}
+            auto={settings.updates}
+            toggle={(updates) => apply({ ...settings, updates })}
+            interrupted={interrupted}
+            dir={dir}
+            recover={() => goto(1)}
+            failure={failure}
+          />
+        )}
+        {section === 0 && (
+          <Welcome
+            ready={ok}
+            open={(i) => {
+              const [title, , tab] = trails[i];
+              const profile = [
+                "Romancier",
+                "Créateur d’univers",
+                "Expérimentateur",
+                "Expérimentateur",
+                "Scénariste de jeux",
+              ][i];
+              apply({ ...settings, profile, tabs: filterTabs(profile) });
+              create(blank(name.trim() || title), tab);
+            }}
+          />
+        )}
+        {section === 0 && (
+          <>
+            <div className="shelfIntro">
+              <div>
+                <small className="eyebrow">
+                  Sillage · {desktop ? "Bureau" : "Web portable"} ·{" "}
+                  {version.replace("-beta.", " bêta ")}
+                </small>
+                <h2>
+                  {first
+                    ? "Votre première histoire"
+                    : book.title || "Sans titre"}
+                </h2>
+                <p>
+                  {first
+                    ? "Commencez par une page blanche ou un projet existant."
+                    : "Votre travail reste sur cet appareil. Emportez une copie complète avec ses images et notes privées."}
+                </p>
+                <div className="row wrap">
+                  {!first && (
+                    <button className="primary" onClick={close}>
+                      Continuer <ArrowRight />
+                    </button>
+                  )}
+                  {desktop ? (
+                    <button
+                      disabled={!ok}
+                      onClick={() =>
+                        run(async () => {
+                          const b = await fromDisk();
+                          if (b) create(b, b.manuscript.pages.length ? 8 : 0);
+                        })
+                      }
+                    >
+                      <FolderOpen />
+                      Ouvrir un fichier
+                    </button>
+                  ) : (
+                    <label className="button upload">
+                      <FolderOpen />
+                      Ouvrir un fichier
+                      <input
+                        aria-label="Ouvrir un fichier"
+                        type="file"
+                        accept=".sillage,.json"
+                        disabled={!ok}
+                        onChange={(e) => {
+                          const f = e.target.files?.[0];
+                          e.target.value = "";
+                          if (!f) return;
+                          void run(async () => {
+                            if (f.size > maxBytes)
+                              throw Error("Fichier supérieur à 192 Mio.");
+                            const b = unpackBook(
+                              new Uint8Array(await f.arrayBuffer()),
+                            );
+                            create(b, b.manuscript.pages.length ? 8 : 0);
+                          });
+                        }}
+                      />
+                    </label>
+                  )}
+                </div>
+                <small>
+                  Un fichier .sillage ou JSON s’ouvre toujours dans une nouvelle
+                  copie.
+                </small>
+                {!first && (
+                  <div className="row wrap">
+                    <button
+                      onClick={() =>
+                        run(async () => {
+                          const sent = await deliver(
+                            (book.title || "Projet") + ".sillage",
+                            packBook(book),
+                          );
+                          if (sent)
+                            notify(
+                              desktop
+                                ? "Fichier enregistré."
+                                : "Téléchargement demandé. Vérifiez le dossier de destination.",
+                            );
+                        })
+                      }
+                    >
+                      <Download />
+                      {desktop
+                        ? "Enregistrer une copie .sillage"
+                        : "Télécharger le .sillage"}
+                    </button>
+                    <button
+                      className="subtle"
+                      onClick={() => download(book.title, book)}
+                    >
+                      Exporter une copie JSON
+                    </button>
+                  </div>
+                )}
+              </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!ok || !name.trim()) return;
+                  const chosen = filterTabs(profile);
+                  apply({ ...settings, profile, tabs: chosen });
+                  create(
+                    blank(name.trim()),
+                    profile === "Expert" ? 8 : chosen[0],
+                  );
+                }}
+              >
+                <label>
+                  Titre du nouveau projet
+                  <input
+                    value={name}
+                    onChange={(e) => rename(e.target.value)}
+                    placeholder="Les carnets du large"
+                  />
+                </label>
+                <label>
+                  Profil de départ
+                  <select
+                    value={profile}
+                    onChange={(e) => setProfile(e.target.value)}
+                  >
+                    {Object.keys(profiles).map((p) => (
+                      <option key={p}>{p}</option>
+                    ))}
+                  </select>
+                </label>
+                <button className="primary" disabled={!ok || !name.trim()}>
+                  <Plus />
+                  Créer et ouvrir
+                </button>
+              </form>
+            </div>
+            {!first && (
+              <>
+                {" "}
+                <div className="row wrap">
+                  <h3 className="fill">
+                    {archive ? "Archives" : "Projets récents"} ·{" "}
+                    {visible.length}
+                  </h3>
+                  <input
+                    type="search"
+                    aria-label="Filtrer la bibliothèque"
+                    value={needle}
+                    placeholder="Chercher par titre…"
+                    onChange={(e) => filter(e.target.value)}
+                  />
+                  <button onClick={() => browse(!archive)}>
+                    {archive ? "Voir les projets" : "Archives"}
+                  </button>
+                </div>
+                <div className="shelfGrid">
+                  {visible.map((row, i) => (
+                    <div className="shelfBook" key={row.key}>
+                      <div className={"shelfCover cover" + (i % 4)}>
+                        {row.cover ? (
+                          <img src={row.cover} alt="" />
+                        ) : (
+                          row.title.slice(0, 1)
+                        )}
+                      </div>
+                      <div>
+                        <button
+                          disabled={!ok}
+                          className="shelfTitle"
+                          onClick={() =>
+                            run(async () => {
+                              if (doc.key === row.key) close();
+                              else {
+                                const target = await retrieve(row.key);
+                                select(
+                                  target,
+                                  startingTab(target.book, settings.tabs),
+                                );
+                              }
+                            })
+                          }
+                        >
+                          {row.title}
+                        </button>
+                        <small>
+                          {row.count.toLocaleString("fr")} mots · {row.chapters}{" "}
+                          chap. · {row.cards} fiches
+                        </small>
+                        <small>
+                          {row.status} · {showDate(row.date)}
+                          {row.key === doc.key ? " · Ouvert" : ""}
+                        </small>
+                        <div className="row">
+                          <button
+                            aria-pressed={settings.star.includes(row.key)}
+                            title="Favori"
+                            aria-label={"Favori · " + row.title}
+                            onClick={() => toggle("star", row.key)}
+                          >
+                            <Star />
+                          </button>
+                          <button
+                            title="Dupliquer"
+                            disabled={!ok}
+                            aria-label={"Dupliquer · " + row.title}
+                            onClick={() =>
+                              run(async () => {
+                                const d = await retrieve(row.key);
+                                create(
+                                  { ...d.book, title: row.title + " · copie" },
+                                  startingTab(d.book, settings.tabs),
+                                );
+                              })
+                            }
+                          >
+                            <Copy />
+                          </button>
+                          <button
+                            title={archive ? "Désarchiver" : "Archiver"}
+                            aria-label={
+                              (archive ? "Désarchiver" : "Archiver") +
+                              " · " +
+                              row.title
+                            }
+                            onClick={() => toggle("archived", row.key)}
+                          >
+                            {archive ? <ArchiveRestore /> : <Archive />}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {visible.length === 0 && (
+                  <small>
+                    Les projets apparaissent ici après le premier
+                    enregistrement.
+                  </small>
+                )}
+              </>
+            )}{" "}
+          </>
+        )}
+        {section === 1 && (
+          <>
+            <h2>{book.title} · copies de secours</h2>
+            <p>
+              {desktop
+                ? "Le fichier actuel.sillage est mis à jour sur disque. Un dossier par projet évite les collisions."
+                : "Les copies automatiques sont conservées dans ce navigateur. Téléchargez régulièrement votre .sillage sur un autre support."}{" "}
+              Restaurer crée un nouveau projet.
+            </p>
+            {desktop && (
+              <>
+                <small>
+                  {dir}/{doc.key}
+                </small>
+                <div className="row wrap">
+                  <button
+                    disabled={!ok}
+                    onClick={() =>
+                      run(async () => {
+                        const v = await folder(true);
+                        setDir(v);
+                        await refresh();
+                        notify(
+                          "Les prochaines copies seront enregistrées dans ce dossier. Les anciennes restent en place.",
+                        );
+                      })
+                    }
+                  >
+                    Choisir le dossier de travail
+                  </button>
+                  <button
+                    disabled={!ok}
+                    onClick={() =>
+                      run(async () => {
+                        const b = await fromDisk();
+                        if (b) create(b);
+                      })
+                    }
+                  >
+                    Récupérer depuis le disque
+                  </button>
+                </div>
+              </>
+            )}
+            <details>
+              <summary>
+                Conservation · toutes les {settings.limits.minutes} min après
+                modification
+              </summary>
+              <div className="shelfGrid">
+                {(
+                  Object.keys(settings.limits) as Array<keyof typeof defaults>
+                ).map((k, i) => (
+                  <label key={k}>
+                    {labels[i]}
+                    <input
+                      type="number"
+                      min={1}
+                      max={120}
+                      value={settings.limits[k]}
+                      onChange={(e) =>
+                        apply({
+                          ...settings,
+                          limits: {
+                            ...settings.limits,
+                            [k]: Math.min(
+                              120,
+                              Math.max(1, Math.trunc(+e.target.value)),
+                            ),
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
+              <small>
+                La prochaine sauvegarde conserve les périodes choisies et tous
+                vos points manuels.
+              </small>
+            </details>
+            <div className="row wrap">
+              <label className="fill">
+                Nom du point de restauration
+                <input
+                  value={label}
+                  onChange={(e) => write(e.target.value)}
+                  placeholder="Avant la refonte du chapitre 8"
+                />
+              </label>
+              <button
+                className="primary"
+                disabled={!ok || !label.trim()}
+                onClick={() => run(refresh)}
+              >
+                Créer le point
+              </button>
+            </div>
+            {compare && <Delta current={book} previous={compare} />}
+            {copies.map((p) => (
+              <div className="shelfPoint row wrap" key={p.at}>
+                <div className="fill">
+                  <strong>{p.label}</strong>
+                  <small>
+                    {showDate(p.at)} · {p.manual ? "Manuel" : "Automatique"}
+                  </small>
+                </div>
+                <button
+                  disabled={busy}
+                  onClick={() =>
+                    run(async () =>
+                      inspect(await recover(await open(), doc.key, p.at)),
+                    )
+                  }
+                >
+                  Comparer
+                </button>
+                <button
+                  disabled={!ok}
+                  onClick={() =>
+                    run(async () => {
+                      const b = await recover(await open(), doc.key, p.at);
+                      create({ ...b, title: b.title + " · restauration" });
+                    })
+                  }
+                >
+                  Restaurer une copie
+                </button>
+              </div>
+            ))}
+          </>
+        )}
+        {section === 2 && (
+          <>
+            <h2>Votre espace de travail</h2>
+            <p>
+              Le profil organise la barre de navigation sur cet appareil. Les
+              éléments masqués restent disponibles dans le guide.
+            </p>
+            <div className="shelfGrid">
+              {Object.keys(profiles).map((p) => (
+                <button
+                  key={p}
+                  aria-pressed={p === settings.profile}
+                  onClick={() => {
+                    setProfile(p);
+                    apply({ ...settings, profile: p, tabs: filterTabs(p) });
+                  }}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <div className="shelfGrid">
+              {tabs.map((tab, i) => (
+                <label className="check" key={i}>
+                  <input
+                    type="checkbox"
+                    checked={settings.tabs.includes(i)}
+                    disabled={
+                      settings.tabs.length === 1 && settings.tabs.includes(i)
+                    }
+                    onChange={() =>
+                      apply({
+                        ...settings,
+                        profile: "Personnalisé",
+                        tabs: settings.tabs.includes(i)
+                          ? settings.tabs.filter((t) => t !== i)
+                          : [...settings.tabs, i],
+                      })
+                    }
+                  />
+                  {tab.title}
+                </label>
+              ))}
+            </div>
+            <label>
+              Objectif de mots par séance de concentration (0 désactive le
+              suivi)
+              <input
+                type="number"
+                min="0"
+                max="10000000"
+                value={settings.goal}
+                onChange={(e) =>
+                  apply({
+                    ...settings,
+                    goal: Math.min(
+                      1e7,
+                      Math.max(0, Math.trunc(+e.target.value)),
+                    ),
+                  })
+                }
+              />
+            </label>
+            <p>
+              Dans Manuscrit, ouvrez une scène et choisissez Concentration.
+              Échap permet de revenir à l’atelier.
+            </p>
+            <button
+              onClick={() =>
+                apply({
+                  ...prefs(),
+                  profile: "Expert",
+                  tabs: filterTabs("Expert"),
+                })
+              }
+            >
+              Afficher tous les espaces
+            </button>
+          </>
+        )}
+        {section === 3 && (
+          <>
+            <h2>{cfg.model ? "Modèles de la séance" : "Travailler sans IA"}</h2>
+            <p>
+              L’écriture, les simulations locales et la publication fonctionnent
+              hors ligne. Une connexion permet de déléguer des demandes au
+              serveur choisi.
+            </p>
+            <div className="row wrap">
+              <button className="primary" onClick={() => setup(true)}>
+                {cfg.model ? "Modifier la connexion" : "Configurer un serveur"}
+              </button>
+              <button onClick={() => connect(initialConnection)}>
+                Sans IA
+              </button>
+            </div>
+            {cfg.model && (
+              <>
+                <p>
+                  {cfg.url} · {cfg.model}
+                </p>
+                {(Object.keys(uses) as Usage[]).map((k) => (
+                  <div key={k} className="row wrap shelfPoint">
+                    <span className="fill">{uses[k]}</span>
+                    <strong>{cfg.routes?.[k] || cfg.model}</strong>
+                  </div>
+                ))}
+              </>
+            )}
+            <small>
+              La clé et les autorisations restent en mémoire pour ce projet
+              ouvert. Les autres modèles demandent leur propre validation.
+              Vérifiez les données avant l’envoi.
+            </small>
+            {configure && (
+              <ConnectionDialog
+                cfg={cfg}
+                apply={(v) => {
+                  connect(v);
+                  setup(false);
+                }}
+                close={() => setup(false)}
+              />
+            )}
+          </>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+function Delta({ current, previous }: { current: Book; previous: Book }) {
+  const before = summary(newDoc(previous)),
+    after = summary(newDoc(current));
+  const earlier = new Map(previous.manuscript.pages.map((p) => [p.id, p]));
+  const changed = current.manuscript.pages.flatMap((p) => {
+    const q = earlier.get(p.id);
+    earlier.delete(p.id);
+    return p.text === q?.text && p.title === q.title
+      ? []
+      : [{ title: p.title, old: q?.text, now: p.text }];
+  });
+  for (const p of earlier.values())
+    changed.push({ title: p.title, old: p.text, now: "" });
+  return (
+    <div className="shelfPoint">
+      <h3>
+        {changed.length === 1
+          ? "1 passage ou titre modifié"
+          : changed.length + " passages ou titres modifiés"}
+      </h3>
+      <small>
+        Copie · {before.count} mots, {before.cards} fiches, {before.chapters}{" "}
+        chapitres. Aujourd’hui · {after.count} mots, {after.cards} fiches,{" "}
+        {after.chapters} chapitres.
+      </small>
+      {changed.map((p, i) => (
+        <details key={i}>
+          <summary>{p.title || "Sans titre"}</summary>
+          <div className="shelfGrid">
+            <div>
+              <strong>Copie</strong>
+              <p className="litProse">{p.old || "—"}</p>
+            </div>
+            <div>
+              <strong>Actuel</strong>
+              <p className="litProse">{p.now || "—"}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}

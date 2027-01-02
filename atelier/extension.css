@@ -1,0 +1,332 @@
+.mapTools,
+.timeline,
+.timeline label,
+.traitLine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mapTools {
+  flex-wrap: wrap;
+  padding: 10px clamp(14px, 2.3vw, 48px);
+  border-bottom: 1px solid var(--rule);
+  background: var(--blue);
+  font-size: 0.9rem;
+}
+.mapTools > select {
+  width: auto;
+  color: var(--gold);
+  flex: 0 1 175px;
+}
+.mapTools > button,
+.mapTools > select,
+.timeline button {
+  padding: 7px 10px;
+}
+.mapTools > button {
+  max-width: 220px;
+}
+.timeline {
+  flex: 1 1 236px;
+  justify-content: center;
+}
+.timeline label {
+  flex: 1;
+  flex-direction: row;
+  max-width: 370px;
+  white-space: nowrap;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+.timeline input {
+  flex: 1;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.mapTools .dialogBody {
+  font-size: 1rem;
+}
+.settings .traitLine input[type="checkbox"] {
+  width: 17px;
+}
+.traitLine label {
+  flex: 1;
+}
+.settings .traits label {
+  grid-template-columns: 94px 1fr 30px;
+  gap: 6px;
+}
+.settings .traitLine:has(:disabled) {
+  opacity: 0.6;
+}
+.settings .chip {
+  padding: 4px 8px;
+  margin: 0;
+}
+.settings .foundation .row {
+  gap: 6px;
+}
+.settings p,
+.settings details label,
+.settings details small {
+  font-size: 0.87rem;
+}
+.settings select,
+.settings textarea {
+  width: 100%;
+}
+.settings details[open] {
+  background: #182232;
+}
+.settings .foundation textarea {
+  min-height: 110px;
+}
+.settings .foundation select {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.context .aiBar {
+  align-items: flex-end;
+}
+.aiBar button {
+  max-width: 42%;
+  min-height: 42px;
+  color: var(--teal);
+}
+.aiBar button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.composer [role="alert"] {
+  padding: 6px 10px;
+  max-height: 86px;
+  overflow: auto;
+  font-size: 0.88rem;
+}
+.composer > div {
+  flex-shrink: 0;
+}
+.history .talk .behind {
+  padding-top: 8px;
+  line-height: 1.45;
+}
+.history .talk .behind summary {
+  color: var(--gold);
+  font-size: 0.82rem;
+  padding: 0;
+}
+.history .talk .behind small,
+.history .talk .behind p {
+  display: block;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+.history .talk .behind[open] {
+  padding-bottom: 8px;
+}
+.history .talk .behind[open] p {
+  padding-top: 6px;
+}
+.history .talk .behind + .row {
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.history .talk .behind + .row button {
+  margin: 8px 0 0;
+  padding: 5px 8px;
+}
+.requestPreview {
+  overflow: auto;
+  max-height: 48dvh;
+  padding: 14px;
+  background: #0d131e;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+@media (min-width: 1081px) {
+  .context {
+    padding-block: 14px 10px;
+    gap: 7px;
+  }
+  .context select,
+  .context .aiBar button {
+    padding: 7px 10px;
+    font-size: 0.92rem;
+    min-height: 39px;
+  }
+  .context label {
+    gap: 3px;
+  }
+  .settings {
+    padding-inline: clamp(16px, 1.4vw, 25px);
+  }
+  .settings .settingFields {
+    grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .mapTools {
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 7px 10px;
+  }
+  .mapTools > select {
+    flex: 1 1 90px;
+  }
+  .mapTools .timeline {
+    order: 2;
+    flex-basis: 100%;
+  }
+  .mapTools button,
+  .mapTools select {
+    padding: 5px 7px;
+  }
+  .timeline label {
+    font-size: 0.8rem;
+  }
+  .mapTools > small {
+    display: none;
+  }
+  .mapTools > button {
+    max-width: 35%;
+  }
+  .configure .settings {
+    padding-inline: 14px;
+  }
+  .aiBar button {
+    max-width: 100%;
+    min-height: 32px;
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+  .context .row.wrap {
+    gap: 5px;
+  }
+  .context label {
+    font-size: 0.78rem;
+    gap: 3px;
+  }
+  .context {
+    max-height: min(200px, 38%);
+    gap: 8px;
+  }
+  .settings details {
+    padding-inline: 10px;
+  }
+  .settings .traits label {
+    grid-template-columns: 82px 1fr 28px;
+  }
+  .history .talk > div {
+    max-width: calc(100% - 34px);
+  }
+}
+
+.context[hidden] {
+  display: none;
+}
+.contextToggle {
+  font-size: 0.8rem;
+  color: var(--dim);
+  background: var(--blue);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 5px 16px;
+}
+.contextToggle[aria-expanded="false"] {
+  color: var(--teal);
+}
+.settings details[open]::details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history .behind button.chip {
+  padding: 5px 7px;
+  font-size: 0.81rem;
+}
+
+.dialogBody:has(> .connectActions) {
+  gap: 12px;
+  padding-block: 0;
+}
+.connectActions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--rule);
+  background: var(--blue);
+  justify-content: space-between;
+}
+.connectActions button {
+  flex-grow: 1;
+}
+
+dialog:has(> .dialogBody > .connectionSetup) {
+  width: min(940px, 96vw);
+  scroll-padding-bottom: 100px;
+}
+.connectionSetup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+}
+.connectionSetup section,
+.connectionRights {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  gap: 12px;
+}
+.connectionSetup h3,
+.connectionRights h3 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 1.04rem;
+}
+.connectionSetup h3 span,
+.connectionRights h3 span {
+  display: inline-grid;
+  place-items: center;
+  color: var(--gold);
+  background: #392f2a;
+  border: 1px solid #69503a;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 0.91rem;
+  flex-shrink: 0;
+}
+.connectionSetup button {
+  padding: 8px 11px;
+}
+.connectionSetup p {
+  font-size: 0.92rem;
+}
+.connectionSetup .testOk {
+  color: var(--teal);
+}
+.connectionRights .lanConsent {
+  margin-top: 10px;
+}
+.connectionRights small {
+  display: block;
+}
+@media (max-width: 560px) {
+  .connectionSetup section,
+  .connectionRights {
+    padding: 12px;
+  }
+  .connectActions button {
+    padding: 8px;
+  }
+  .connectActions {
+    gap: 5px;
+  }
+}
